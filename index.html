@@ -295,6 +295,13 @@
       gap: 8px;
     }
 
+    .brand-row-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
     .brand-toggle-btn {
       appearance: none;
       border: 1.5px solid var(--ink);
@@ -327,41 +334,51 @@
       flex-wrap: wrap;
     }
 
-    /* 精巧四語系切換列（整合於設定頁中） */
+    /* 精巧四國旗語系切換列（置於大標題同列，採向量 SVG 國旗跨 Windows/手機皆清晰顯色！） */
     .lang-switcher {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      display: inline-flex;
+      align-items: center;
       gap: 3px;
-      padding: 3px;
-      border-radius: 10px;
+      padding: 2px 3px;
+      border-radius: 999px;
       background: var(--page-soft);
       border: 1.5px solid var(--ink);
     }
 
     .lang-btn {
       appearance: none;
-      border: none;
+      border: 1.5px solid transparent;
       background: transparent;
-      color: var(--ink-muted);
-      font-family: 'Noto Sans TC', sans-serif;
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 4px 4px;
-      border-radius: 7px;
+      padding: 2px 3px;
+      border-radius: 999px;
       cursor: pointer;
-      transition: background 0.12s ease, color 0.12s ease;
-      line-height: 1.25;
-      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.65;
+      transition: transform 0.12s ease, opacity 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+      line-height: 1;
+    }
+
+    .lang-btn svg {
+      width: 18px;
+      height: 12px;
+      border-radius: 2px;
+      box-shadow: 0 0 0 0.8px rgba(43, 52, 69, 0.35);
+      display: block;
     }
 
     .lang-btn:hover {
+      opacity: 1;
       background: #fff3b0;
-      color: var(--ink);
+      transform: scale(1.06);
     }
 
     .lang-btn.is-active {
-      background: var(--ink);
-      color: #ffffff;
+      opacity: 1;
+      background: #ffe066;
+      border-color: var(--ink);
+      transform: scale(1.06);
     }
 
     .phase-pill {
@@ -386,10 +403,13 @@
       line-height: 1.25;
       color: var(--ink);
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
     }
 
     .brand-card.is-collapsed .brand-title {
-      font-size: 13.5px;
+      font-size: 13px;
     }
 
     .brand-meta {
@@ -1150,7 +1170,61 @@
       <div id="brand-card" class="paper-panel brand-card">
         <div class="brand-title-row">
           <h1 id="brand-title" class="brand-title">彰化縣二水鄉觀光地圖</h1>
-          <button id="btn-toggle-brand" class="brand-toggle-btn" type="button" title="收合標題成單列" aria-label="收合或展開標題">▴</button>
+          <div class="brand-row-actions">
+            <div class="lang-switcher" role="group" aria-label="Language Switcher / 切換語言">
+              <button class="lang-btn is-active" type="button" data-lang="zh" title="繁體中文" aria-label="繁體中文">
+                <svg viewBox="0 0 24 16" aria-hidden="true">
+                  <rect width="24" height="16" fill="#fe0000"/>
+                  <rect width="12" height="8.5" fill="#000095"/>
+                  <circle cx="6" cy="4.25" r="2.1" fill="#ffffff"/>
+                  <circle cx="6" cy="4.25" r="2.7" fill="none" stroke="#ffffff" stroke-width="0.6" stroke-dasharray="0.9 0.55"/>
+                </svg>
+              </button>
+              <button class="lang-btn" type="button" data-lang="en" title="English" aria-label="English">
+                <svg viewBox="0 0 24 16" aria-hidden="true">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <rect y="0" width="24" height="2" fill="#b22234"/>
+                  <rect y="3.5" width="24" height="2" fill="#b22234"/>
+                  <rect y="7" width="24" height="2" fill="#b22234"/>
+                  <rect y="10.5" width="24" height="2" fill="#b22234"/>
+                  <rect y="14" width="24" height="2" fill="#b22234"/>
+                  <rect width="11" height="9" fill="#3c3b6e"/>
+                  <circle cx="2.5" cy="2.5" r="0.7" fill="#ffffff"/>
+                  <circle cx="5.5" cy="2.5" r="0.7" fill="#ffffff"/>
+                  <circle cx="8.5" cy="2.5" r="0.7" fill="#ffffff"/>
+                  <circle cx="4" cy="4.5" r="0.7" fill="#ffffff"/>
+                  <circle cx="7" cy="4.5" r="0.7" fill="#ffffff"/>
+                  <circle cx="2.5" cy="6.5" r="0.7" fill="#ffffff"/>
+                  <circle cx="5.5" cy="6.5" r="0.7" fill="#ffffff"/>
+                  <circle cx="8.5" cy="6.5" r="0.7" fill="#ffffff"/>
+                </svg>
+              </button>
+              <button class="lang-btn" type="button" data-lang="ja" title="日本語" aria-label="日本語">
+                <svg viewBox="0 0 24 16" aria-hidden="true">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <circle cx="12" cy="8" r="4.6" fill="#bc002d"/>
+                </svg>
+              </button>
+              <button class="lang-btn" type="button" data-lang="ko" title="한국어" aria-label="한국어">
+                <svg viewBox="0 0 24 16" aria-hidden="true">
+                  <rect width="24" height="16" fill="#ffffff"/>
+                  <path d="M12 4.2 A3.8 3.8 0 0 1 12 11.8 A1.9 1.9 0 0 1 12 8 A1.9 1.9 0 0 0 12 4.2 Z" fill="#cd2e3a"/>
+                  <path d="M12 11.8 A3.8 3.8 0 0 1 12 4.2 A1.9 1.9 0 0 1 12 8 A1.9 1.9 0 0 0 12 11.8 Z" fill="#0047a0"/>
+                  <g stroke="#111827" stroke-width="0.9">
+                    <line x1="4.2" y1="4.4" x2="6.6" y2="2.6"/>
+                    <line x1="5.0" y1="5.4" x2="7.4" y2="3.6"/>
+                    <line x1="17.4" y1="2.6" x2="19.8" y2="4.4"/>
+                    <line x1="16.6" y1="3.6" x2="19.0" y2="5.4"/>
+                    <line x1="4.2" y1="11.6" x2="6.6" y2="13.4"/>
+                    <line x1="5.0" y1="10.6" x2="7.4" y2="12.4"/>
+                    <line x1="17.4" y1="13.4" x2="19.8" y2="11.6"/>
+                    <line x1="16.6" y1="12.4" x2="19.0" y2="10.6"/>
+                  </g>
+                </svg>
+              </button>
+            </div>
+            <button id="btn-toggle-brand" class="brand-toggle-btn" type="button" title="收合標題成單列" aria-label="收合或展開標題">▴</button>
+          </div>
         </div>
         <div class="brand-details">
           <div class="brand-header">
@@ -1200,20 +1274,11 @@
           </button>
         </div>
 
-        <!-- 整合式地圖設定面板（語系、自動導覽、標籤顯示、底部提示列開關） -->
+        <!-- 整合式地圖設定面板（自動導覽、標籤顯示、底部提示列開關） -->
         <div id="settings-panel" class="paper-panel settings-panel" role="dialog" aria-label="地圖設定">
           <div class="settings-header">
             <span id="settings-title" class="settings-title">⚙️ 地圖設定</span>
             <button id="btn-close-settings" class="detail-close" type="button" aria-label="關閉設定">✕</button>
-          </div>
-          <div class="settings-col">
-            <span id="settings-lang-label">顯示語系</span>
-            <div class="lang-switcher" role="group" aria-label="Language Switcher / 切換語言">
-              <button class="lang-btn is-active" type="button" data-lang="zh" title="繁體中文">繁中</button>
-              <button class="lang-btn" type="button" data-lang="en" title="English">EN</button>
-              <button class="lang-btn" type="button" data-lang="ja" title="日本語">日本語</button>
-              <button class="lang-btn" type="button" data-lang="ko" title="한국어">한국어</button>
-            </div>
           </div>
           <div class="settings-row">
             <span id="settings-tour-label">自動巡禮導覽</span>
@@ -12372,7 +12437,6 @@ function setLanguage(lang) {
   setText('settings-credit-prefix', ui.creditPrefix);
   setText('settings-credit-suffix', ui.creditSuffix);
   setText('settings-title', ui.settingsTitle);
-  setText('settings-lang-label', ui.settingsLang);
   setText('settings-tour-label', ui.settingsTourLabel);
   setText('settings-status-label', ui.settingsStatusLabel);
   setText('side-panel-title', ui.sideTitle);
