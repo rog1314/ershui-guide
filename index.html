@@ -268,33 +268,72 @@
       flex-wrap: wrap;
     }
 
-    /* 可愛漫畫標題卡 */
+    /* 可愛漫畫標題卡（支援收合成精巧單列，手機自動精簡省空間！） */
     .brand-card {
       pointer-events: auto;
-      padding: 11px 16px;
-      max-width: 460px;
+      padding: 8px 13px;
+      max-width: 400px;
+      transition: padding 0.18s ease;
     }
 
     .brand-card::before {
       display: none;
     }
 
-    .brand-header {
+    .brand-card.is-collapsed {
+      padding: 5px 10px;
+    }
+
+    .brand-card.is-collapsed .brand-details {
+      display: none;
+    }
+
+    .brand-title-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 5px;
+    }
+
+    .brand-toggle-btn {
+      appearance: none;
+      border: 1.5px solid var(--ink);
+      background: var(--page-soft);
+      color: var(--ink);
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.12s ease;
+    }
+
+    .brand-toggle-btn:hover {
+      background: #fff3b0;
+    }
+
+    .brand-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 4px;
+      margin-bottom: 3px;
       flex-wrap: wrap;
     }
 
-    /* 精巧四語系切換列（繁中 / EN / 日本語 / 한국어） */
+    /* 精巧四語系切換列（整合於設定頁中） */
     .lang-switcher {
-      display: inline-flex;
-      align-items: center;
-      gap: 2px;
-      padding: 2px;
-      border-radius: 999px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3px;
+      padding: 3px;
+      border-radius: 10px;
       background: var(--page-soft);
       border: 1.5px solid var(--ink);
     }
@@ -305,13 +344,14 @@
       background: transparent;
       color: var(--ink-muted);
       font-family: 'Noto Sans TC', sans-serif;
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
+      padding: 4px 4px;
+      border-radius: 7px;
       cursor: pointer;
       transition: background 0.12s ease, color 0.12s ease;
-      line-height: 1.3;
+      line-height: 1.25;
+      text-align: center;
     }
 
     .lang-btn:hover {
@@ -327,36 +367,41 @@
     .phase-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 2px 10px;
+      gap: 5px;
+      padding: 1.5px 8px;
       border-radius: 999px;
       background: #ffe066;
-      border: 2px solid var(--ink);
+      border: 1.5px solid var(--ink);
       color: var(--ink);
-      font-size: 10.5px;
+      font-size: 9.5px;
       font-weight: 900;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
     }
 
     .brand-title {
       font-family: 'Noto Sans TC', sans-serif;
-      font-size: 18px;
+      font-size: 15.5px;
       font-weight: 900;
-      letter-spacing: 0.03em;
-      line-height: 1.3;
+      letter-spacing: 0.02em;
+      line-height: 1.25;
       color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .brand-card.is-collapsed .brand-title {
+      font-size: 13.5px;
     }
 
     .brand-meta {
-      margin-top: 4px;
-      font-size: 11px;
+      margin-top: 3px;
+      font-size: 10.5px;
       color: var(--ink-muted);
-      line-height: 1.45;
+      line-height: 1.4;
       font-family: 'JetBrains Mono', 'Noto Sans TC', sans-serif;
     }
 
     .brand-credit {
-      margin-top: 4px;
+      margin-top: 3px;
       font-size: 9.5px;
       color: rgba(91, 104, 128, 0.72);
       line-height: 1.35;
@@ -376,78 +421,154 @@
       color: var(--accent);
     }
 
-    /* 右上角可愛漫畫按鈕與指北針 */
+    /* 右上角精巧模式切換與設定按鈕＋迷你指北針 */
+    .controls-stack {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
     .controls-cluster {
       pointer-events: auto;
       display: flex;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 6px;
+      flex-wrap: nowrap;
     }
 
     .view-switcher {
       display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 8px;
+      gap: 4px;
+      padding: 4px 6px;
     }
 
     .btn {
       appearance: none;
-      border: 2px solid var(--ink);
+      border: 1.8px solid var(--ink);
       background: var(--page-soft);
       color: var(--ink);
       font-family: 'Noto Sans TC', sans-serif;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.03em;
-      padding: 6px 12px;
-      border-radius: 12px;
+      letter-spacing: 0.02em;
+      padding: 4px 8px;
+      border-radius: 9px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      box-shadow: var(--comic-shadow-sm);
+      gap: 3px;
+      white-space: nowrap;
+      box-shadow: 2px 2px 0 var(--ink);
       transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.12s ease;
     }
 
     .btn:hover {
-      transform: translateY(-2px);
+      transform: translateY(-1px);
       background: #fff3b0;
     }
 
     .btn:active {
-      transform: translate(2px, 2px);
+      transform: translate(1.5px, 1.5px);
       box-shadow: 0 0 0 var(--ink);
     }
 
     .btn.is-active {
       background: var(--accent);
       color: #ffffff;
-      box-shadow: var(--comic-shadow-sm);
+      box-shadow: 2px 2px 0 var(--ink);
     }
 
     .btn-ghost {
-      padding: 6px 10px;
-      font-size: 11.5px;
+      padding: 4px 7px;
+      font-size: 11px;
     }
 
     .btn-ghost.is-active {
       background: var(--sage);
       color: #ffffff;
-      box-shadow: var(--comic-shadow-sm);
+      box-shadow: 2px 2px 0 var(--ink);
     }
 
-    /* 紙雕指北針圓卡 */
+    /* 設定頁浮動卡片（整合語系、自動導覽、標籤顯示、底部提示開關） */
+    .settings-panel {
+      pointer-events: auto;
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      width: 266px;
+      padding: 11px 13px;
+      z-index: 40;
+      display: none;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .settings-panel.is-open {
+      display: flex;
+    }
+
+    .settings-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 6px;
+      border-bottom: 1.5px dashed rgba(43, 52, 69, 0.22);
+    }
+
+    .settings-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .settings-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .settings-col {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .settings-footer {
+      padding-top: 6px;
+      border-top: 1px dashed rgba(43, 52, 69, 0.2);
+      font-size: 9.5px;
+      color: rgba(91, 104, 128, 0.78);
+      line-height: 1.4;
+      font-family: 'JetBrains Mono', 'Noto Sans TC', sans-serif;
+    }
+
+    .settings-footer a {
+      color: rgba(71, 85, 105, 0.9);
+      text-decoration: underline;
+      text-decoration-style: dotted;
+    }
+
+    /* 紙雕指北針圓卡（精巧縮小不佔空間） */
     .compass-card {
-      width: 52px;
-      height: 52px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
       cursor: pointer;
+      flex-shrink: 0;
       transition: transform 0.14s ease;
     }
 
@@ -902,24 +1023,115 @@
 
     .status-pill {
       pointer-events: auto;
-      padding: 8px 13px;
-      font-size: 11.5px;
+      padding: 5px 10px;
+      font-size: 11px;
       color: var(--ink-muted);
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
+    }
+
+    .status-pill.is-hidden {
+      display: none;
     }
 
     .status-pill strong {
       color: var(--ink);
     }
 
+    .status-close-btn {
+      appearance: none;
+      border: 1.2px solid rgba(43, 52, 69, 0.35);
+      background: var(--page-soft);
+      color: var(--ink-muted);
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      font-size: 10px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      margin-left: 2px;
+      flex-shrink: 0;
+    }
+
+    .status-close-btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
     @media (max-width: 900px) {
       .side-panel {
-        width: 240px;
+        width: 236px;
       }
       .brand-card {
         max-width: 100%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .ui-overlay {
+        padding: 8px 9px;
+      }
+      .top-bar {
+        gap: 6px;
+      }
+      .brand-card {
+        width: 100%;
+        max-width: 100%;
+      }
+      .controls-stack {
+        width: 100%;
+        align-items: flex-end;
+      }
+      .controls-cluster {
+        width: 100%;
+        justify-content: space-between;
+        gap: 4px;
+      }
+      .view-switcher {
+        flex: 1;
+        justify-content: space-between;
+        gap: 3px;
+        padding: 3px 4px;
+        overflow-x: auto;
+      }
+      .btn,
+      .btn-ghost {
+        font-size: 10.5px;
+        padding: 4px 6px;
+        border-radius: 8px;
+        gap: 2px;
+      }
+      .compass-card {
+        width: 34px;
+        height: 34px;
+      }
+      .settings-panel {
+        width: min(272px, calc(100vw - 18px));
+      }
+      .side-panel {
+        width: min(246px, calc(100vw - 24px));
+        max-height: 54vh;
+      }
+      .side-panel.is-collapsed {
+        width: auto;
+      }
+      .detail-card {
+        position: fixed;
+        left: 9px;
+        right: 9px;
+        bottom: 9px;
+        width: auto;
+        max-width: none;
+        z-index: 35;
+      }
+      .status-pill {
+        font-size: 10px;
+        padding: 4px 8px;
       }
     }
   </style>
@@ -935,39 +1147,41 @@
   <!-- 可愛漫畫 UI 介面 -->
   <div class="ui-overlay">
     <header class="top-bar">
-      <div class="paper-panel brand-card">
-        <div class="brand-header">
-          <span id="brand-pill" class="phase-pill">✨ ERSHUI TRAVEL MAP・二水觀光導覽</span>
-          <div class="lang-switcher" role="group" aria-label="Language Switcher / 切換語言">
-            <button class="lang-btn is-active" type="button" data-lang="zh" title="繁體中文">繁中</button>
-            <button class="lang-btn" type="button" data-lang="en" title="English">EN</button>
-            <button class="lang-btn" type="button" data-lang="ja" title="日本語">日本語</button>
-            <button class="lang-btn" type="button" data-lang="ko" title="한국어">한국어</button>
-          </div>
+      <div id="brand-card" class="paper-panel brand-card">
+        <div class="brand-title-row">
+          <h1 id="brand-title" class="brand-title">彰化縣二水鄉觀光地圖</h1>
+          <button id="btn-toggle-brand" class="brand-toggle-btn" type="button" title="收合標題成單列" aria-label="收合或展開標題">▴</button>
         </div>
-        <h1 id="brand-title" class="brand-title">彰化縣二水鄉觀光地圖</h1>
-        <p id="brand-meta" class="brand-meta">
-          二水漫遊指南｜精選 55 處在地景點、美食與便利商店・點擊地標直連 Google 地圖
-        </p>
-        <p class="brand-credit">
-          <span id="credit-prefix">製作人 涂榮宗 · </span><a class="credit-mail" href="mailto:rog1314@gmail.com">rog1314@gmail.com</a><span id="credit-suffix"> ｜ 更新：2026-12-04 (v1.0)</span>
-        </p>
+        <div class="brand-details">
+          <div class="brand-header">
+            <span id="brand-pill" class="phase-pill">✨ ERSHUI TRAVEL MAP・二水觀光導覽</span>
+          </div>
+          <p id="brand-meta" class="brand-meta">
+            二水漫遊指南｜精選 55 處在地景點、美食與便利商店・點擊地標直連 Google 地圖
+          </p>
+          <p class="brand-credit">
+            <span id="credit-prefix">製作人 涂榮宗 · </span><a class="credit-mail" href="mailto:rog1314@gmail.com">rog1314@gmail.com</a><span id="credit-suffix"> ｜ 更新：2026-12-04 (v1.0)</span>
+          </p>
+        </div>
       </div>
 
       <div class="controls-stack">
         <div class="controls-cluster">
-          <div class="paper-panel view-switcher" role="group" aria-label="平面與立體模式及自動導覽控制">
+          <div class="paper-panel view-switcher" role="group" aria-label="平面與立體模式、車站定位與設定">
             <button id="btn-flat-mode" class="btn" type="button" data-mode="2d" title="切換為清爽平面地圖模式（關閉特效與動畫）">
-              🗺️ 平面模式
+              🗺️ 平面
             </button>
             <button id="btn-3d-mode" class="btn is-active" type="button" data-mode="3d" title="切換為 3D 可愛漫畫立體模式（含完整動態特效）">
-              🧊 立體模式
+              🧊 立體
             </button>
-            <button id="btn-focus-origin" class="btn btn-ghost" type="button" title="回到二水火車站">
+            <button id="btn-focus-origin" class="btn btn-ghost" type="button" title="以二水火車站為中心">
               🎯 二水站
             </button>
-            <button id="btn-auto-tour" class="btn btn-ghost" type="button" title="依距火車站由近到遠順序自動巡禮導覽各地標">
-              🎬 自動導覽
+            <button id="btn-focus-yuanquan" class="btn btn-ghost" type="button" title="以源泉火車站為中心">
+              🚉 源泉站
+            </button>
+            <button id="btn-settings" class="btn btn-ghost" type="button" title="開啟語系、自動導覽、標籤與顯示設定" aria-expanded="false">
+              ⚙️ 設定
             </button>
           </div>
 
@@ -985,6 +1199,44 @@
             </div>
           </button>
         </div>
+
+        <!-- 整合式地圖設定面板（語系、自動導覽、標籤顯示、底部提示列開關） -->
+        <div id="settings-panel" class="paper-panel settings-panel" role="dialog" aria-label="地圖設定">
+          <div class="settings-header">
+            <span id="settings-title" class="settings-title">⚙️ 地圖設定</span>
+            <button id="btn-close-settings" class="detail-close" type="button" aria-label="關閉設定">✕</button>
+          </div>
+          <div class="settings-col">
+            <span id="settings-lang-label">顯示語系</span>
+            <div class="lang-switcher" role="group" aria-label="Language Switcher / 切換語言">
+              <button class="lang-btn is-active" type="button" data-lang="zh" title="繁體中文">繁中</button>
+              <button class="lang-btn" type="button" data-lang="en" title="English">EN</button>
+              <button class="lang-btn" type="button" data-lang="ja" title="日本語">日本語</button>
+              <button class="lang-btn" type="button" data-lang="ko" title="한국어">한국어</button>
+            </div>
+          </div>
+          <div class="settings-row">
+            <span id="settings-tour-label">自動巡禮導覽</span>
+            <button id="btn-auto-tour" class="btn btn-ghost" type="button" title="依距火車站由近到遠順序自動巡禮導覽各地標">
+              🎬 開始自動導覽
+            </button>
+          </div>
+          <div class="settings-row">
+            <span id="label-row-title">地圖標籤顯示</span>
+            <button id="btn-toggle-labels" class="filter-pill is-active" type="button" title="切換：智慧精簡防重疊 / 全部顯示 / 隱藏標籤">
+              💬 智慧精簡
+            </button>
+          </div>
+          <div class="settings-row">
+            <span id="settings-status-label">底部模式提示列</span>
+            <button id="btn-toggle-status" class="filter-pill is-active" type="button">
+              👁️ 顯示中
+            </button>
+          </div>
+          <div class="settings-footer">
+            <span id="settings-credit-prefix">製作人 涂榮宗 · </span><a href="mailto:rog1314@gmail.com">rog1314@gmail.com</a><span id="settings-credit-suffix"> ｜ 更新：2026-12-04 (v1.0)</span>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -1000,12 +1252,6 @@
             <button class="filter-pill" type="button" data-filter="spots">🏞️ 景點 (28)</button>
             <button class="filter-pill" type="button" data-filter="foods">🍜 美食 (23)</button>
             <button class="filter-pill" type="button" data-filter="stores">🏪 超商 (6)</button>
-          </div>
-          <div class="unified-label-row">
-            <span id="label-row-title">地圖標籤顯示</span>
-            <button id="btn-toggle-labels" class="filter-pill is-active" type="button" title="切換：智慧精簡防重疊 / 全部顯示 / 隱藏標籤">
-              💬 智慧精簡
-            </button>
           </div>
         </div>
         <div class="side-panel-body">
@@ -1042,10 +1288,11 @@
     </main>
 
     <footer class="bottom-bar">
-      <div class="paper-panel status-pill">
+      <div id="status-pill" class="paper-panel status-pill">
         <span><span id="hud-mode-prefix">模式：</span><strong id="hud-view-mode">立體模式（45度漫畫視角）</strong></span>
         <span>｜</span>
         <span id="hud-controls-hint">左鍵旋轉・右鍵平移・滾輪縮放</span>
+        <button id="btn-close-status" class="status-close-btn" type="button" title="隱藏底部模式提示列（可於設定重新開啟）" aria-label="隱藏底部模式提示列">✕</button>
       </div>
     </footer>
   </div>
@@ -6803,16 +7050,29 @@ const UI_TEXT = {
     brandMeta: '二水漫遊指南｜精選 55 處在地景點、美食與便利商店・點擊地標直連 Google 地圖',
     creditPrefix: '製作人 涂榮宗 · ',
     creditSuffix: ' ｜ 更新：2026-12-04 (v1.0)',
-    btnFlat: '🗺️ 平面模式',
+    btnFlat: '🗺️ 平面',
     btnFlatTitle: '切換為清爽平面地圖模式（關閉特效與動畫）',
-    btn3d: '🧊 立體模式',
+    btn3d: '🧊 立體',
     btn3dTitle: '切換為 3D 可愛漫畫立體模式（含完整動態特效）',
     btnOrigin: '🎯 二水站',
-    btnOriginTitle: '回到二水火車站',
-    btnAutoTour: '🎬 自動導覽',
+    btnOriginTitle: '以二水火車站為中心',
+    btnYuanquan: '🚉 源泉站',
+    btnYuanquanTitle: '以源泉火車站為中心',
+    btnSettings: '⚙️ 設定',
+    btnSettingsTitle: '開啟語系、自動導覽、標籤與顯示設定',
+    settingsTitle: '⚙️ 地圖設定',
+    settingsLang: '顯示語系',
+    settingsTourLabel: '自動巡禮導覽',
+    settingsStatusLabel: '底部模式提示列',
+    statusShown: '👁️ 顯示中',
+    statusHidden: '🙈 已隱藏',
+    btnAutoTour: '🎬 開始自動導覽',
     btnAutoTourTitle: '依距火車站由近到遠順序自動巡禮導覽各地標',
-    tourProgress: (cur, total) => `⏸️ 導覽 ${cur}/${total}`,
+    tourProgress: (cur, total) => `⏸️ 導覽中 ${cur}/${total}`,
     tourHud: (cur, total, name) => `自動導覽 (${cur}/${total})：${name}`,
+    brandToggleExpandTitle: '展開完整標題與說明',
+    brandToggleCollapseTitle: '收合標題成單列',
+    statusCloseTitle: '隱藏底部模式提示列（可於設定重新開啟）',
     compassTitle: '點擊回正預設視角（以二水車站為中心左轉 45°）',
     sideTitle: '📍 二水地標導覽',
     btnCollapse: '收合',
@@ -6851,16 +7111,29 @@ const UI_TEXT = {
     brandMeta: '55 curated local sights, eats & stores · Tap any landmark for Google Maps',
     creditPrefix: 'Created by Tu Jung-Tsung · ',
     creditSuffix: ' | Updated: 2026-12-04 (v1.0)',
-    btnFlat: '🗺️ 2D Flat',
+    btnFlat: '🗺️ 2D',
     btnFlatTitle: 'Switch to clean 2D flat map (no animations)',
-    btn3d: '🧊 3D View',
+    btn3d: '🧊 3D',
     btn3dTitle: 'Switch to interactive 3D comic diorama view',
-    btnOrigin: '🎯 Station',
+    btnOrigin: '🎯 Ershui',
     btnOriginTitle: 'Center on Ershui Railway Station',
-    btnAutoTour: '🎬 Auto Tour',
+    btnYuanquan: '🚉 Yuanquan',
+    btnYuanquanTitle: 'Center on Yuanquan Railway Station',
+    btnSettings: '⚙️ Settings',
+    btnSettingsTitle: 'Open language, tour, label & display settings',
+    settingsTitle: '⚙️ Map Settings',
+    settingsLang: 'Language',
+    settingsTourLabel: 'Auto Tour',
+    settingsStatusLabel: 'Bottom Status Bar',
+    statusShown: '👁️ Visible',
+    statusHidden: '🙈 Hidden',
+    btnAutoTour: '🎬 Start Auto Tour',
     btnAutoTourTitle: 'Automatically tour landmarks from nearest to farthest',
     tourProgress: (cur, total) => `⏸️ Tour ${cur}/${total}`,
     tourHud: (cur, total, name) => `Auto Tour (${cur}/${total}): ${name}`,
+    brandToggleExpandTitle: 'Expand title & info',
+    brandToggleCollapseTitle: 'Collapse title to one line',
+    statusCloseTitle: 'Hide status bar (re-enable in Settings)',
     compassTitle: 'Reset compass to default 45° orientation',
     sideTitle: '📍 Ershui Guide',
     btnCollapse: 'Hide',
@@ -6899,16 +7172,29 @@ const UI_TEXT = {
     brandMeta: '厳選55スポット・グルメ・コンビニ｜ピンをクリックでGoogleマップ連携',
     creditPrefix: '制作：涂榮宗 · ',
     creditSuffix: ' ｜ 更新：2026-12-04 (v1.0)',
-    btnFlat: '🗺️ 平面モード',
+    btnFlat: '🗺️ 平面',
     btnFlatTitle: 'シンプルな2D平面マップに切替（アニメーション停止）',
-    btn3d: '🧊 立体モード',
+    btn3d: '🧊 立体',
     btn3dTitle: '3Dコミック立体マップに切替',
     btnOrigin: '🎯 二水駅',
-    btnOriginTitle: '二水駅へ移動',
-    btnAutoTour: '🎬 自動ツアー',
+    btnOriginTitle: '二水駅を中心に表示',
+    btnYuanquan: '🚉 源泉駅',
+    btnYuanquanTitle: '源泉駅を中心に表示',
+    btnSettings: '⚙️ 設定',
+    btnSettingsTitle: '言語・自動ツアー・ラベル・表示設定を開く',
+    settingsTitle: '⚙️ マップ設定',
+    settingsLang: '表示言語',
+    settingsTourLabel: '自動ガイドツアー',
+    settingsStatusLabel: '下部ステータスバー',
+    statusShown: '👁️ 表示中',
+    statusHidden: '🙈 非表示',
+    btnAutoTour: '🎬 自動ツアー開始',
     btnAutoTourTitle: '二水駅から近い順にスポットを自動案内',
-    tourProgress: (cur, total) => `⏸️ 案内 ${cur}/${total}`,
+    tourProgress: (cur, total) => `⏸️ 案内中 ${cur}/${total}`,
     tourHud: (cur, total, name) => `自動ツアー (${cur}/${total})：${name}`,
+    brandToggleExpandTitle: 'タイトルを展開',
+    brandToggleCollapseTitle: 'タイトルを1行に折りたたむ',
+    statusCloseTitle: 'ステータスバーを隠す（設定から再表示可）',
     compassTitle: 'デフォルト視点（45°回転）へ戻す',
     sideTitle: '📍 二水スポット案内',
     btnCollapse: '閉じる',
@@ -6947,16 +7233,29 @@ const UI_TEXT = {
     brandMeta: '엄선 55곳 명소·맛집·편의점｜마커 클릭 시 Google 지도 바로 연결',
     creditPrefix: '제작: 투룽쭝(涂榮宗) · ',
     creditSuffix: ' ｜ 업데이트: 2026-12-04 (v1.0)',
-    btnFlat: '🗺️ 평면 모드',
+    btnFlat: '🗺️ 평면',
     btnFlatTitle: '깔끔한 2D 평면 지도로 전환 (애니메이션 끄기)',
-    btn3d: '🧊 입체 모드',
+    btn3d: '🧊 입체',
     btn3dTitle: '3D 카툰 입체 지도로 전환',
     btnOrigin: '🎯 얼수이역',
-    btnOriginTitle: '얼수이 기차역으로 이동',
-    btnAutoTour: '🎬 자동 투어',
+    btnOriginTitle: '얼수이 기차역 중심으로 이동',
+    btnYuanquan: '🚉 위안취안역',
+    btnYuanquanTitle: '위안취안 기차역 중심으로 이동',
+    btnSettings: '⚙️ 설정',
+    btnSettingsTitle: '언어, 자동 투어, 라벨 및 표시 설정 열기',
+    settingsTitle: '⚙️ 지도 설정',
+    settingsLang: '언어 선택',
+    settingsTourLabel: '자동 가이드 투어',
+    settingsStatusLabel: '하단 상태 표시줄',
+    statusShown: '👁️ 표시 중',
+    statusHidden: '🙈 숨김',
+    btnAutoTour: '🎬 자동 투어 시작',
     btnAutoTourTitle: '얼수이역에서 가까운 순서대로 자동 투어',
     tourProgress: (cur, total) => `⏸️ 투어 ${cur}/${total}`,
     tourHud: (cur, total, name) => `자동 투어 (${cur}/${total}): ${name}`,
+    brandToggleExpandTitle: '제목 펼치기',
+    brandToggleCollapseTitle: '제목 한 줄로 접기',
+    statusCloseTitle: '하단 표시줄 숨기기 (설정에서 다시 켜기)',
     compassTitle: '기본 45° 시점으로 방향 초기화',
     sideTitle: '📍 얼수이 명소 안내',
     btnCollapse: '접기',
@@ -11566,7 +11865,17 @@ const btnFlatMode = document.getElementById('btn-flat-mode');
 const btn3dMode = document.getElementById('btn-3d-mode');
 const btnAutoTour = document.getElementById('btn-auto-tour');
 const btnFocusOrigin = document.getElementById('btn-focus-origin');
+const btnFocusYuanquan = document.getElementById('btn-focus-yuanquan');
+const btnSettings = document.getElementById('btn-settings');
+const settingsPanel = document.getElementById('settings-panel');
+const btnCloseSettings = document.getElementById('btn-close-settings');
 const btnToggleLabels = document.getElementById('btn-toggle-labels');
+const btnToggleStatus = document.getElementById('btn-toggle-status');
+const statusPillEl = document.getElementById('status-pill');
+const btnCloseStatus = document.getElementById('btn-close-status');
+const brandCardEl = document.getElementById('brand-card');
+const brandTitleEl = document.getElementById('brand-title');
+const btnToggleBrand = document.getElementById('btn-toggle-brand');
 const compassResetBtn = document.getElementById('compass-reset');
 const compassDial = document.getElementById('compass-dial');
 
@@ -11756,11 +12065,86 @@ btnFlatMode.addEventListener('click', () => setMapMode('2d'));
 btn3dMode.addEventListener('click', () => setMapMode('3d'));
 
 btnAutoTour.addEventListener('click', () => {
-  if (isAutoTour) stopAutoTour();
-  else startAutoTour();
+  if (isAutoTour) {
+    stopAutoTour();
+  } else {
+    setSettingsOpen(false);
+    startAutoTour();
+  }
 });
 
 btnFocusOrigin.addEventListener('click', () => selectLandmark(1, true));
+if (btnFocusYuanquan) {
+  btnFocusYuanquan.addEventListener('click', () => selectLandmark(5, true));
+}
+
+// 標題卡單列收合／展開切換（手機窄螢幕特別省空間！）
+function setBrandCollapsed(collapsed) {
+  if (!brandCardEl || !btnToggleBrand) return;
+  brandCardEl.classList.toggle('is-collapsed', collapsed);
+  btnToggleBrand.textContent = collapsed ? '▾' : '▴';
+  const ui = tUI();
+  btnToggleBrand.title = collapsed ? ui.brandToggleExpandTitle : ui.brandToggleCollapseTitle;
+}
+
+if (btnToggleBrand) {
+  btnToggleBrand.addEventListener('click', () => {
+    setBrandCollapsed(!brandCardEl.classList.contains('is-collapsed'));
+  });
+}
+if (brandTitleEl) {
+  brandTitleEl.style.cursor = 'pointer';
+  brandTitleEl.addEventListener('click', () => {
+    setBrandCollapsed(!brandCardEl.classList.contains('is-collapsed'));
+  });
+}
+
+// 整合式設定頁開關（點擊外部自動收起）
+function setSettingsOpen(open) {
+  if (!settingsPanel || !btnSettings) return;
+  settingsPanel.classList.toggle('is-open', open);
+  btnSettings.classList.toggle('is-active', open);
+  btnSettings.setAttribute('aria-expanded', String(open));
+}
+
+if (btnSettings) {
+  btnSettings.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setSettingsOpen(!settingsPanel.classList.contains('is-open'));
+  });
+}
+if (btnCloseSettings) {
+  btnCloseSettings.addEventListener('click', () => setSettingsOpen(false));
+}
+document.addEventListener('click', (e) => {
+  if (
+    settingsPanel &&
+    settingsPanel.classList.contains('is-open') &&
+    !settingsPanel.contains(e.target) &&
+    e.target !== btnSettings
+  ) {
+    setSettingsOpen(false);
+  }
+});
+
+// 底部模式提示列顯示／關閉控制
+let isStatusBarVisible = true;
+function setStatusBarVisible(visible) {
+  isStatusBarVisible = Boolean(visible);
+  if (statusPillEl) statusPillEl.classList.toggle('is-hidden', !isStatusBarVisible);
+  if (btnToggleStatus) {
+    const ui = tUI();
+    btnToggleStatus.textContent = isStatusBarVisible ? ui.statusShown : ui.statusHidden;
+    btnToggleStatus.classList.toggle('is-active', isStatusBarVisible);
+  }
+}
+
+if (btnCloseStatus) {
+  btnCloseStatus.addEventListener('click', () => setStatusBarVisible(false));
+}
+if (btnToggleStatus) {
+  btnToggleStatus.addEventListener('click', () => setStatusBarVisible(!isStatusBarVisible));
+}
 
 // 點擊指北針：回正至「左轉 45°」預設方向（平面模式直接定格回正，立體模式平順轉正）
 compassResetBtn.addEventListener('click', () => {
@@ -11985,6 +12369,12 @@ function setLanguage(lang) {
   setText('brand-meta', ui.brandMeta);
   setText('credit-prefix', ui.creditPrefix);
   setText('credit-suffix', ui.creditSuffix);
+  setText('settings-credit-prefix', ui.creditPrefix);
+  setText('settings-credit-suffix', ui.creditSuffix);
+  setText('settings-title', ui.settingsTitle);
+  setText('settings-lang-label', ui.settingsLang);
+  setText('settings-tour-label', ui.settingsTourLabel);
+  setText('settings-status-label', ui.settingsStatusLabel);
   setText('side-panel-title', ui.sideTitle);
   setText('label-row-title', ui.labelRowTitle);
   setText('metric-dist-label', ui.metricDistLabel);
@@ -11997,6 +12387,24 @@ function setLanguage(lang) {
   btn3dMode.title = ui.btn3dTitle;
   btnFocusOrigin.textContent = ui.btnOrigin;
   btnFocusOrigin.title = ui.btnOriginTitle;
+  if (btnFocusYuanquan) {
+    btnFocusYuanquan.textContent = ui.btnYuanquan;
+    btnFocusYuanquan.title = ui.btnYuanquanTitle;
+  }
+  if (btnSettings) {
+    btnSettings.textContent = ui.btnSettings;
+    btnSettings.title = ui.btnSettingsTitle;
+  }
+  if (btnToggleBrand && brandCardEl) {
+    const bCol = brandCardEl.classList.contains('is-collapsed');
+    btnToggleBrand.title = bCol ? ui.brandToggleExpandTitle : ui.brandToggleCollapseTitle;
+  }
+  if (btnCloseStatus) {
+    btnCloseStatus.title = ui.statusCloseTitle;
+  }
+  if (btnToggleStatus) {
+    btnToggleStatus.textContent = isStatusBarVisible ? ui.statusShown : ui.statusHidden;
+  }
   btnAutoTour.title = ui.btnAutoTourTitle;
   compassResetBtn.title = ui.compassTitle;
 
@@ -12065,6 +12473,16 @@ try {
     setLanguage(savedLang);
   }
 } catch (_) {}
+
+// 手機／窄螢幕預設收合標題成單列、收合左側導覽、隱藏底部模式列，保留最大地圖可視空間！
+if (window.innerWidth <= 768) {
+  setBrandCollapsed(true);
+  setStatusBarVisible(false);
+  if (sidePanel && !sidePanel.classList.contains('is-collapsed')) {
+    sidePanel.classList.add('is-collapsed');
+    btnCollapsePanel.textContent = tUI().btnExpand;
+  }
+}
 
 // ============================================================================
 // 10. 懸浮地標標籤 3D → 2D 投影與「智慧防雜亂碰撞隱藏」系統
