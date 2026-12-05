@@ -114,6 +114,15 @@
       border-color: #15803d;
     }
 
+    /* 平面模式：所有景點標籤統一置於圖示正下方，緊貼精巧不跑位！ */
+    #labels-layer.is-flat-mode .landmark-label {
+      transform: translate(-50%, 4px);
+      font-size: 10px;
+      padding: 2px 7px 2px 3px;
+      border-width: 1.6px;
+      box-shadow: 1.5px 1.5px 0 var(--ink);
+    }
+
     /* 重新規劃的「功能分類與標籤控制膠囊列」 */
     .controls-stack {
       pointer-events: auto;
@@ -655,7 +664,8 @@
     }
 
     .side-panel.is-collapsed {
-      width: 162px;
+      width: auto;
+      min-width: 184px;
     }
 
     .side-panel.is-collapsed .side-panel-controls,
@@ -720,6 +730,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      white-space: nowrap;
     }
 
     .panel-toggle-btn {
@@ -731,6 +742,8 @@
       font-size: 11px;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .panel-toggle-btn:hover {
@@ -1234,7 +1247,7 @@
             二水漫遊指南｜精選 55 處在地景點、美食與便利商店・點擊地標直連 Google 地圖
           </p>
           <p class="brand-credit">
-            <span id="credit-prefix">製作人 涂榮宗 · </span><a class="credit-mail" href="mailto:rog1314@gmail.com">rog1314@gmail.com</a><span id="credit-suffix"> ｜ 更新：2026-12-04 (v1.0)</span>
+            <span id="credit-prefix">製作人 涂榮宗 · </span><a class="credit-mail" href="mailto:rog1314@gmail.com">rog1314@gmail.com</a><span id="credit-suffix"> ｜ 更新：2026-12-05 (v1.1)</span>
           </p>
         </div>
       </div>
@@ -1299,7 +1312,7 @@
             </button>
           </div>
           <div class="settings-footer">
-            <span id="settings-credit-prefix">製作人 涂榮宗 · </span><a href="mailto:rog1314@gmail.com">rog1314@gmail.com</a><span id="settings-credit-suffix"> ｜ 更新：2026-12-04 (v1.0)</span>
+            <span id="settings-credit-prefix">製作人 涂榮宗 · </span><a href="mailto:rog1314@gmail.com">rog1314@gmail.com</a><span id="settings-credit-suffix"> ｜ 更新：2026-12-05 (v1.1)</span>
           </div>
         </div>
       </div>
@@ -1553,10 +1566,10 @@ const LANDMARKS = [
     name: '源泉車站',
     shortName: '源泉車站',
     category: '鐵道文化',
-    lat: 23.79768,
-    lng: 120.64218,
+    lat: 23.79821,
+    lng: 120.64134,
     color: '#38bdf8',
-    note: '合興村英義路旁（集集支線首座無人招呼站），921 重建素雅洗石子小站體配日式月台遮雨棚與馬賽克拼貼牆。',
+    note: '合興村英義路北側、緊鄰集集支線（首座無人招呼站），921 重建素雅洗石子小站體配日式月台遮雨棚與馬賽克拼貼牆。',
   },
   {
     id: 6,
@@ -1641,8 +1654,8 @@ const LANDMARKS = [
     name: '二水車站四神湯',
     shortName: '車站四神湯',
     category: '在地小吃',
-    lat: 23.81244,
-    lng: 120.61838,
+    lat: 23.81234,
+    lng: 120.61850,
     color: '#b45309',
     note: '文化村惠民路 239 號旁巷口（緊鄰惠民路南側），黃昏出攤的無名白鐵推車古早味四神湯。',
   },
@@ -2041,8 +2054,8 @@ const LANDMARKS = [
     name: '陳記小籠包',
     shortName: '陳記小籠包',
     category: '在地小吃',
-    lat: 23.80998,
-    lng: 120.61538,
+    lat: 23.81006,
+    lng: 120.61533,
     color: '#f97316',
     note: '二水村員集路三段 629 號（安德宮與市場口炒麵之間），手工現包皮薄飽滿人氣小籠包與鮮奶饅頭。',
   },
@@ -2767,6 +2780,26 @@ const GEO_ROADS = [
       [23.79503, 120.65005], // 銜接水森路（縣道 152）
     ],
   },
+  {
+    id: 'yuemeiLane',
+    name: '月眉巷（員集路二段經八堡一二圳取水口旁北上接二水國中）',
+    surfaceLabel: '月眉巷',
+    labelT: 0.52,
+    labelSize: 0.48,
+    width: 0.28,
+    color: '#64748b',
+    centerLineColor: null,
+    points: [
+      [23.79995, 120.64507], // 接員集路二段（八堡一二圳取水口南側）
+      [23.80056, 120.64496], // 經八堡一二圳取水口西側北上
+      [23.80112, 120.64510], // 沿跑水節河道西側彎行
+      [23.80155, 120.64561],
+      [23.80187, 120.64610], // 東折彎角
+      [23.80220, 120.64583], // 轉往西北直通二水國中
+      [23.80248, 120.64527],
+      [23.80272, 120.64495], // 銜接二水國中操場西南側
+    ],
+  },
 ];
 
 /**
@@ -2958,16 +2991,16 @@ const GEO_ROUTES = {
       [23.79922, 120.65283],
       [23.79954, 120.65187],
       [23.79955, 120.65108],
-      [23.80037, 120.65068],
-      [23.80052, 120.65028],
-      [23.80052, 120.64982],
-      [23.80038, 120.64933],
-      [23.79978, 120.64826],
-      [23.79973, 120.64786],
-      [23.79994, 120.64717],
-      [23.80066, 120.6465],
-      [23.80073, 120.64593],
-      [23.80058, 120.64525],
+      [23.80065, 120.65054], // 穿過員集路二段北側進入二水跑水節河道段
+      [23.80105, 120.65030],
+      [23.80160, 120.64978], // 二水跑水節 S 型河道東拱彎
+      [23.80169, 120.64905],
+      [23.80121, 120.64836], // 中段曲流
+      [23.80110, 120.64767],
+      [23.80137, 120.64691], // 西拱彎（緊鄰月眉巷東側）
+      [23.80128, 120.64627],
+      [23.80096, 120.64566],
+      [23.80058, 120.64525], // 匯入八堡一二圳取水口分水門
     ],
   },
 
@@ -7114,7 +7147,7 @@ const UI_TEXT = {
     brandTitle: '彰化縣二水鄉觀光地圖',
     brandMeta: '二水漫遊指南｜精選 55 處在地景點、美食與便利商店・點擊地標直連 Google 地圖',
     creditPrefix: '製作人 涂榮宗 · ',
-    creditSuffix: ' ｜ 更新：2026-12-04 (v1.0)',
+    creditSuffix: ' ｜ 更新：2026-12-05 (v1.1)',
     btnFlat: '🗺️ 平面',
     btnFlatTitle: '切換為清爽平面地圖模式（關閉特效與動畫）',
     btn3d: '🧊 立體',
@@ -7175,7 +7208,7 @@ const UI_TEXT = {
     brandTitle: 'Ershui Township Travel Map',
     brandMeta: '55 curated local sights, eats & stores · Tap any landmark for Google Maps',
     creditPrefix: 'Created by Tu Jung-Tsung · ',
-    creditSuffix: ' | Updated: 2026-12-04 (v1.0)',
+    creditSuffix: ' | Updated: 2026-12-05 (v1.1)',
     btnFlat: '🗺️ 2D',
     btnFlatTitle: 'Switch to clean 2D flat map (no animations)',
     btn3d: '🧊 3D',
@@ -7236,7 +7269,7 @@ const UI_TEXT = {
     brandTitle: '彰化県二水郷 観光マップ',
     brandMeta: '厳選55スポット・グルメ・コンビニ｜ピンをクリックでGoogleマップ連携',
     creditPrefix: '制作：涂榮宗 · ',
-    creditSuffix: ' ｜ 更新：2026-12-04 (v1.0)',
+    creditSuffix: ' ｜ 更新：2026-12-05 (v1.1)',
     btnFlat: '🗺️ 平面',
     btnFlatTitle: 'シンプルな2D平面マップに切替（アニメーション停止）',
     btn3d: '🧊 立体',
@@ -7297,7 +7330,7 @@ const UI_TEXT = {
     brandTitle: '장화현 얼수이향 관광지도',
     brandMeta: '엄선 55곳 명소·맛집·편의점｜마커 클릭 시 Google 지도 바로 연결',
     creditPrefix: '제작: 투룽쭝(涂榮宗) · ',
-    creditSuffix: ' ｜ 업데이트: 2026-12-04 (v1.0)',
+    creditSuffix: ' ｜ 업데이트: 2026-12-05 (v1.1)',
     btnFlat: '🗺️ 평면',
     btnFlatTitle: '깔끔한 2D 평면 지도로 전환 (애니메이션 끄기)',
     btn3d: '🧊 입체',
@@ -7718,7 +7751,7 @@ scene.fog = new THREE.Fog('#d8f2ff', 210, 490);
 const camera = new THREE.PerspectiveCamera(
   36,
   window.innerWidth / window.innerHeight,
-  0.4,
+  0.15,
   1200
 );
 camera.position.set(
@@ -7744,7 +7777,7 @@ const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.dampingFactor = 0.075;
 controls.screenSpacePanning = false;
-controls.minDistance = 6.5;
+controls.minDistance = 2.6;
 controls.maxDistance = 172;
 controls.maxPolarAngle = Math.PI * 0.47;
 controls.target.set(
@@ -8674,6 +8707,8 @@ const animatedFarmers = [];
 const animatedKids = [];
 const animatedMonkeys = [];
 const animatedCassiaVisitors = [];
+const animatedWaterRunners = [];
+let animatedTugOfWar = null;
 
 function createPaperCyclistMesh(jerseyColor, bikeColor) {
   const g = new THREE.Group();
@@ -11418,6 +11453,9 @@ function buildGeographicFeatures() {
   const babaoOneCurve = createFlatCanal(GEO_ROUTES.babaoCanalOne, '#5ecbf0', 2.45, 0, 6, 0.08);
   const babaoTwoCurve = createFlatCanal(GEO_ROUTES.babaoCanalTwo, '#6cd3f5', 2.45, 0, 6, 0.08);
 
+  // --- F2. 二水跑水節專屬河道慶典（S 型跑水河道＋14 位戲水奔跑民眾＋水花圈＋紅金慶典拱門＋「二水跑水節」地景標示） ---
+  buildWaterRunningFestival(babaoMainCurve);
+
   // --- G. 可愛漫畫蓬鬆立體植栽（粉紅花旗木夾道＋車站後方山麓小樹林＋八卦山脈濃密綠林） ---
   buildPapercraftFoliage(jijiCurve, mountainWorldPts, roadCurveMap);
 
@@ -11449,6 +11487,261 @@ function buildGeographicFeatures() {
     allCampusZones
   );
   buildMonochromeMiniHouses(roadCurveMap, extraAvoidCurves, allCampusZones, placedFarmZones);
+}
+
+/**
+ * 建立「二水跑水節」河道實景慶典（14 位穿著斗笠與繽紛服飾在八堡圳水中奔跑戲水的民眾、水花波紋、慶典紅金拱門與清晰「二水跑水節」標示）
+ */
+function buildWaterRunningFestival(babaoMainCurve) {
+  if (!babaoMainCurve) return;
+  const rng = makeRng(20261205);
+
+  // 精準找出 S 型跑水河道段起點（員集路二段北側）與終點（八堡一二圳取水口前）的曲線參數 t
+  const startPt = latLngToWorld(23.80105, 120.65030);
+  const endPt = latLngToWorld(23.80078, 120.64548);
+  const findClosestT = (tx, tz) => {
+    let bestT = 0.72;
+    let bestD = Infinity;
+    for (let i = 0; i <= 240; i++) {
+      const t = i / 240;
+      const p = babaoMainCurve.getPointAt(t);
+      const d = Math.hypot(p.x - tx, p.z - tz);
+      if (d < bestD) {
+        bestD = d;
+        bestT = t;
+      }
+    }
+    return bestT;
+  };
+  const tStart = Math.min(0.95, findClosestT(startPt.x, startPt.z));
+  const tEnd = Math.max(tStart + 0.06, findClosestT(endPt.x, endPt.z));
+  const tArch = Math.max(tStart + 0.02, tEnd - 0.015);
+
+  // 1. 精巧清晰的「二水跑水節」地景標示（字級精緻縮小、緊鄰 S 型跑水河道北側草地）
+  const labelAnchor = latLngToWorld(23.80168, 120.64795);
+  createGroundTextDecal('🌊 二水跑水節', labelAnchor.x, labelAnchor.z, {
+    y: 0.16,
+    worldHeight: 0.78,
+    textColor: '#dc2626',
+    strokeColor: 'rgba(255, 255, 255, 0.98)',
+    opacity: 0.98,
+    targetGroup: layers.babao,
+  });
+
+  // 2. 橫跨跑水河道的迷你紅金「二水跑水節」慶典拱門（依標示移至靠近八堡一二圳取水口河道處！）
+  const archPos = babaoMainCurve.getPointAt(tArch);
+  const archTan = babaoMainCurve.getTangentAt(tArch).normalize();
+  const archGroup = new THREE.Group();
+  const redMat = createPaperMaterial('#dc2626');
+  const goldMat = createPaperMaterial('#facc15');
+
+  [-0.64, 0.64].forEach((sideX) => {
+    const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.065, 1.05, 8), redMat);
+    pillar.position.set(sideX, 0.52, 0);
+    pillar.castShadow = true;
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.11, 0.1, 8), goldMat);
+    base.position.set(sideX, 0.05, 0);
+    archGroup.add(pillar, base);
+  });
+  const beam = new THREE.Mesh(new THREE.BoxGeometry(1.48, 0.18, 0.14), redMat);
+  beam.position.set(0, 1.04, 0);
+  beam.castShadow = true;
+  const topTrim = new THREE.Mesh(new THREE.BoxGeometry(1.56, 0.06, 0.18), goldMat);
+  topTrim.position.set(0, 1.16, 0);
+  archGroup.add(beam, topTrim);
+
+  // 拱門雙面「二水跑水節」鮮明牌匾
+  const signCanvas = document.createElement('canvas');
+  signCanvas.width = 256;
+  signCanvas.height = 64;
+  const sCtx = signCanvas.getContext('2d');
+  sCtx.fillStyle = '#fef2f2';
+  sCtx.fillRect(0, 0, 256, 64);
+  sCtx.strokeStyle = '#f59e0b';
+  sCtx.lineWidth = 6;
+  sCtx.strokeRect(3, 3, 250, 58);
+  sCtx.fillStyle = '#b91c1c';
+  sCtx.font = '900 36px "Noto Sans TC", sans-serif';
+  sCtx.textAlign = 'center';
+  sCtx.textBaseline = 'middle';
+  sCtx.fillText('二水跑水節', 128, 34);
+  const signTex = new THREE.CanvasTexture(signCanvas);
+  signTex.colorSpace = THREE.SRGBColorSpace;
+  const signMat = new THREE.MeshBasicMaterial({ map: signTex, side: THREE.DoubleSide });
+  const signPlane = new THREE.Mesh(new THREE.PlaneGeometry(1.22, 0.3), signMat);
+  signPlane.position.set(0, 1.05, 0.08);
+  const signPlaneBack = signPlane.clone();
+  signPlaneBack.position.z = -0.08;
+  signPlaneBack.rotation.y = Math.PI;
+  archGroup.add(signPlane, signPlaneBack);
+
+  archGroup.position.set(archPos.x, 0.06, archPos.z);
+  archGroup.rotation.y = Math.atan2(archTan.x, archTan.z);
+  layers.babao.add(archGroup);
+
+  // 3. 河道中奔跑戲水的 14 位跑水節參加者（戴斗笠／持祈福彩旗＋腳下白色波紋水花圈，順水奔跑超有活力！）
+  const runnerColors = ['#ff5a5f', '#f59e0b', '#38bdf8', '#34d399', '#f472b6', '#a78bfa', '#fb923c', '#facc15'];
+  const splashGeo = new THREE.RingGeometry(0.08, 0.17, 14);
+  splashGeo.rotateX(-Math.PI / 2);
+  const splashMat = new THREE.MeshBasicMaterial({
+    color: '#ffffff',
+    transparent: true,
+    opacity: 0.82,
+    side: THREE.DoubleSide,
+    depthWrite: false,
+  });
+
+  const runnerCount = 14;
+  for (let i = 0; i < runnerCount; i++) {
+    const runnerGroup = new THREE.Group();
+    const isKid = i % 4 === 3;
+    const person = createPaperPersonMesh(runnerColors[i % runnerColors.length], isKid ? 0.72 : 0.94);
+
+    // 經典跑水節「竹編斗笠」或「領跑紅金祈福小旗」
+    if (i % 3 === 0) {
+      const hat = new THREE.Mesh(
+        new THREE.ConeGeometry(0.13, 0.07, 10),
+        createPaperMaterial('#e8c97a')
+      );
+      hat.position.y = (isKid ? 0.72 : 0.94) * 0.72 * 0.48;
+      person.add(hat);
+    }
+    if (i === 0 || i === 5 || i === 10) {
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.42, 5), createPaperMaterial('#f8fafc'));
+      pole.position.set(0.09, 0.24, 0.03);
+      const flag = new THREE.Mesh(
+        new THREE.BoxGeometry(0.18, 0.11, 0.015),
+        createPaperMaterial(i === 0 ? '#ef4444' : '#f59e0b')
+      );
+      flag.position.set(0.18, 0.39, 0.03);
+      person.add(pole, flag);
+    }
+
+    const splash = new THREE.Mesh(splashGeo, splashMat);
+    splash.position.y = 0.02;
+    runnerGroup.add(person, splash);
+    layers.life.add(runnerGroup);
+
+    const tInit = tStart + ((i + rng() * 0.45) / runnerCount) * (tEnd - tStart);
+    animatedWaterRunners.push({
+      mesh: runnerGroup,
+      person,
+      splash,
+      curve: babaoMainCurve,
+      t: tInit,
+      tStart,
+      tEnd,
+      speedT: 0.016 + rng() * 0.008,
+      laneOffset: ((i % 3) - 1) * 0.18 + (rng() - 0.5) * 0.06,
+      phase: rng() * Math.PI * 2,
+    });
+  }
+
+  // 4. 灰色泥巴田＋熱血泥巴拔河大賽（位於八堡一二圳取水口東側、跑水河道與員集路二段之間綠地！）
+  const mudCenter = latLngToWorld(23.80056, 120.64635);
+  const mudGroup = new THREE.Group();
+  mudGroup.position.set(mudCenter.x, 0.02, mudCenter.z);
+  mudGroup.rotation.y = 0.06;
+
+  // 外圍淡土灰田埂＋中央濕潤深灰泥巴田
+  const mudBund = new THREE.Mesh(
+    new THREE.BoxGeometry(1.16, 0.055, 1.56),
+    createPaperMaterial('#9e988d')
+  );
+  mudBund.position.y = 0.028;
+  mudBund.receiveShadow = true;
+  addPaperEdges(mudBund, 28, '#5b564e', 0.45);
+
+  const mudField = new THREE.Mesh(
+    new THREE.BoxGeometry(1.0, 0.045, 1.4),
+    createPaperMaterial('#767d84')
+  );
+  mudField.position.y = 0.042;
+  mudField.receiveShadow = true;
+
+  // 幾處濕滑深灰泥巴水窪與中央勝負白線
+  const puddleMat = createPaperMaterial('#5e666e');
+  [
+    [-0.18, -0.32, 0.28, 0.22],
+    [0.16, 0.28, 0.3, 0.2],
+    [-0.08, 0.06, 0.36, 0.18],
+  ].forEach(([px, pz, pw, pd]) => {
+    const p = new THREE.Mesh(new THREE.BoxGeometry(pw, 0.014, pd), puddleMat);
+    p.position.set(px, 0.066, pz);
+    mudGroup.add(p);
+  });
+  const centerLine = new THREE.Mesh(
+    new THREE.BoxGeometry(0.96, 0.012, 0.04),
+    createPaperMaterial('#f8fafc')
+  );
+  centerLine.position.set(0, 0.068, 0);
+  mudGroup.add(mudBund, mudField, centerLine);
+  layers.foliage.add(mudGroup);
+
+  // 動態拔河隊伍（紅橘隊 5 人 vs 藍綠隊 5 人＋粗麻繩紅布標＋場邊搖旗裁判，歸入 layers.life 立體動態呈現）
+  const tugRoot = new THREE.Group();
+  tugRoot.position.set(mudCenter.x, 0.075, mudCenter.z);
+  tugRoot.rotation.y = 0.06;
+
+  const tugRig = new THREE.Group();
+  // 粗麻繩與中央紅布條
+  const rope = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.018, 0.018, 1.18, 8),
+    createPaperMaterial('#c79f59')
+  );
+  rope.rotation.x = Math.PI / 2;
+  rope.position.set(0, 0.14, 0);
+  const redRibbon = new THREE.Mesh(
+    new THREE.BoxGeometry(0.05, 0.09, 0.04),
+    createPaperMaterial('#ef4444')
+  );
+  redRibbon.position.set(0, 0.12, 0);
+  tugRig.add(rope, redRibbon);
+
+  const teamA = [];
+  const teamB = [];
+  const teamAColors = ['#ef4444', '#f97316', '#f43f5e', '#fb923c', '#dc2626'];
+  const teamBColors = ['#0284c7', '#0ea5e9', '#14b8a6', '#2563eb', '#06b6d4'];
+  const mudSplashMat = createPaperMaterial('#4b5563', { transparent: true, opacity: 0.72, side: THREE.DoubleSide });
+  const mudSplashGeo = new THREE.RingGeometry(0.055, 0.105, 10);
+  mudSplashGeo.rotateX(-Math.PI / 2);
+
+  for (let i = 0; i < 5; i++) {
+    const zOffset = 0.17 + i * 0.115;
+    const xStagger = i % 2 === 0 ? -0.055 : 0.055;
+
+    // 北側紅橘隊（面向南方、身體向北後仰使勁拉！）
+    const pA = createPaperPersonMesh(teamAColors[i], 0.86);
+    pA.position.set(xStagger, 0, -zOffset);
+    pA.rotation.y = 0;
+    pA.rotation.x = -0.22;
+    const spA = new THREE.Mesh(mudSplashGeo, mudSplashMat);
+    spA.position.set(xStagger, 0.01, -zOffset);
+    tugRig.add(pA, spA);
+    teamA.push(pA);
+
+    // 南側藍綠隊（面向北方、身體向南後仰使勁拉！）
+    const pB = createPaperPersonMesh(teamBColors[i], 0.86);
+    pB.position.set(-xStagger, 0, zOffset);
+    pB.rotation.y = Math.PI;
+    pB.rotation.x = 0.22;
+    const spB = new THREE.Mesh(mudSplashGeo, mudSplashMat);
+    spB.position.set(-xStagger, 0.01, zOffset);
+    tugRig.add(pB, spB);
+    teamB.push(pB);
+  }
+
+  // 田埂右側揮旗裁判
+  const ref = createPaperPersonMesh('#facc15', 0.88);
+  ref.position.set(0.46, 0.02, 0);
+  ref.rotation.y = -Math.PI * 0.5;
+  const refFlag = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.08, 0.015), createPaperMaterial('#ef4444'));
+  refFlag.position.set(0.06, 0.26, 0.08);
+  ref.add(refFlag);
+
+  tugRoot.add(tugRig, ref);
+  layers.life.add(tugRoot);
+  animatedTugOfWar = { tugRig, teamA, teamB, ref };
 }
 
 /** 建立十字插片紙雕樹群（花旗木鐵道秘境粉紅花海 + 車站後方山麓小樹木 + 八卦山麓綠林 + 河岸樹叢） */
@@ -12011,6 +12304,7 @@ function setMapMode(mode) {
 
   btnFlatMode.classList.toggle('is-active', isFlat);
   btn3dMode.classList.toggle('is-active', !isFlat);
+  labelsLayer.classList.toggle('is-flat-mode', isFlat);
 
   // 平面模式：關閉所有動態特效、漂浮雲朵、列車、水流生物、花瓣、裝飾小房子與小物件，直接定格為清爽靜態平面地圖
   layers.life.visible = !isFlat;
@@ -12041,8 +12335,9 @@ function setMapMode(mode) {
     }
 
     // 平面模式：將所有建築地標轉為「正面立面圖示」正對俯視鏡頭，不顯示上方屋頂（露天滑步車練習場 #44 維持原樣）！
-    // 松嶺之星 (#24) 與松柏嶺受天宮 (#21) 採 1:1 等比例正面立面並居中置於山頂平台正上方，徹底消除扁平壓縮變形與破圖！
+    // 密集街邊小店改為精巧比例 (0.82x) 徹底消除相鄰圖示互撞重疊；松嶺之星 (#24) 與松柏嶺受天宮 (#21) 維持 1:1 等比例清晰呈現！
     const uniformFlatIds = new Set([21, 24, 29, 7, 47, 48]);
+    const denseStreetFlatIds = new Set([10, 12, 14, 25, 26, 27, 30, 31, 35, 39, 40, 41, 49, 54, 56]);
     for (let i = 0; i < landmarkObjects.length; i++) {
       const o = landmarkObjects[i];
       if (!o.modelGroup || o.data.id === 44) continue;
@@ -12050,17 +12345,24 @@ function setMapMode(mode) {
       o.modelGroup.rotation.set(-Math.PI * 0.5, -Math.PI * 0.25, 0);
       if (uniformFlatIds.has(o.data.id)) {
         const flatScale =
-          o.data.id === 21 ? o.origScale * 1.28 : o.data.id === 24 ? o.origScale * 1.12 : o.origScale * 1.1;
+          o.data.id === 21
+            ? o.origScale * 1.18
+            : o.data.id === 24
+            ? o.origScale * 1.06
+            : o.data.id === 29
+            ? o.origScale * 0.96
+            : o.origScale * 0.98;
         o.modelGroup.scale.setScalar(flatScale);
-        const liftY = o.data.id === 24 ? 2.5 : o.data.id === 21 ? 2.0 : 0.85;
+        const liftY = o.data.id === 24 ? 2.4 : o.data.id === 21 ? 1.9 : 0.78;
         o.hinge.pivot.position.y = o.origPivotY + liftY;
-        // 往西南（畫面下方）微調使高塔／大廟正面立面居中落在山頂圓台上
-        const swShift = o.data.id === 24 ? 1.15 : o.data.id === 21 ? 0.65 : 0.25;
+        // 往西南（畫面下方）微調使高塔／大廟正面立面居中落在座標點與山頂圓台上
+        const swShift = o.data.id === 24 ? 1.05 : o.data.id === 21 ? 0.62 : 0.22;
         o.modelGroup.position.set(-swShift, 0, swShift);
       } else {
-        o.modelGroup.scale.set(o.origScale * 1.12, o.origScale * 1.12, o.origScale * 0.48);
-        o.hinge.pivot.position.y = Math.max(o.origPivotY + 0.36, 0.52);
-        o.modelGroup.position.set(-0.22, 0, 0.22);
+        const k = denseStreetFlatIds.has(o.data.id) ? 0.82 : o.data.id === 1 ? 0.95 : 0.92;
+        o.modelGroup.scale.set(o.origScale * k, o.origScale * k, o.origScale * k * 0.46);
+        o.hinge.pivot.position.y = Math.max(o.origPivotY + 0.3, 0.42);
+        o.modelGroup.position.set(-0.18, 0, 0.18);
       }
     }
 
@@ -12552,6 +12854,8 @@ if (window.innerWidth <= 768) {
 // 10. 懸浮地標標籤 3D → 2D 投影與「智慧防雜亂碰撞隱藏」系統
 // ============================================================================
 const tempVec = new THREE.Vector3();
+const tempVecTop = new THREE.Vector3();
+const tempVecSide = new THREE.Vector3();
 
 function updateZoomLOD() {
   const camDist = camera.position.distanceTo(controls.target);
@@ -12588,7 +12892,61 @@ function updateFloatingLabels() {
   const width = window.innerWidth;
   const height = window.innerHeight;
   const camDist = camera.position.distanceTo(controls.target);
+  const isFlat = mapMode === '2d';
   const candidates = [];
+  const iconRects = [];
+
+  // 平面模式：預先投影每個可見景點圖示的實際 2D 螢幕佔位框（確保標籤絕不壓到其他景點圖示！）
+  const getFlatIconDimensions = (lmId) => {
+    if (lmId === 24) return { halfW: 0.95, hNE: 3.15 };
+    if (lmId === 21) return { halfW: 1.05, hNE: 1.65 };
+    if (lmId === 1) return { halfW: 1.15, hNE: 1.25 };
+    if (lmId === 29) return { halfW: 0.65, hNE: 0.95 };
+    if (lmId === 44) return { halfW: 0.95, hNE: 0.95 };
+    if (lmId === 7 || lmId === 8 || lmId === 46 || lmId === 47 || lmId === 48) {
+      return { halfW: 0.55, hNE: 0.85 };
+    }
+    return { halfW: 0.38, hNE: 0.52 };
+  };
+
+  if (isFlat) {
+    for (let i = 0; i < landmarkObjects.length; i++) {
+      const o = landmarkObjects[i];
+      if (!o.hinge.pivot.visible) continue;
+      const baseX = o.hinge.pivot.position.x + (o.modelGroup ? o.modelGroup.position.x : 0);
+      const baseY = o.hinge.pivot.position.y;
+      const baseZ = o.hinge.pivot.position.z + (o.modelGroup ? o.modelGroup.position.z : 0);
+      const dims = getFlatIconDimensions(o.data.id);
+
+      const botX = o.data.id === 44 ? baseX - dims.hNE * 0.5 * Math.SQRT1_2 : baseX;
+      const botZ = o.data.id === 44 ? baseZ + dims.hNE * 0.5 * Math.SQRT1_2 : baseZ;
+      const topX = botX + dims.hNE * Math.SQRT1_2;
+      const topZ = botZ - dims.hNE * Math.SQRT1_2;
+      const rightX = botX + dims.halfW * Math.SQRT1_2;
+      const rightZ = botZ + dims.halfW * Math.SQRT1_2;
+
+      tempVec.set(botX, baseY, botZ).project(camera);
+      tempVecTop.set(topX, baseY, topZ).project(camera);
+      tempVecSide.set(rightX, baseY, rightZ).project(camera);
+      if (tempVec.z > 1 || tempVec.z < -1) continue;
+
+      const bx = (tempVec.x * 0.5 + 0.5) * width;
+      const by = (-tempVec.y * 0.5 + 0.5) * height;
+      const ty = (-tempVecTop.y * 0.5 + 0.5) * height;
+      const rx = (tempVecSide.x * 0.5 + 0.5) * width;
+      const pxHalfW = Math.max(10, Math.abs(rx - bx));
+      const pxTop = Math.min(by, ty) - 2;
+      const pxBot = Math.max(by, ty) + 2;
+
+      iconRects.push({
+        id: o.data.id,
+        left: bx - pxHalfW,
+        right: bx + pxHalfW,
+        top: pxTop,
+        bottom: pxBot,
+      });
+    }
+  }
 
   for (let i = 0; i < floatingLabels.length; i++) {
     const item = floatingLabels[i];
@@ -12614,20 +12972,20 @@ function updateFloatingLabels() {
       continue;
     }
 
-    tempVec.copy(item.position);
-    // 平面模式：標籤自動上移至正面立面圖示頂端上方（東北方向），絕不遮擋松嶺之星、受天宮或任何建物立面！
-    if (mapMode === '2d' && item.landmarkId !== 44) {
-      const neOffset =
-        item.landmarkId === 24
-          ? 2.85
-          : item.landmarkId === 21
-          ? 1.95
-          : item.landmarkId === 1
-          ? 1.45
-          : 0.92;
-      tempVec.x += neOffset * Math.SQRT1_2;
-      tempVec.z -= neOffset * Math.SQRT1_2;
+    if (isFlat && lmObj) {
+      // 平面模式：直接取用圖示底緣同高程 (baseX, baseY, baseZ) 投影，零透視視差、絕不跑位，統一置於圖示正下方！
+      const baseX = lmObj.hinge.pivot.position.x + (lmObj.modelGroup ? lmObj.modelGroup.position.x : 0);
+      const baseY = lmObj.hinge.pivot.position.y;
+      const baseZ = lmObj.hinge.pivot.position.z + (lmObj.modelGroup ? lmObj.modelGroup.position.z : 0);
+      if (item.landmarkId === 44) {
+        tempVec.set(baseX - 0.55 * Math.SQRT1_2, baseY, baseZ + 0.55 * Math.SQRT1_2);
+      } else {
+        tempVec.set(baseX, baseY, baseZ);
+      }
+    } else {
+      tempVec.copy(item.position);
     }
+
     tempVec.project(camera);
     if (tempVec.z > 1 || tempVec.z < -1) {
       item.el.style.display = 'none';
@@ -12641,33 +12999,65 @@ function updateFloatingLabels() {
       continue;
     }
 
+    const textLen = item.el.textContent.trim().length;
+    const w = isFlat ? Math.max(66, textLen * 7.8 + 18) : Math.max(82, textLen * 9 + 22);
+    const h = isFlat ? 22 : 26;
     const effPriority = isSelected ? -2 : isHovered ? -1 : item.priority;
+
+    // 依 CSS transform 計算標籤實際螢幕矩形（平面模式往下延伸、立體模式往上延伸）
+    const rectTop = isFlat ? screenY + 4 : screenY - h;
+    const rectBot = isFlat ? screenY + 4 + h : screenY;
+
     candidates.push({
       item,
       x: screenX,
       y: screenY,
+      rectLeft: screenX - w * 0.5,
+      rectRight: screenX + w * 0.5,
+      rectTop,
+      rectBot,
       priority: effPriority,
       forceShow: isSelected || isHovered,
-      w: Math.max(82, (item.el.textContent.trim().length * 9) + 22),
-      h: 26,
+      w,
+      h,
     });
   }
 
   if (labelMode === 'smart') {
-    // 嚴格防重疊：依優先級排序，若低優先級標籤會與已擺放標籤重疊，直接俐落隱藏絕不疊字！
+    // 嚴格防重疊：依優先級排序，同時檢查「不壓到已擺放標籤」與「平面模式不壓到其他任何景點圖示」！
     candidates.sort((a, b) => a.priority - b.priority || a.y - b.y);
     const placed = [];
     for (let i = 0; i < candidates.length; i++) {
       const c = candidates[i];
       let overlaps = false;
       if (!c.forceShow) {
+        // 1. 檢查與已擺放標籤重疊
         for (let j = 0; j < placed.length; j++) {
           const p = placed[j];
-          const minDx = (c.w + p.w) * 0.48;
-          const minDy = (c.h + p.h) * 0.56;
-          if (Math.abs(c.x - p.x) < minDx && Math.abs(c.y - p.y) < minDy) {
+          if (
+            c.rectLeft < p.rectRight + 3 &&
+            c.rectRight > p.rectLeft - 3 &&
+            c.rectTop < p.rectBot + 3 &&
+            c.rectBot > p.rectTop - 3
+          ) {
             overlaps = true;
             break;
+          }
+        }
+        // 2. 平面模式額外檢查：絕不壓到任何「其他景點」的 2D 圖示！
+        if (!overlaps && isFlat) {
+          for (let k = 0; k < iconRects.length; k++) {
+            const ir = iconRects[k];
+            if (ir.id === c.item.landmarkId) continue;
+            if (
+              c.rectLeft < ir.right + 2 &&
+              c.rectRight > ir.left - 2 &&
+              c.rectTop < ir.bottom + 2 &&
+              c.rectBot > ir.top - 2
+            ) {
+              overlaps = true;
+              break;
+            }
           }
         }
       }
@@ -12961,6 +13351,38 @@ function animate() {
         k.mesh.position.set(nx, k.yBase + hop, nz);
         k.mesh.lookAt(tx, k.yBase + hop, tz);
       }
+    }
+
+    // 灰色泥巴田拔河拉鋸動態（紅橘隊與藍綠隊左右拉鋸、身體後仰使勁與裁判加油！）
+    if (animatedTugOfWar) {
+      const pull = Math.sin(elapsed * 2.8) * 0.065 + Math.sin(elapsed * 7.2) * 0.018;
+      animatedTugOfWar.tugRig.position.z = pull;
+      const strain = Math.sin(elapsed * 7.2) * 0.09;
+      for (let i = 0; i < animatedTugOfWar.teamA.length; i++) {
+        animatedTugOfWar.teamA[i].rotation.x = -0.22 - strain;
+        animatedTugOfWar.teamB[i].rotation.x = 0.22 - strain;
+      }
+      animatedTugOfWar.ref.rotation.z = Math.sin(elapsed * 6.5) * 0.12;
+    }
+
+    // 二水跑水節河道奔跑民眾＋腳下水花波紋動態（沿 S 型河道順流歡樂奔跑！）
+    for (let i = 0; i < animatedWaterRunners.length; i++) {
+      const wr = animatedWaterRunners[i];
+      wr.t += delta * wr.speedT;
+      if (wr.t > wr.tEnd) wr.t = wr.tStart + (wr.t - wr.tEnd);
+      const p = wr.curve.getPointAt(wr.t);
+      const tan = wr.curve.getTangentAt(wr.t).normalize();
+      const nx = tan.z;
+      const nz = -tan.x;
+      const px = p.x + nx * wr.laneOffset;
+      const pz = p.z + nz * wr.laneOffset;
+      const hop = Math.abs(Math.sin(elapsed * 10.5 + wr.phase)) * 0.075;
+      wr.mesh.position.set(px, 0.085, pz);
+      wr.person.position.y = hop;
+      wr.person.rotation.z = Math.sin(elapsed * 10.5 + wr.phase) * 0.12;
+      wr.mesh.lookAt(px + tan.x, 0.085, pz + tan.z);
+      const splashScale = 0.72 + ((elapsed * 2.4 + wr.phase) % 1) * 0.78;
+      wr.splash.scale.setScalar(splashScale);
     }
 
     // 花旗木鐵道秘境親子遊客賞花看火車活潑動態（小朋友雀躍跳跳、大人左右觀賞拍照）
