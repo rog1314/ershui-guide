@@ -1244,10 +1244,10 @@
             <span id="brand-pill" class="phase-pill">✨ ERSHUI TRAVEL MAP・二水觀光導覽</span>
           </div>
           <p id="brand-meta" class="brand-meta">
-            二水漫遊指南｜精選 55 處在地景點、美食與便利商店・點擊地標直連 Google 地圖
+            二水漫遊指南｜精選 61 處在地景點、美食與便利商店・點擊地標直連 Google 地圖
           </p>
           <p class="brand-credit">
-            <span id="credit-prefix">製作人 涂榮宗 · </span><a class="credit-mail" href="mailto:rog1314@gmail.com">rog1314@gmail.com</a><span id="credit-suffix"> ｜ 更新：2026-12-05 (v1.1)</span>
+            <span id="credit-prefix">製作人 涂榮宗 · </span><a class="credit-mail" href="mailto:rog1314@gmail.com">rog1314@gmail.com</a><span id="credit-suffix"> ｜ 更新：2026-12-08 (v1.2)</span>
           </p>
         </div>
       </div>
@@ -1312,7 +1312,7 @@
             </button>
           </div>
           <div class="settings-footer">
-            <span id="settings-credit-prefix">製作人 涂榮宗 · </span><a href="mailto:rog1314@gmail.com">rog1314@gmail.com</a><span id="settings-credit-suffix"> ｜ 更新：2026-12-05 (v1.1)</span>
+            <span id="settings-credit-prefix">製作人 涂榮宗 · </span><a href="mailto:rog1314@gmail.com">rog1314@gmail.com</a><span id="settings-credit-suffix"> ｜ 更新：2026-12-08 (v1.2)</span>
           </div>
         </div>
       </div>
@@ -1326,9 +1326,9 @@
         </div>
         <div class="side-panel-controls">
           <div class="unified-filter-grid" role="tablist" aria-label="整合分類篩選與地標導覽">
-            <button class="filter-pill is-active" type="button" data-filter="all">✨ 全部 (55)</button>
-            <button class="filter-pill" type="button" data-filter="spots">🏞️ 景點 (28)</button>
-            <button class="filter-pill" type="button" data-filter="foods">🍜 美食 (23)</button>
+            <button class="filter-pill is-active" type="button" data-filter="all">✨ 全部 (61)</button>
+            <button class="filter-pill" type="button" data-filter="spots">🏞️ 景點 (30)</button>
+            <button class="filter-pill" type="button" data-filter="foods">🍜 美食 (26)</button>
             <button class="filter-pill" type="button" data-filter="stores">🏪 超商 (6)</button>
           </div>
         </div>
@@ -1504,6 +1504,12 @@ const GOOGLE_MAPS_QUERY_MAP = {
   54: '冰珈琲 彰化縣二水鄉員集路四段58號',
   55: '松村脆皮臭豆腐 彰化縣二水鄉光進二巷2號',
   56: '言午許臭豆腐 彰化縣二水鄉員集路四段20號',
+  57: '二水義香珍餅行 彰化縣二水鄉員集路四段103號',
+  58: '益興製油工廠 彰化縣二水鄉員集路四段83號',
+  59: '二水豐仁冰 彰化縣二水鄉員集路三段738號',
+  60: '彰農米糧 彰化縣二水鄉光文路102號',
+  61: '金成利 草香芭樂 彰化縣二水鄉光文路100號',
+  62: '山東夏氏蕭記燒餅 彰化縣二水鄉光文路115號',
 };
 
 function getGoogleMapsUrl(lm) {
@@ -1580,7 +1586,7 @@ const LANDMARKS = [
     lat: 23.79972,
     lng: 120.65219,
     color: '#f472b6',
-    note: '倡和村員集路一段與集集線旁，春季粉紅花旗木與小火車同框秘境。',
+    note: '倡和村員集路一段與集集線旁，粉紅花旗木與集集小火車同框秘境。盛開時期：每年 3 月下旬至 4 月下旬（3 月底～4 月中旬花況最為壯觀）。',
   },
   {
     id: 7,
@@ -1599,7 +1605,7 @@ const LANDMARKS = [
     name: '八堡圳取水口與八堡圳公園',
     shortName: '八堡圳取水口',
     category: '水利史蹟',
-    lat: 23.80005,
+    lat: 23.79903,
     lng: 120.65738,
     color: '#3b82f6',
     note: '鼻子頭「八堡圳取入口制排水門」（員集路一段 418 號），橫跨八堡圳引水幹道之四墩多門捲揚水閘與八堡圳公園大水車。',
@@ -1786,16 +1792,13 @@ const LANDMARKS = [
   {
     id: 26,
     group: 'spot',
-    alsoFood: true,
-    foodName: '山東夏氏蕭記燒餅（鄭鼎宅內）',
-    foodCategory: '老街小吃',
-    name: '鄭鼎宅（英源醫院／山東夏氏蕭記燒餅）',
-    shortName: '鄭鼎宅・蕭記燒餅',
-    category: '歷史建築／老街小吃',
+    name: '鄭鼎宅（英源醫院・日治洋樓）',
+    shortName: '鄭鼎宅',
+    category: '歷史建築',
     lat: 23.81185,
     lng: 120.61708,
     color: '#a84434',
-    note: '光文路 115–117 號（光文路東側、大門朝光文路，旁有小路通往二水國小），日治雙開間紅磚洋樓，屋內即為人氣「山東夏氏蕭記燒餅」。',
+    note: '光文路 115–117 號（光文路東側、大門朝光文路，旁有小路通往二水國小），二水三大日治雙開間紅磚洗石子洋樓之一（昔為英源醫院）。',
   },
   {
     id: 27,
@@ -2123,10 +2126,10 @@ const LANDMARKS = [
     name: '松村脆皮臭豆腐',
     shortName: '松村脆皮臭豆腐',
     category: '在地小吃',
-    lat: 23.81402,
-    lng: 120.61549,
+    lat: 23.81425,
+    lng: 120.61542,
     color: '#ea580c',
-    note: '光化村光進二巷 2 號（光進路東側、老火車頭陳列場南側），現炸金黃酥脆原味與椒鹽臭豆腐、配清爽泡菜與冰豆乳人氣攤車。',
+    note: '光化村光進二巷 2 號（緊靠光進路東側、老火車頭陳列場西南側），現炸金黃酥脆原味與椒鹽臭豆腐、配清爽泡菜與冰豆乳人氣攤車。',
   },
   {
     id: 56,
@@ -2138,6 +2141,75 @@ const LANDMARKS = [
     lng: 120.61600,
     color: '#f97316',
     note: '光化村員集路四段 20 號（員集路四段北側、緊鄰張老嚶宅西側），外酥內嫩臭豆腐搭配特製香辣醬與古早味豬血湯人氣攤車。',
+  },
+  {
+    id: 57,
+    group: 'food',
+    name: '二水義香珍餅行',
+    shortName: '義香珍餅行',
+    category: '傳統糕餅',
+    lat: 23.81338,
+    lng: 120.61466,
+    color: '#d97706',
+    note: '光化村員集路四段 103 號（員集路四段西南側），傳承數十年的古早味傳統漢餅老店，必買香甜古早味戶口餅與女兒餅。',
+  },
+  {
+    id: 58,
+    group: 'spot',
+    name: '益興製油工廠',
+    shortName: '益興製油工廠',
+    category: '百年工藝',
+    lat: 23.81279,
+    lng: 120.61489,
+    color: '#92400e',
+    note: '光化村員集路四段 83 號（員集路四段西南側、光明路口對面），在地飄香逾百年的傳統「油車間」，堅持以柴火古法焙炒濃醇花生油與黑麻油。',
+  },
+  {
+    id: 59,
+    group: 'food',
+    name: '二水豐仁冰（建源水果行）',
+    shortName: '二水豐仁冰',
+    category: '古早味冰品',
+    lat: 23.81072,
+    lng: 120.61584,
+    color: '#9333ea',
+    note: '員集路三段 738 號（員集路三段與溪邊巷東南轉角），隱身三十年水果行的清涼古早味水果冰沙，鋪滿綿密蜜花豆與香濃花生冰淇淋。',
+  },
+  {
+    id: 60,
+    group: 'spot',
+    sharedModelOf: 27,
+    name: '張老嚶宅／彰農米糧',
+    shortName: '張老嚶宅/彰農米糧',
+    category: '老屋選物',
+    lat: 23.81199,
+    lng: 120.61627,
+    color: '#16a34a',
+    note: '光文路 102 號（位於張老嚶宅日治四拱門洋樓內），傳承逾半世紀米行二代轉型，推廣彰化在地安全雜糧、好米與契作農產選物。',
+  },
+  {
+    id: 61,
+    group: 'food',
+    sharedModelOf: 27,
+    name: '張老嚶宅／金成利-草香芭樂',
+    shortName: '張老嚶宅/金成利-草香芭樂',
+    category: '在地農產',
+    lat: 23.81199,
+    lng: 120.61627,
+    color: '#22c55e',
+    note: '光文路 100 號（位於張老嚶宅日治四拱門洋樓內），在地老商號「金成利」與濁水溪黑泥孕育的清脆甘甜「草香芭樂」特色據點。',
+  },
+  {
+    id: 62,
+    group: 'food',
+    sharedModelOf: 26,
+    name: '鄭鼎宅／蕭記燒餅（山東夏氏）',
+    shortName: '鄭鼎宅/蕭記燒餅',
+    category: '老街小吃',
+    lat: 23.81185,
+    lng: 120.61708,
+    color: '#e07a5f',
+    note: '光文路 115 號（位於鄭鼎宅日治紅磚洋樓內），人氣老街手作炭烤酥香「山東夏氏蕭記燒餅」，甜鹹口味皆深受在地人與旅人喜愛。',
   },
 ];
 
@@ -2395,13 +2467,11 @@ const GEO_ROADS = [
       [23.80093, 120.65509],
       [23.80136, 120.65684],
       [23.80201, 120.65874],
-      [23.80207, 120.65871],
       [23.80345, 120.66004],
       [23.80431, 120.66138],
       [23.80502, 120.66225],
       [23.80644, 120.6638],
       [23.80695, 120.66436],
-      [23.80675, 120.66427],
       [23.80746, 120.66492],
       [23.80794, 120.66548],
       [23.80871, 120.66646],
@@ -2977,20 +3047,16 @@ const GEO_ROUTES = {
     width: 0.34,
     showFlowArrows: true,
     points: [
-      [23.81142, 120.67146],
-      [23.80661, 120.66585],
-      [23.80344, 120.66236],
-      [23.80251, 120.66084],
-      [23.80149, 120.66006],
-      [23.80045, 120.65838],
-      [23.80036, 120.6579],
-      [23.80005, 120.65738],
-      [23.79984, 120.65649],
-      [23.79974, 120.65468],
-      [23.79936, 120.65372],
-      [23.79922, 120.65283],
-      [23.79954, 120.65187],
-      [23.79955, 120.65108],
+      [23.81045, 120.67255], // 東端順接濁水溪引水口（花旗木鐵道南側下方寬闊流路）
+      [23.80720, 120.66945],
+      [23.80440, 120.66655],
+      [23.80175, 120.66365],
+      [23.79955, 120.66065], // 順花旗木林南側下方大彎繞行
+      [23.79885, 120.65825], // 八堡圳取水口南側下方
+      [23.79925, 120.65645],
+      [23.79968, 120.65515], // 跨過水森路銜接花旗木秘境南側
+      [23.79918, 120.65315], // 花旗木秘境正下方河段
+      [23.79938, 120.65155],
       [23.80065, 120.65054], // 穿過員集路二段北側進入二水跑水節河道段
       [23.80105, 120.65030],
       [23.80160, 120.64978], // 二水跑水節 S 型河道東拱彎
@@ -6984,13 +7050,150 @@ function createLandmarkPaperModel(lm, paperTex) {
       break;
     }
 
+    case 57: {
+      // 二水義香珍餅行（員集路四段 103 號）：
+      // 古早味漢餅老店街屋＋喜氣紅金遮雨棚＋櫥窗圓形金黃大餅禮盒＋屋頂立體古早味大餅裝飾＋「義香珍餅行」紅金招牌
+      const body = paperBox(1.56, 1.24, 1.18, '#fdf6e7', paperTex, { y: 0.12 });
+      const brickLower = paperBox(1.6, 0.42, 1.22, '#c86446', paperTex, { y: 0.12 });
+      const roof = paperBox(1.72, 0.18, 1.32, '#b91c1c', paperTex, { y: 1.36 });
+      const win = paperBox(0.96, 0.56, 0.08, '#fef3c7', paperTex, { y: 0.62, z: 0.6, edge: false });
+      const awning = paperBox(1.52, 0.09, 0.42, '#dc2626', paperTex, { y: 1.24, z: 0.74 });
+      awning.rotation.x = 0.22;
+      // 屋頂立體金黃傳統漢餅（戶口餅／大餅）裝飾
+      const cake = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.28, 0.28, 0.13, 14),
+        createPaperMaterial('#f59e0b')
+      );
+      cake.position.set(0.5, 1.62, 0.08);
+      const cakeStamp = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.14, 0.14, 0.03, 10),
+        createPaperMaterial('#dc2626')
+      );
+      cakeStamp.position.set(0.5, 1.69, 0.08);
+      const sign = createCardSign(
+        1.6,
+        0.4,
+        (ctx, w, h) => {
+          ctx.fillStyle = '#991b1b';
+          ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = '#fcd34d';
+          ctx.lineWidth = 8;
+          ctx.strokeRect(5, 5, w - 10, h - 10);
+          ctx.fillStyle = '#fef3c7';
+          ctx.font = '900 46px "Noto Sans TC", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('義香珍餅行', w * 0.5, h * 0.52);
+        },
+        { canvasW: 380, canvasH: 98 }
+      );
+      sign.position.set(-0.08, 1.62, 0.66);
+      root.add(body, brickLower, roof, win, awning, cake, cakeStamp, sign);
+      break;
+    }
+
+    case 58: {
+      // 益興製油工廠（員集路四段 83 號）：
+      // 百年柴火傳統油車間＋古樸紅磚木構斜瓦屋頂＋焙炒小煙囪＋門前木油桶與麻油罐＋黑底金字「益興製油工廠」老匾額
+      const body = paperBox(1.66, 1.18, 1.24, '#e7dcc8', paperTex, { y: 0.12 });
+      const brickBase = paperBox(1.7, 0.44, 1.28, '#9a4a35', paperTex, { y: 0.12 });
+      const roof = paperGableRoof(1.88, 0.54, 1.44, '#475569', paperTex, { y: 1.3 });
+      const chimney = paperBox(0.24, 0.56, 0.24, '#7c3f2c', paperTex, { x: -0.58, y: 1.56, z: -0.26 });
+      const door = paperBox(0.76, 0.72, 0.08, '#5c3d28', paperTex, { y: 0.16, z: 0.63 });
+      // 門前傳統木製儲油桶與琥珀色麻油瓶
+      const barrel = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.16, 0.18, 0.34, 10),
+        createPaperMaterial('#a16207')
+      );
+      barrel.position.set(0.62, 0.28, 0.76);
+      const oilBottle = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.06, 0.08, 0.26, 8),
+        createPaperMaterial('#d97706')
+      );
+      oilBottle.position.set(-0.62, 0.24, 0.76);
+      const sign = createCardSign(
+        1.72,
+        0.4,
+        (ctx, w, h) => {
+          ctx.fillStyle = '#3b2416';
+          ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = '#d97706';
+          ctx.lineWidth = 8;
+          ctx.strokeRect(5, 5, w - 10, h - 10);
+          ctx.fillStyle = '#fde68a';
+          ctx.font = '900 42px "Noto Sans TC", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('益興製油工廠', w * 0.5, h * 0.52);
+        },
+        { canvasW: 400, canvasH: 98 }
+      );
+      sign.position.set(0, 1.24, 0.72);
+      root.add(body, brickBase, roof, chimney, door, barrel, oilBottle, sign);
+      break;
+    }
+
+    case 59: {
+      // 二水豐仁冰（建源水果行・員集路三段 738 號）：
+      // 清爽薄荷白水果冰店＋紫色／雪白條紋遮雨棚＋門前繽紛水果木箱＋屋頂巨無霸古早味豐仁冰碗（冰沙＋蜜花豆＋花生冰淇淋球）
+      const body = paperBox(1.52, 1.18, 1.16, '#f5f3ff', paperTex, { y: 0.12 });
+      const lower = paperBox(1.56, 0.44, 1.2, '#a855f7', paperTex, { y: 0.12 });
+      const roof = paperBox(1.68, 0.16, 1.28, '#7e22ce', paperTex, { y: 1.3 });
+      const win = paperBox(0.92, 0.52, 0.08, '#e0f2fe', paperTex, { y: 0.62, z: 0.59, edge: false });
+      const awning = paperBox(1.48, 0.09, 0.42, '#c084fc', paperTex, { y: 1.2, z: 0.72 });
+      awning.rotation.x = 0.24;
+      // 門前水果籃（芭樂綠、柑橘橘、西瓜紅）
+      const crate = paperBox(0.56, 0.18, 0.28, '#c69766', paperTex, { x: -0.44, y: 0.16, z: 0.74 });
+      [[-0.58, '#22c55e'], [-0.44, '#f97316'], [-0.3, '#ef4444']].forEach(([fx, col]) => {
+        const fr = new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 8), createPaperMaterial(col));
+        fr.position.set(fx, 0.34, 0.74);
+        root.add(fr);
+      });
+      // 屋頂立體豐仁冰碗（紫粉冰沙＋蜜花豆＋花生冰淇淋球）
+      const bowl = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.26, 0.16, 0.22, 12),
+        createPaperMaterial('#f8fafc')
+      );
+      bowl.position.set(0.46, 1.56, 0.06);
+      const shavedIce = new THREE.Mesh(
+        new THREE.ConeGeometry(0.24, 0.26, 12),
+        createPaperMaterial('#e9d5ff')
+      );
+      shavedIce.position.set(0.46, 1.78, 0.06);
+      const scoop = new THREE.Mesh(
+        new THREE.SphereGeometry(0.11, 10, 8),
+        createPaperMaterial('#fde68a')
+      );
+      scoop.position.set(0.46, 1.94, 0.06);
+      const sign = createCardSign(
+        1.58,
+        0.4,
+        (ctx, w, h) => {
+          ctx.fillStyle = '#581c87';
+          ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = '#e9d5ff';
+          ctx.lineWidth = 8;
+          ctx.strokeRect(5, 5, w - 10, h - 10);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '900 46px "Noto Sans TC", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('🍧 二水豐仁冰', w * 0.5, h * 0.52);
+        },
+        { canvasW: 380, canvasH: 98 }
+      );
+      sign.position.set(-0.1, 1.56, 0.64);
+      root.add(body, lower, roof, win, awning, crate, bowl, shavedIce, scoop, sign);
+      break;
+    }
+
     default: {
       root.add(paperBox(1.1, 1.0, 1.1, pinColor, paperTex, { y: 0.12 }));
     }
   }
 
   // 全區地標圖示進一步精巧微縮（#1 二水火車站維持主角比例，其餘景點、美食、古宅與超商皆更輕巧不重疊、不壓路）
-  const tightStreetIds = new Set([30, 31, 32, 33, 34, 40, 41, 49, 50, 51, 54]);
+  const tightStreetIds = new Set([30, 31, 32, 33, 34, 40, 41, 49, 50, 51, 54, 57, 58, 59]);
   const cartIds = new Set([10, 12, 14, 55, 56]);
   const storeIds = new Set([35, 36, 37, 38, 39, 52]);
   const mansionIds = new Set([25, 26, 27]);
@@ -7033,7 +7236,9 @@ function createLandmarkPaperModel(lm, paperTex) {
       ? Math.PI * 0.25 + (13 * Math.PI) / 180
       : lm.id === 7
       ? (40 * Math.PI) / 180
-      : lm.id === 8 || lm.id === 46
+      : lm.id === 8
+      ? -1.02
+      : lm.id === 46
       ? Math.PI * 0.25
       : lm.id === 25 || lm.id === 27 || lm.id === 30 || lm.id === 31 || lm.id === 41
       ? Math.PI * 0.5
@@ -7145,9 +7350,9 @@ const UI_TEXT = {
     pageTitle: '彰化縣二水鄉觀光地圖',
     brandPill: '✨ ERSHUI TRAVEL MAP・二水觀光導覽',
     brandTitle: '彰化縣二水鄉觀光地圖',
-    brandMeta: '二水漫遊指南｜精選 55 處在地景點、美食與便利商店・點擊地標直連 Google 地圖',
+    brandMeta: '二水漫遊指南｜精選 61 處在地景點、美食與便利商店・點擊地標直連 Google 地圖',
     creditPrefix: '製作人 涂榮宗 · ',
-    creditSuffix: ' ｜ 更新：2026-12-05 (v1.1)',
+    creditSuffix: ' ｜ 更新：2026-12-08 (v1.2)',
     btnFlat: '🗺️ 平面',
     btnFlatTitle: '切換為清爽平面地圖模式（關閉特效與動畫）',
     btn3d: '🧊 立體',
@@ -7175,9 +7380,9 @@ const UI_TEXT = {
     sideTitle: '📍 二水地標導覽',
     btnCollapse: '收合',
     btnExpand: '展開',
-    filterAll: '✨ 全部 (55)',
-    filterSpots: '🏞️ 景點 (28)',
-    filterFoods: '🍜 美食 (23)',
+    filterAll: '✨ 全部 (61)',
+    filterSpots: '🏞️ 景點 (30)',
+    filterFoods: '🍜 美食 (26)',
     filterStores: '🏪 超商 (6)',
     labelRowTitle: '地圖標籤顯示',
     labelSmart: '💬 智慧精簡',
@@ -7206,9 +7411,9 @@ const UI_TEXT = {
     pageTitle: 'Ershui Township Travel Map, Changhua',
     brandPill: '✨ ERSHUI TRAVEL MAP · CHANGHUA',
     brandTitle: 'Ershui Township Travel Map',
-    brandMeta: '55 curated local sights, eats & stores · Tap any landmark for Google Maps',
+    brandMeta: '61 curated local sights, eats & stores · Tap any landmark for Google Maps',
     creditPrefix: 'Created by Tu Jung-Tsung · ',
-    creditSuffix: ' | Updated: 2026-12-05 (v1.1)',
+    creditSuffix: ' | Updated: 2026-12-08 (v1.2)',
     btnFlat: '🗺️ 2D',
     btnFlatTitle: 'Switch to clean 2D flat map (no animations)',
     btn3d: '🧊 3D',
@@ -7236,9 +7441,9 @@ const UI_TEXT = {
     sideTitle: '📍 Ershui Guide',
     btnCollapse: 'Hide',
     btnExpand: 'Open',
-    filterAll: '✨ All (55)',
-    filterSpots: '🏞️ Sights (28)',
-    filterFoods: '🍜 Food (23)',
+    filterAll: '✨ All (61)',
+    filterSpots: '🏞️ Sights (30)',
+    filterFoods: '🍜 Food (26)',
     filterStores: '🏪 Stores (6)',
     labelRowTitle: 'Map Labels',
     labelSmart: '💬 Smart',
@@ -7267,9 +7472,9 @@ const UI_TEXT = {
     pageTitle: '彰化県二水郷 観光マップ',
     brandPill: '✨ ERSHUI TRAVEL MAP・二水観光ガイド',
     brandTitle: '彰化県二水郷 観光マップ',
-    brandMeta: '厳選55スポット・グルメ・コンビニ｜ピンをクリックでGoogleマップ連携',
+    brandMeta: '厳選61スポット・グルメ・コンビニ｜ピンをクリックでGoogleマップ連携',
     creditPrefix: '制作：涂榮宗 · ',
-    creditSuffix: ' ｜ 更新：2026-12-05 (v1.1)',
+    creditSuffix: ' ｜ 更新：2026-12-08 (v1.2)',
     btnFlat: '🗺️ 平面',
     btnFlatTitle: 'シンプルな2D平面マップに切替（アニメーション停止）',
     btn3d: '🧊 立体',
@@ -7297,9 +7502,9 @@ const UI_TEXT = {
     sideTitle: '📍 二水スポット案内',
     btnCollapse: '閉じる',
     btnExpand: '開く',
-    filterAll: '✨ すべて (55)',
-    filterSpots: '🏞️ 観光 (28)',
-    filterFoods: '🍜 グルメ (23)',
+    filterAll: '✨ すべて (61)',
+    filterSpots: '🏞️ 観光 (30)',
+    filterFoods: '🍜 グルメ (26)',
     filterStores: '🏪 コンビニ (6)',
     labelRowTitle: 'マップラベル',
     labelSmart: '💬 スマート',
@@ -7328,9 +7533,9 @@ const UI_TEXT = {
     pageTitle: '장화현 얼수이향 관광지도',
     brandPill: '✨ ERSHUI TRAVEL MAP · 얼수이 관광 안내',
     brandTitle: '장화현 얼수이향 관광지도',
-    brandMeta: '엄선 55곳 명소·맛집·편의점｜마커 클릭 시 Google 지도 바로 연결',
+    brandMeta: '엄선 61곳 명소·맛집·편의점｜마커 클릭 시 Google 지도 바로 연결',
     creditPrefix: '제작: 투룽쭝(涂榮宗) · ',
-    creditSuffix: ' ｜ 업데이트: 2026-12-05 (v1.1)',
+    creditSuffix: ' ｜ 업데이트: 2026-12-08 (v1.2)',
     btnFlat: '🗺️ 평면',
     btnFlatTitle: '깔끔한 2D 평면 지도로 전환 (애니메이션 끄기)',
     btn3d: '🧊 입체',
@@ -7358,9 +7563,9 @@ const UI_TEXT = {
     sideTitle: '📍 얼수이 명소 안내',
     btnCollapse: '접기',
     btnExpand: '펼치기',
-    filterAll: '✨ 전체 (55)',
-    filterSpots: '🏞️ 명소 (28)',
-    filterFoods: '🍜 맛집 (23)',
+    filterAll: '✨ 전체 (61)',
+    filterSpots: '🏞️ 명소 (30)',
+    filterFoods: '🍜 맛집 (26)',
     filterStores: '🏪 편의점 (6)',
     labelRowTitle: '지도 라벨 표시',
     labelSmart: '💬 스마트',
@@ -7417,9 +7622,9 @@ const LANDMARK_I18N = {
     ko: ['위안취안역', '위안취안 기차역', '철도 문화', '지지 지선의 첫 무인 간이역으로 아담한 역사, 일본식 승강장 지붕과 모자이크 벽화가 어우러져 있습니다.'],
   },
   6: {
-    en: ['Pink Shower Trail', 'Pink Cassia Railway Trail (Yuanquan)', 'Seasonal Blooms', 'Dreamy spring floral corridor along the Jiji railway where pink cassia blossoms frame passing yellow trains.'],
-    ja: ['花旗木鉄道秘境', '花旗木（ピンクシャワー）鉄道秘境', '季節の花景', '春に満開となるピンクの花旗木と集集線ローカル列車が共演する絶景スポット。'],
-    ko: ['화기목 철도 비경', '화기목(핑크샤워) 철도 비경', '계절 꽃길', '봄마다 분홍빛 화기목 꽃과 지지선 꼬마기차가 함께 어우러지는 포토 명소입니다.'],
+    en: ['Pink Shower Trail', 'Pink Cassia Railway Trail (Yuanquan)', 'Seasonal Blooms', 'Dreamy spring floral corridor along the Jiji railway where pink cassia blossoms frame passing yellow trains. Peak bloom: late March to late April (best late March – mid-April).'],
+    ja: ['花旗木鉄道秘境', '花旗木（ピンクシャワー）鉄道秘境', '季節の花景', 'ピンクの花旗木と集集線ローカル列車が共演する絶景スポット。見頃時期：毎年3月下旬〜4月下旬（3月末〜4月中旬が満開）。'],
+    ko: ['화기목 철도 비경', '화기목(핑크샤워) 철도 비경', '계절 꽃길', '분홍빛 화기목 꽃과 지지선 꼬마기차가 어우러지는 포토 명소. 만개 시기: 매년 3월 하순~4월 하순 (3월 말~4월 중순 절정).'],
   },
   7: {
     en: ['Mr. Lin Temple', 'Lin Xiansheng Temple', 'Irrigation Heritage', 'Historic shrine honoring the legendary sage behind the Babao Canal, featuring red-column pavilions and an ornate archway.'],
@@ -7512,9 +7717,9 @@ const LANDMARK_I18N = {
     ko: ['셰마오 고택', '셰마오 적벽돌 양옥 (일제강점기)', '역사 건축', '광원루 변에 보존된 아치형 박공과 붉은 벽돌 회랑이 아름다운 역사 가옥입니다.'],
   },
   26: {
-    en: ['Zheng Ding House / Shao Bing', 'Zheng Ding Mansion & Xiao-Ji Baked Flatbread', 'Historic / Eats', 'Historic red-brick clinic mansion on Guangwen Rd. housing the beloved Xiao-Ji crispy sesame flatbread bakery.', 'Xiao-Ji Baked Flatbread (in Zheng Ding House)', 'Old Street Eats'],
-    ja: ['鄭鼎宅・蕭記焼餅', '鄭鼎宅（英源医院／蕭記焼餅）', '歴史建築／グルメ', '日本統治時代の赤レンガ洋館。1階では名物「山東夏氏蕭記焼餅」を味わえる。', '山東夏氏蕭記焼餅（鄭鼎宅内）', '老街グルメ'],
-    ko: ['정딩 고택·샤오지 사오빙', '정딩 고택 (영원의원 / 샤오지 화덕빵)', '역사 건축/맛집', '일제강점기 적벽돌 양옥으로, 내부에서 바삭한 인기 화덕빵 샤오지 사오빙을 맛볼 수 있습니다.', '샤오지 화덕빵 (정딩 고택 내)', '옛거리 간식'],
+    en: ['Zheng Ding House', 'Zheng Ding Historic Mansion (Yingyuan Clinic)', 'Historic Building', 'One of Ershui’s three Japanese-era two-bay red-brick and terrazzo arcade mansions on Guangwen Rd. (formerly Yingyuan Clinic).'],
+    ja: ['鄭鼎宅', '鄭鼎宅（旧英源医院・日本統治時代洋館）', '歴史建築', '光文路沿いに佇む二水三大赤レンガ洋館の一つ（旧英源医院）。'],
+    ko: ['정딩 고택', '정딩 고택 (구 영원의원·일제강점기 양옥)', '역사 건축', '광원루 동쪽에 보존된 얼수이 3대 적벽돌 양옥 중 하나로 옛 영원의원 건물입니다.'],
   },
   27: {
     en: ['Zhang Laoying House', 'Zhang Laoying Four-Arch Mansion', 'Historic Building', 'Distinctive Japanese-era red-brick shophouse on Guangwen Rd. featuring four arched colonnade bays and crenellated parapet.'],
@@ -7665,6 +7870,36 @@ const LANDMARK_I18N = {
     en: ['Xu Stinky Tofu Cart', 'Yan-Wu-Xu Crispy Stinky Tofu Cart', 'Street Food', 'Beloved street-cart stall on Yuanji Rd. Sec. 4 serving crispy-outside, tender-inside stinky tofu with house chili sauce and pork-blood soup.'],
     ja: ['言午許臭豆腐', '言午許臭豆腐（屋台）', 'ご当地軽食', '員集路四段20号の人気屋台。サクッと揚げた臭豆腐に特製辛味ダレと猪血湯が相性抜群。'],
     ko: ['쉬씨 취두부 노점', '옌우쉬(許) 취두부 노점', '길거리 간식', '위안지루 4단 20번지의 겉바속촉 취두부와 특제 매운 소스, 선지국 인기 수레 노점입니다.'],
+  },
+  57: {
+    en: ['Yixiangzhen Bakery', 'Ershui Yixiangzhen Traditional Bakery', 'Traditional Pastry', 'Decades-old heritage pastry shop on Yuanji Rd. Sec. 4 famous for nostalgic Taiwanese bridal cakes and sweet Hukou cakes.'],
+    ja: ['義香珍餅行', '二水義香珍餅行（伝統中華菓子）', '伝統菓子', '員集路四段103号の老舗中華菓子店。昔ながらの戸口餅や伝統大餅が名物。'],
+    ko: ['이샹전 전통 과자점', '얼수이 이샹전 병행 (전통 한과·월병)', '전통 제과', '위안지루 4단 103번지의 수십 년 전통 과자점으로 옛날식 대만 전통 파이와 후커우빙이 유명합니다.'],
+  },
+  58: {
+    en: ['Yixing Oil Mill', 'Yixing Century-Old Wood-Fired Oil Mill', 'Heritage Craft', 'Over 100-year-old traditional oil mill on Yuanji Rd. Sec. 4 still wood-fire roasting peanuts and black sesame for aromatic oils.'],
+    ja: ['益興製油工場', '益興製油工廠（百年薪火ごま油工房）', '百年工芸', '員集路四段83号で100年以上続く伝統製油所。薪火焙煎の香り豊かな落花生油・黒ごま油が評判。'],
+    ko: ['이싱 전통 제유소', '이싱 제유 공장 (100년 장작 참기름)', '백년 공예', '위안지루 4단 83번지에서 100년 넘게 장작불로 땅콩과 흑임자를 볶아 기름을 짜는 전통 방앗간입니다.'],
+  },
+  59: {
+    en: ['Ershui Fengren Ice', 'Ershui Fengren Fruit Shaved Ice', 'Shaved Ice', 'Beloved retro shaved-ice shop inside a 30-year-old fruit store on Yuanji Rd. Sec. 3, topped with honeyed pinto beans and peanut ice cream.'],
+    ja: ['二水豐仁冰', '二水豐仁冰（フルーツかき氷）', 'ご当地スイーツ', '員集路三段の老舗果物店内に併設された名物フルーツかき氷。蜜漬け花豆とピーナッツアイスが絶品。'],
+    ko: ['얼수이 펑런빙', '얼수이 펑런빙 (옛날 과일 빙수)', '전통 빙수', '위안지루 3단 30년 된 과일가게 안의 인기 옛날식 과일 빙수로 달콤한 꿀강낭콩과 땅콩 아이스크림이 올라갑니다.'],
+  },
+  60: {
+    en: ['Zhang House / Changnong Grain', 'Zhang Laoying House / Changnong Local Grains', 'Heritage Shop', 'Housed inside Zhang Laoying’s 4-arch red-brick mansion (No. 102 Guangwen Rd.), a 50-year rice shop reborn showcasing Changhua heritage grains.'],
+    ja: ['張老嚶宅／彰農米糧', '張老嚶宅／彰農米糧（老舗米穀セレクト）', '古民家ショップ', '張老嚶宅（光文路102号）内の半世紀続く米屋が進化した台湾雑穀・特産セレクトショップ。'],
+    ko: ['장라오잉 고택/장농미량', '장라오잉 고택 / 장농미량 (로컬 곡물)', '고택 편집숍', '장라오잉 4아치 양옥(광원루 102번지) 내 반세기 쌀가게를 계승한 장화 로컬 잡곡·농산물 편집숍입니다.'],
+  },
+  61: {
+    en: ['Zhang House / Jinchengli Guava', 'Zhang Laoying House / Jinchengli Herb Guava', 'Local Produce', 'Located inside Zhang Laoying’s historic mansion (No. 100 Guangwen Rd.), featuring heritage merchant Jinchengli and crisp Ershui herb-grown guavas.'],
+    ja: ['張老嚶宅／金成利・草香グァバ', '張老嚶宅／金成利-草香芭樂', '地元農産', '張老嚶宅（光文路100号）内の老舗商号「金成利」と濁水渓の恵みが育む爽やかな草香グァバ。'],
+    ko: ['장라오잉 고택/진청리 구아바', '장라오잉 고택 / 진청리 초향 구아바', '로컬 농산', '장라오잉 양옥(광원루 100번지) 안에 자리한 오랜 상호 진청리와 아삭 달콤한 얼수이 초향 구아바 명소입니다.'],
+  },
+  62: {
+    en: ['Zheng House / Xiao-Ji Flatbread', 'Zheng Ding House / Xiao-Ji Baked Flatbread', 'Old Street Eats', 'Tucked inside Zheng Ding’s Japanese-era mansion (No. 115 Guangwen Rd.), serving freshly charcoal-baked sweet and savory Shandong sesame flatbreads.'],
+    ja: ['鄭鼎宅／蕭記焼餅', '鄭鼎宅／山東夏氏蕭記焼餅', '老街グルメ', '鄭鼎宅（光文路115号）内で焼き上げる香ばしい山東式サクサク焼餅（甘・塩）。'],
+    ko: ['정딩 고택/샤오지 사오빙', '정딩 고택 / 샤오지 화덕빵 (산둥 샤씨)', '옛거리 간식', '정딩 양옥(광원루 115번지) 안에서 숯불에 바삭하게 구워내는 인기 산둥식 달콤·짭짤 화덕빵 맛집입니다.'],
   },
 };
 
@@ -8670,27 +8905,46 @@ function addCurveSurfaceLabel(
   });
 }
 
-/** 二水外圍鄰近鄉鎮大字地名標示（直接雅致印在外圍土地上：田中鎮、名間鄉、集集鎮、竹山鎮、林內鄉、溪州鄉） */
+/** 二水外圍鄰近鄉鎮大字地名座標（已避開八卦山山嶺、濁水溪主河道、道路鐵道與濃密林木，確保全視角清晰無遮擋） */
+const SURROUNDING_TOWNSHIPS = [
+  { name: '田中鎮', x: -50, z: -40 },
+  { name: '名間鄉', x: 56, z: -56 },
+  { name: '集集鎮', x: 118, z: 14 },
+  { name: '竹山鎮', x: 86, z: 50 },
+  { name: '林內鄉', x: 20, z: 74 },
+  { name: '溪州鄉', x: -67, z: 18 },
+];
+
+function isNearSurroundingTownship(x, z, radius = 13.5) {
+  for (let i = 0; i < SURROUNDING_TOWNSHIPS.length; i++) {
+    const nb = SURROUNDING_TOWNSHIPS[i];
+    if (Math.hypot(x - nb.x, z - nb.z) < radius) return true;
+  }
+  return false;
+}
+
+/** 二水外圍鄰近鄉鎮大字地名標示（直接雅致印在外圍開闊處：田中鎮、名間鄉、集集鎮、竹山鎮、林內鄉、溪州鄉） */
 function buildSurroundingTownshipLabels() {
-  const neighbors = [
-    { name: '田中鎮', x: -39, z: -47 },
-    { name: '名間鄉', x: 32, z: -60 },
-    { name: '集集鎮', x: 98, z: -4 },
-    { name: '竹山鎮', x: 84, z: 46 },
-    { name: '林內鄉', x: 18, z: 60 },
-    { name: '溪州鄉', x: -67, z: 18 },
-  ];
-  neighbors.forEach((nb) => {
-    const th = getBaguaMountainHeight(nb.x, nb.z);
+  SURROUNDING_TOWNSHIPS.forEach((nb) => {
+    // 掃描整組大字旋轉後的完整矩形覆蓋範圍最高地形，避免山丘或微坡刺穿地名文字
+    let maxFootprintH = 0;
+    for (let u = -9; u <= 9; u += 1.8) {
+      for (let v = -3.6; v <= 3.6; v += 1.2) {
+        const px = nb.x + (u + v) * Math.SQRT1_2;
+        const pz = nb.z + (u - v) * Math.SQRT1_2;
+        const h = getBaguaMountainHeight(px, pz);
+        if (h > maxFootprintH) maxFootprintH = h;
+      }
+    }
     createGroundTextDecal(nb.name, nb.x, nb.z, {
       angleRad: -Math.PI * 0.25, // 對齊預設 45° 視角呈水平正向大字
-      y: th > 0.1 ? th + 0.35 : 0.14,
+      y: maxFootprintH > 0.1 ? maxFootprintH + 0.85 : 0.16,
       fontSize: 82,
       worldHeight: 5.4,
-      textColor: 'rgba(48, 66, 62, 0.56)',
-      strokeColor: 'rgba(246, 250, 238, 0.78)',
+      textColor: 'rgba(42, 62, 56, 0.68)',
+      strokeColor: 'rgba(248, 252, 242, 0.90)',
       bgPillColor: null,
-      opacity: 0.9,
+      opacity: 0.94,
       targetGroup: layers.foliage,
     });
   });
@@ -9054,7 +9308,7 @@ function buildPapercraftLife(jijiCurve, mountainWorldPts, roadCurveMap, bikeCurv
       y: 0.13,
     });
   });
-  // 自行車道上散步／健行的 4 位遊客
+  // 自行車道上散步／賞花健行的遊客（全線 4 位＋花旗木秘境段加密 10 位賞花觀光客與親子！）
   if (bikeCurve) {
     const bikeLen = Math.max(bikeCurve.getLength(), 1);
     for (let i = 0; i < 4; i++) {
@@ -9064,12 +9318,35 @@ function buildPapercraftLife(jijiCurve, mountainWorldPts, roadCurveMap, bikeCurv
       animatedPedestrians.push({
         mesh,
         curve: bikeCurve,
-        t: 0.18 + i * 0.18,
+        t: 0.14 + i * 0.18,
         speedT: (0.85 + rng() * 0.3) / bikeLen,
         dir,
-        sideOffset: dir * 0.22,
+        sideOffset: dir * 0.18,
         phase: rng() * Math.PI * 2,
-        y: 0.22,
+        y: 0.1,
+      });
+    }
+    // 花旗木秘境附近自行車道專屬賞花漫步觀光客（含親子與情侶共 10 位，集中於 t = 0.56 ~ 0.96 賞花段）
+    const cassiaBikeCoats = ['#f472b6', '#38bdf8', '#fbbf24', '#fb7185', '#34d399', '#a78bfa', '#fb923c', '#f43f5e'];
+    for (let i = 0; i < 10; i++) {
+      const isKid = i % 4 === 3;
+      const mesh = createPaperPersonMesh(
+        cassiaBikeCoats[i % cassiaBikeCoats.length],
+        isKid ? 0.66 : 0.92
+      );
+      layers.life.add(mesh);
+      const dir = i % 2 === 0 ? 1 : -1;
+      animatedPedestrians.push({
+        mesh,
+        curve: bikeCurve,
+        t: 0.58 + (i / 9) * 0.36,
+        minT: 0.56,
+        maxT: 0.96,
+        speedT: (0.55 + rng() * 0.35) / bikeLen,
+        dir,
+        sideOffset: (i % 3 - 1) * 0.14,
+        phase: rng() * Math.PI * 2,
+        y: 0.1,
       });
     }
   }
@@ -9122,14 +9399,21 @@ function buildPapercraftLife(jijiCurve, mountainWorldPts, roadCurveMap, bikeCurv
     };
 
     const visitorCoats = ['#f472b6', '#38bdf8', '#fbbf24', '#34d399', '#fb7185', '#a78bfa', '#fb923c', '#2dd4bf'];
-    const blanketColors = ['#fef08a', '#fbcfe8', '#bae6fd'];
+    const blanketColors = ['#fef08a', '#fbcfe8', '#bae6fd', '#bbf7d0'];
     const cassiaGroups = [
-      { t: 0.665, side: -1, dist: 0.95, hasBlanket: true, adults: 2, kids: 2 },
-      { t: 0.695, side: 1, dist: 1.05, hasBlanket: false, adults: 2, kids: 1 },
-      { t: 0.725, side: -1, dist: 1.0, hasBlanket: true, adults: 2, kids: 2 },
-      { t: 0.755, side: 1, dist: 1.15, hasBlanket: false, adults: 3, kids: 1 },
-      { t: 0.785, side: -1, dist: 0.95, hasBlanket: true, adults: 2, kids: 2 },
-      { t: 0.820, side: -1, dist: 1.05, hasBlanket: false, adults: 2, kids: 2 },
+      { t: 0.645, side: -1, dist: 1.0, hasBlanket: true, adults: 2, kids: 2 },
+      { t: 0.670, side: 1, dist: 1.1, hasBlanket: false, adults: 2, kids: 1 },
+      { t: 0.695, side: -1, dist: 1.05, hasBlanket: true, adults: 2, kids: 2 },
+      { t: 0.720, side: 1, dist: 1.15, hasBlanket: false, adults: 3, kids: 1 },
+      { t: 0.745, side: -1, dist: 1.0, hasBlanket: true, adults: 2, kids: 2 },
+      { t: 0.770, side: 1, dist: 1.2, hasBlanket: false, adults: 2, kids: 2 },
+      { t: 0.795, side: -1, dist: 1.05, hasBlanket: true, adults: 2, kids: 2 },
+      { t: 0.820, side: -1, dist: 1.1, hasBlanket: false, adults: 3, kids: 1 },
+      { t: 0.845, side: -1, dist: 1.25, hasBlanket: true, adults: 2, kids: 2 },
+      { t: 0.870, side: 1, dist: 1.2, hasBlanket: false, adults: 2, kids: 2 },
+      { t: 0.895, side: -1, dist: 1.3, hasBlanket: true, adults: 2, kids: 2 },
+      { t: 0.920, side: -1, dist: 1.2, hasBlanket: false, adults: 2, kids: 1 },
+      { t: 0.945, side: -1, dist: 1.25, hasBlanket: false, adults: 2, kids: 2 },
     ];
 
     cassiaGroups.forEach((cg, gIdx) => {
@@ -9247,7 +9531,7 @@ function buildPapercraftLife(jijiCurve, mountainWorldPts, roadCurveMap, bikeCurv
     }
   });
 
-  // 6b. 二水自行車觀光園道與市區街道騎乘的 18 位紙雕自行車騎士！
+  // 6b. 二水自行車觀光園道與市區街道騎乘的紙雕自行車騎士（全線 9 位＋花旗木秘境段加密 8 位賞花騎士！）
   const cyclistJerseys = ['#e05a47', '#3b82c4', '#4d9c5f', '#e5a832', '#d96b96', '#569c9e', '#c96f3b'];
   const bikeFrames = ['#f4efe2', '#325a8f', '#c74636', '#4c7d52', '#e0a42c'];
   if (bikeCurve) {
@@ -9265,9 +9549,31 @@ function buildPapercraftLife(jijiCurve, mountainWorldPts, roadCurveMap, bikeCurv
         t: 0.08 + (i / 9) * 0.84,
         speedT: (1.85 + rng() * 0.85) / bikeLen,
         dir,
-        laneOffset: dir * 0.14,
+        laneOffset: dir * 0.12,
         phase: rng() * Math.PI * 2,
-        y: 0.22,
+        y: 0.1,
+        pingPong: true,
+      });
+    }
+    // 花旗木秘境附近自行車道專屬賞花騎行遊客（8 位穿梭於花旗木林段 t = 0.55 ~ 0.96）
+    for (let i = 0; i < 8; i++) {
+      const mesh = createPaperCyclistMesh(
+        cyclistJerseys[(i + 2) % cyclistJerseys.length],
+        bikeFrames[(i + 1) % bikeFrames.length]
+      );
+      layers.life.add(mesh);
+      const dir = i % 2 === 0 ? 1 : -1;
+      animatedCyclists.push({
+        mesh,
+        curve: bikeCurve,
+        t: 0.57 + (i / 7) * 0.37,
+        minT: 0.55,
+        maxT: 0.96,
+        speedT: (1.35 + rng() * 0.7) / bikeLen,
+        dir,
+        laneOffset: dir * 0.11,
+        phase: rng() * Math.PI * 2,
+        y: 0.1,
         pingPong: true,
       });
     }
@@ -10991,7 +11297,14 @@ function buildGeographicFeatures() {
   });
 
   const mtCoord = latLngToWorld(mountain.labelCoord[0], mountain.labelCoord[1]);
-  const mtLabelY = getBaguaMountainHeight(mtCoord.x, mtCoord.z + 2.5) + 0.55;
+  let maxMtH = getBaguaMountainHeight(mtCoord.x, mtCoord.z + 2.5);
+  for (let dx = -8; dx <= 8; dx += 2) {
+    for (let dz = -4; dz <= 4; dz += 2) {
+      const h = getBaguaMountainHeight(mtCoord.x + dx, mtCoord.z + 2.5 + dz);
+      if (h > maxMtH) maxMtH = h;
+    }
+  }
+  const mtLabelY = maxMtH + 0.65;
   createGroundTextDecal(mountain.surfaceLabel, mtCoord.x, mtCoord.z + 2.5, {
     y: mtLabelY,
     worldHeight: 4.0,
@@ -11368,16 +11681,19 @@ function buildGeographicFeatures() {
     y: 0.31,
   });
 
-  // --- D. 二水自行車觀光園道（集集線北側，抹茶綠卡紙車道） ---
+  // --- D. 二水自行車觀光園道（集集線北側，平貼地面抹茶綠平面車道，不凸起、絕不壓到車輛與行人！） ---
   const bike = GEO_ROUTES.ershuiBikeway;
-  const { mesh: bikeMesh, curve: bikeCurve } = createSmoothTube(bike.points, {
-    color: '#7da162',
-    radius: bike.width,
-    y: 0.2,
-  });
-  layers.bikeway.add(bikeMesh);
+  const bikePts = coordsToVectors(bike.points, 0.078);
+  const bikeCurve = new THREE.CatmullRomCurve3(bikePts, false, 'centripetal');
+  const bikeSegs = Math.max(120, bikePts.length * 6);
+  const bikeW = bike.width * 2.15;
+  const bikeBorder = createFlatRibbon(bikeCurve, bikeW + 0.1, 0.072, '#5a7a42', 0.94, bikeSegs);
+  const bikeSurface = createFlatRibbon(bikeCurve, bikeW, 0.078, '#7da162', 0.98, bikeSegs);
+  bikeBorder.renderOrder = 1;
+  bikeSurface.renderOrder = 1;
+  layers.bikeway.add(bikeBorder, bikeSurface);
   addCurveSurfaceLabel(bike.surfaceLabel, bikeCurve, bike.labelT, {
-    y: 0.26,
+    y: 0.14,
     offsetNormal: -1.5,
     worldHeight: 1.1,
     textColor: '#4c6d38',
@@ -11768,25 +12084,26 @@ function buildPapercraftFoliage(jijiCurve, mountainWorldPts, roadCurveMap) {
       for (let k = 0; k < pts.length; k++) cassiaRoadSamples.push(pts[k]);
     });
   }
-  const cassiaRailSamples = jijiCurve.getSpacedPoints(100);
+  const cassiaRailSamples = jijiCurve.getSpacedPoints(120);
   const cassiaCanalSamples = GEO_ROUTES.babaoMainCanal.points.map(([lat, lng]) => latLngToWorld(lat, lng));
-  const intake8Pos = latLngToWorld(23.80005, 120.65738);
-  const isCassiaTreeClear = (tx, tz) => {
-    if (Math.hypot(tx - intake8Pos.x, tz - intake8Pos.z) < 2.0) return false;
+  const intake8Pos = latLngToWorld(23.79903, 120.65738);
+  const isCassiaTreeClear = (tx, tz, minRoadDist = 1.38) => {
+    if (Math.hypot(tx - intake8Pos.x, tz - intake8Pos.z) < 1.85) return false;
     for (let k = 0; k < cassiaRoadSamples.length; k++) {
-      if (Math.hypot(tx - cassiaRoadSamples[k].x, tz - cassiaRoadSamples[k].z) < 1.5) return false;
+      if (Math.hypot(tx - cassiaRoadSamples[k].x, tz - cassiaRoadSamples[k].z) < minRoadDist) return false;
     }
     for (let k = 0; k < cassiaRailSamples.length; k++) {
-      if (Math.hypot(tx - cassiaRailSamples[k].x, tz - cassiaRailSamples[k].z) < 0.95) return false;
+      if (Math.hypot(tx - cassiaRailSamples[k].x, tz - cassiaRailSamples[k].z) < 0.9) return false;
     }
     for (let k = 0; k < cassiaCanalSamples.length; k++) {
-      if (Math.hypot(tx - cassiaCanalSamples[k].x, tz - cassiaCanalSamples[k].z) < 0.95) return false;
+      if (Math.hypot(tx - cassiaCanalSamples[k].x, tz - cassiaCanalSamples[k].z) < 0.9) return false;
     }
     return true;
   };
 
-  for (let i = 0; i < 28; i++) {
-    const t = 0.64 + (i / 27) * 0.27;
+  // 1a. 集集線沿線花旗木秘境雙側茂密粉紅花海（林先生廟以東至鼻子頭全段加密至 38 株）
+  for (let i = 0; i < 38; i++) {
+    const t = 0.62 + (i / 37) * 0.34;
     const p = jijiCurve.getPointAt(t);
     const tan = jijiCurve.getTangentAt(t).normalize();
     const nx = tan.z;
@@ -11795,10 +12112,10 @@ function buildPapercraftFoliage(jijiCurve, mountainWorldPts, roadCurveMap) {
     let placedX = null;
     let placedZ = null;
     for (const side of [prefSide, -prefSide]) {
-      for (const dist of [1.45, 2.05, 2.65, 3.25]) {
+      for (const dist of [1.35, 1.9, 2.5, 3.15]) {
         const cx = p.x + nx * side * dist;
         const cz = p.z + nz * side * dist;
-        if (isCassiaTreeClear(cx, cz)) {
+        if (isCassiaTreeClear(cx, cz, 1.35)) {
           placedX = cx;
           placedZ = cz;
           break;
@@ -11811,11 +12128,34 @@ function buildPapercraftFoliage(jijiCurve, mountainWorldPts, roadCurveMap) {
       'cherry',
       placedX,
       placedZ,
-      2.1 + rng() * 1.15,
+      2.05 + rng() * 1.2,
       i % 3,
-      0.32 + (i % 14) * 0.04
+      0.28 + (i % 14) * 0.035
     );
   }
+
+  // 1b. 員集路一段／二段北側與花旗木秘境周邊加植粉紅花旗木（呼應實景滿山谷花海且不壓道路）
+  const extraCassiaCoords = [
+    [23.80055, 120.64940],
+    [23.80095, 120.65025],
+    [23.80172, 120.65245],
+    [23.80168, 120.65365],
+    [23.80195, 120.65625],
+    [23.80225, 120.65725],
+    [23.80315, 120.65845],
+    [23.80415, 120.65985],
+    [23.80565, 120.66165],
+    [23.80725, 120.66345],
+    [23.79905, 120.65085],
+    [23.79910, 120.65180],
+    [23.79955, 120.65385],
+    [23.80550, 120.66560],
+  ];
+  extraCassiaCoords.forEach(([lat, lng], idx) => {
+    const ep = latLngToWorld(lat, lng);
+    if (!isCassiaTreeClear(ep.x, ep.z, 1.18)) return;
+    placePaperTree('cherry', ep.x, ep.z, 2.0 + rng() * 1.0, idx % 3, 0.34 + idx * 0.03);
+  });
 
   // 1b. 水之心運動公園（#19）園內周邊小巧粉紅花旗木（精巧不遮路）
   const park19Pos = latLngToWorld(23.80961, 120.62215);
@@ -11842,10 +12182,18 @@ function buildPapercraftFoliage(jijiCurve, mountainWorldPts, roadCurveMap) {
     'centripetal'
   );
   // 受天宮 (26.05, -41.27) 與松嶺之星塔 (15.39, -39.08) 前方（西南／南側視線走廊）淨空，避免高大樹木遮擋視角！
+  const mtLabelWorld = latLngToWorld(
+    GEO_ROUTES.baguaMountainBoundary.labelCoord[0],
+    GEO_ROUTES.baguaMountainBoundary.labelCoord[1]
+  );
   const blocksSummitSightline = (x, z) => {
     if (Math.hypot(x - 26.05, z + 41.27) < 8.5 || Math.hypot(x - 15.39, z + 39.08) < 8.5) return true;
     // 西南方向（45° 預設鏡頭正前方）寬闊視線走廊
     if (x > 4.5 && x < 28.5 && z > -41.5 && z < -22.5) return true;
+    // 外圍鄉鎮大字地名區域及「名間鄉」前方 45° 視線走廊淨空，避免山林樹木擋住地名文字！
+    if (isNearSurroundingTownship(x, z, 15.0)) return true;
+    if (Math.hypot(x - 49, z + 49) < 12.0) return true;
+    if (Math.hypot(x - mtLabelWorld.x, z - (mtLabelWorld.z + 2.5)) < 8.0) return true;
     return false;
   };
 
@@ -11975,11 +12323,12 @@ function buildPapercraftFoliage(jijiCurve, mountainWorldPts, roadCurveMap) {
     for (let k = 0; k < 3; k++) {
       const tx = cx + (rng() - 0.5) * 5.4;
       const tz = cz + (rng() - 0.5) * 5.4;
+      if (isNearSurroundingTownship(tx, tz, 13.5)) continue;
       addSubtleOuterTree(tx, tz, 0.95 + rng() * 0.55, idx + k);
     }
   });
 
-  // 外圍邊緣田野與堤防間再點綴約 60 株低調小樹（避開所有道路與地標）
+  // 外圍邊緣田野與堤防間再點綴約 60 株低調小樹（避開所有道路、地標與外圍鄉鎮標示文字）
   let subtlePlaced = 0;
   for (let attempt = 0; attempt < 340 && subtlePlaced < 60; attempt++) {
     const tx = -72 + rng() * 168;
@@ -11987,6 +12336,7 @@ function buildPapercraftFoliage(jijiCurve, mountainWorldPts, roadCurveMap) {
     // 僅配置於外圍區域（避開核心市區）
     if (Math.abs(tx - 2) < 20 && Math.abs(tz - 3) < 16) continue;
     if (getBaguaMountainHeight(tx, tz) > 0.65) continue;
+    if (isNearSurroundingTownship(tx, tz, 13.5)) continue;
     let blocked = false;
     for (let i = 0; i < foothillAvoidPts.length; i++) {
       const ap = foothillAvoidPts[i];
@@ -12029,39 +12379,53 @@ function buildLandmarkAnchors() {
     const isStore = lm.group === 'store';
     const targetLayerKey = isStore ? 'stores' : isFood ? 'foods' : 'spots';
 
-    const { group: modelGroup, waterWheel } = createLandmarkPaperModel(lm, paperTex);
-    if (waterWheel) waterWheelRef = waterWheel;
-    modelGroup.traverse((obj) => {
-      if (obj.userData && obj.userData.isLionDance) {
-        animatedLionDances.push({
-          mesh: obj,
-          baseY: obj.position.y,
-          baseRotY: obj.rotation.y,
-        });
-      }
-    });
+    let modelGroup = null;
+    let foldHinge;
+    if (lm.sharedModelOf) {
+      // 共用既有古宅 3D 建築圖示（如張老嚶宅內之彰農米糧／金成利-草香芭樂、鄭鼎宅內之蕭記燒餅），不重複疊建第二棟屋體！
+      const dummyPivot = new THREE.Group();
+      dummyPivot.position.set(x, elev > 0.05 ? elev + 0.03 : 0.02, z);
+      layers[targetLayerKey].add(dummyPivot);
+      foldHinge = {
+        pivot: dummyPivot,
+        state: { p: 1, v: 0, target: 1, delay: 0, elapsedDelay: 0, swayAmp: 0 },
+      };
+    } else {
+      const built = createLandmarkPaperModel(lm, paperTex);
+      modelGroup = built.group;
+      if (built.waterWheel) waterWheelRef = built.waterWheel;
+      modelGroup.traverse((obj) => {
+        if (obj.userData && obj.userData.isLionDance) {
+          animatedLionDances.push({
+            mesh: obj,
+            baseY: obj.position.y,
+            baseRotY: obj.rotation.y,
+          });
+        }
+      });
 
-    const foldHinge = createFoldHinge(modelGroup, {
-      delay: 0,
-      speed: 7.2,
-      damping: 0.9,
-    });
-    // 所有景點直接平穩貼地（或貼合山麓緩坡）放置，無漂浮空隙與彈跳搖擺！
-    foldHinge.state.p = 1;
-    foldHinge.state.v = 0;
-    foldHinge.state.target = 1;
-    foldHinge.state.elapsedDelay = 0;
-    foldHinge.state.swayAmp = 0;
-    foldHinge.pivot.scale.set(1, 1, 1);
-    foldHinge.pivot.position.set(x, elev > 0.05 ? elev + (lm.elevation ? 0.14 : 0.03) : 0.02, z);
-    layers[targetLayerKey].add(foldHinge.pivot);
-    popUpHinges.push(foldHinge);
+      foldHinge = createFoldHinge(modelGroup, {
+        delay: 0,
+        speed: 7.2,
+        damping: 0.9,
+      });
+      // 所有景點直接平穩貼地（或貼合山麓緩坡）放置，無漂浮空隙與彈跳搖擺！
+      foldHinge.state.p = 1;
+      foldHinge.state.v = 0;
+      foldHinge.state.target = 1;
+      foldHinge.state.elapsedDelay = 0;
+      foldHinge.state.swayAmp = 0;
+      foldHinge.pivot.scale.set(1, 1, 1);
+      foldHinge.pivot.position.set(x, elev > 0.05 ? elev + (lm.elevation ? 0.14 : 0.03) : 0.02, z);
+      layers[targetLayerKey].add(foldHinge.pivot);
+      popUpHinges.push(foldHinge);
 
-    modelGroup.traverse((obj) => {
-      if (obj.isMesh) interactiveMeshes.push(obj);
-    });
+      modelGroup.traverse((obj) => {
+        if (obj.isMesh) interactiveMeshes.push(obj);
+      });
+    }
 
-    // 可愛漫畫氣泡標籤（編號依距二水火車站由近到遠 1～38；依類別區分樣式）
+    // 可愛漫畫氣泡標籤（編號依距二水火車站由近到遠自動排序；依類別區分樣式）
     const labelEl = document.createElement('div');
     labelEl.className = `landmark-label ${isStore ? 'is-store' : isFood ? 'is-food' : 'is-spot'}`;
     labelEl.style.setProperty('--marker-color', lm.color);
@@ -12080,9 +12444,13 @@ function buildLandmarkAnchors() {
     const priority = lm.id === 1 ? 1 : MAJOR_SPOT_IDS.has(lm.id) ? 2 : MANSION_IDS.has(lm.id) ? 3 : 4;
     const labelOffsetY =
       lm.id === 24 ? 5.2 : lm.id === 21 ? 2.8 : lm.id === 6 || lm.id === 22 ? 1.9 : 1.15;
+    const offNE = lm.labelOffsetNE || 0;
+    const offSE = lm.labelOffsetSE || 0;
+    const lx = x + (offNE + offSE) * Math.SQRT1_2;
+    const lz = z + (-offNE + offSE) * Math.SQRT1_2;
     floatingLabels.push({
       el: labelEl,
-      position: new THREE.Vector3(x, elev + labelOffsetY, z),
+      position: new THREE.Vector3(lx, elev + labelOffsetY, lz),
       type: 'landmark',
       layerKey: targetLayerKey,
       landmarkData: lm,
@@ -12139,8 +12507,8 @@ function buildLandmarkAnchors() {
       worldPos: new THREE.Vector3(x, elev, z),
       hinge: foldHinge,
       modelGroup,
-      origRotY: modelGroup.rotation.y,
-      origScale: modelGroup.scale.x,
+      origRotY: modelGroup ? modelGroup.rotation.y : 0,
+      origScale: modelGroup ? modelGroup.scale.x : 1,
       origPivotY: foldHinge.pivot.position.y,
       priority,
       prefixIcon,
@@ -12337,7 +12705,7 @@ function setMapMode(mode) {
     // 平面模式：將所有建築地標轉為「正面立面圖示」正對俯視鏡頭，不顯示上方屋頂（露天滑步車練習場 #44 維持原樣）！
     // 密集街邊小店改為精巧比例 (0.82x) 徹底消除相鄰圖示互撞重疊；松嶺之星 (#24) 與松柏嶺受天宮 (#21) 維持 1:1 等比例清晰呈現！
     const uniformFlatIds = new Set([21, 24, 29, 7, 47, 48]);
-    const denseStreetFlatIds = new Set([10, 12, 14, 25, 26, 27, 30, 31, 35, 39, 40, 41, 49, 54, 56]);
+    const denseStreetFlatIds = new Set([10, 12, 14, 25, 26, 27, 30, 31, 35, 39, 40, 41, 49, 54, 56, 57, 58, 59]);
     for (let i = 0; i < landmarkObjects.length; i++) {
       const o = landmarkObjects[i];
       if (!o.modelGroup || o.data.id === 44) continue;
@@ -12864,10 +13232,19 @@ function updateZoomLOD() {
   miniHousesGroup.visible = mapMode !== '2d' && camDist < 135;
 
   // 密集街邊小店與老宅：全圖總覽拉遠時僅保留核心大地標，拉近、選取、懸停或切換特定分類時完整顯示細節
+  // 共用古宅建築圖示（如張老嚶宅／鄭鼎宅）只要內部任一子景點符合分類即維持顯示建築本體！
+  const visibleSharedParents = new Set();
+  for (let i = 0; i < landmarkObjects.length; i++) {
+    const c = landmarkObjects[i];
+    if (c.data.sharedModelOf && matchesCategoryFilter(c.data, activeCategoryFilter)) {
+      visibleSharedParents.add(c.data.sharedModelOf);
+    }
+  }
   for (let i = 0; i < landmarkObjects.length; i++) {
     const o = landmarkObjects[i];
     const matchesCat = matchesCategoryFilter(o.data, activeCategoryFilter);
-    if (!matchesCat) {
+    const keepForSharedChild = visibleSharedParents.has(o.data.id);
+    if (!matchesCat && !keepForSharedChild) {
       o.hinge.pivot.visible = false;
       continue;
     }
@@ -12875,6 +13252,7 @@ function updateZoomLOD() {
       activeCategoryFilter !== 'all' ||
       o.data.id === selectedLandmarkId ||
       o.data.id === hoveredLandmarkId ||
+      keepForSharedChild ||
       o.priority <= 2
     ) {
       o.hinge.pivot.visible = true;
@@ -12912,7 +13290,7 @@ function updateFloatingLabels() {
   if (isFlat) {
     for (let i = 0; i < landmarkObjects.length; i++) {
       const o = landmarkObjects[i];
-      if (!o.hinge.pivot.visible) continue;
+      if (!o.hinge.pivot.visible || !o.modelGroup) continue;
       const baseX = o.hinge.pivot.position.x + (o.modelGroup ? o.modelGroup.position.x : 0);
       const baseY = o.hinge.pivot.position.y;
       const baseZ = o.hinge.pivot.position.z + (o.modelGroup ? o.modelGroup.position.z : 0);
@@ -12972,18 +13350,29 @@ function updateFloatingLabels() {
       continue;
     }
 
+    const groupKey = item.landmarkData.sharedModelOf || item.landmarkId;
+
     if (isFlat && lmObj) {
-      // 平面模式：直接取用圖示底緣同高程 (baseX, baseY, baseZ) 投影，零透視視差、絕不跑位，統一置於圖示正下方！
-      const baseX = lmObj.hinge.pivot.position.x + (lmObj.modelGroup ? lmObj.modelGroup.position.x : 0);
-      const baseY = lmObj.hinge.pivot.position.y;
-      const baseZ = lmObj.hinge.pivot.position.z + (lmObj.modelGroup ? lmObj.modelGroup.position.z : 0);
+      // 平面模式：直接取用建築本體底緣同高程 (baseX, baseY, baseZ) 投影，零透視視差、絕不跑位，統一置於圖示正下方！
+      // 同建築多景點共用完全相同的投影基準點，隨後以固定螢幕像素緊密垂直排列在一起！
+      const parentObj = item.landmarkData.sharedModelOf
+        ? landmarkObjects.find((o) => o.data.id === item.landmarkData.sharedModelOf)
+        : lmObj;
+      const refObj = parentObj || lmObj;
+      const baseX = refObj.hinge.pivot.position.x + (refObj.modelGroup ? refObj.modelGroup.position.x : 0);
+      const baseY = refObj.hinge.pivot.position.y;
+      const baseZ = refObj.hinge.pivot.position.z + (refObj.modelGroup ? refObj.modelGroup.position.z : 0);
       if (item.landmarkId === 44) {
         tempVec.set(baseX - 0.55 * Math.SQRT1_2, baseY, baseZ + 0.55 * Math.SQRT1_2);
       } else {
         tempVec.set(baseX, baseY, baseZ);
       }
     } else {
-      tempVec.copy(item.position);
+      // 立體模式：同建築多景點亦對齊主建築標籤基準點，緊密垂直堆疊顯示不分散！
+      const parentLabel = item.landmarkData.sharedModelOf
+        ? floatingLabels.find((fl) => fl.landmarkId === item.landmarkData.sharedModelOf)
+        : null;
+      tempVec.copy(parentLabel ? parentLabel.position : item.position);
     }
 
     tempVec.project(camera);
@@ -13010,6 +13399,9 @@ function updateFloatingLabels() {
 
     candidates.push({
       item,
+      groupKey,
+      isSharedChild: Boolean(item.landmarkData.sharedModelOf),
+      stackIdx: 0,
       x: screenX,
       y: screenY,
       rectLeft: screenX - w * 0.5,
@@ -13023,17 +13415,46 @@ function updateFloatingLabels() {
     });
   }
 
+  // 同建築多景點標籤緊密群組堆疊（如張老嚶宅＋彰農米糧＋金成利-草香芭樂、鄭鼎宅＋蕭記燒餅）：
+  // 採固定螢幕像素間距緊緊排在一起（平面模式緊排於主標籤正下方；立體模式緊疊於主標籤正上方），任何縮放倍率皆不散開！
+  const sharedGroups = new Map();
+  for (let i = 0; i < candidates.length; i++) {
+    const c = candidates[i];
+    if (!sharedGroups.has(c.groupKey)) sharedGroups.set(c.groupKey, []);
+    sharedGroups.get(c.groupKey).push(c);
+  }
+  sharedGroups.forEach((members) => {
+    if (members.length <= 1) return;
+    members.sort((a, b) => {
+      if (a.isSharedChild !== b.isSharedChild) return a.isSharedChild ? 1 : -1;
+      return a.item.landmarkData.displayNum - b.item.landmarkData.displayNum;
+    });
+    const anchorX = members[0].x;
+    const anchorY = members[0].y;
+    const pitch = members[0].h + 3; // 僅 3px 緊湊間距，視覺上明顯屬於同一棟建築！
+    members.forEach((m, idx) => {
+      m.stackIdx = idx;
+      m.x = anchorX;
+      m.y = isFlat ? anchorY + idx * pitch : anchorY - idx * pitch;
+      m.rectLeft = m.x - m.w * 0.5;
+      m.rectRight = m.x + m.w * 0.5;
+      m.rectTop = isFlat ? m.y + 4 : m.y - m.h;
+      m.rectBot = isFlat ? m.y + 4 + m.h : m.y;
+    });
+  });
+
   if (labelMode === 'smart') {
-    // 嚴格防重疊：依優先級排序，同時檢查「不壓到已擺放標籤」與「平面模式不壓到其他任何景點圖示」！
-    candidates.sort((a, b) => a.priority - b.priority || a.y - b.y);
+    // 嚴格防重疊：依優先級排序（同建築群組主標籤優先於子標籤），同時檢查不壓到其他標籤與其他景點圖示！
+    candidates.sort((a, b) => a.priority - b.priority || a.stackIdx - b.stackIdx || a.y - b.y);
     const placed = [];
     for (let i = 0; i < candidates.length; i++) {
       const c = candidates[i];
       let overlaps = false;
       if (!c.forceShow) {
-        // 1. 檢查與已擺放標籤重疊
+        // 1. 檢查與已擺放標籤重疊（同建築已緊密堆疊之兄弟標籤免互擋）
         for (let j = 0; j < placed.length; j++) {
           const p = placed[j];
+          if (p.groupKey === c.groupKey) continue;
           if (
             c.rectLeft < p.rectRight + 3 &&
             c.rectRight > p.rectLeft - 3 &&
@@ -13044,11 +13465,11 @@ function updateFloatingLabels() {
             break;
           }
         }
-        // 2. 平面模式額外檢查：絕不壓到任何「其他景點」的 2D 圖示！
+        // 2. 平面模式額外檢查：絕不壓到任何「其他建築景點」的 2D 圖示（同建築共用圖示除外）！
         if (!overlaps && isFlat) {
           for (let k = 0; k < iconRects.length; k++) {
             const ir = iconRects[k];
-            if (ir.id === c.item.landmarkId) continue;
+            if (ir.id === c.item.landmarkId || ir.id === c.groupKey) continue;
             if (
               c.rectLeft < ir.right + 2 &&
               c.rectRight > ir.left - 2 &&
@@ -13071,13 +13492,14 @@ function updateFloatingLabels() {
       }
     }
   } else {
-    // 「全部標籤」模式：全數顯示並做溫和推開防重疊
+    // 「全部標籤」模式：全數顯示並做溫和推開防重疊（同建築群組維持緊湊堆疊不被拆散）
     candidates.sort((a, b) => a.y - b.y);
     for (let pass = 0; pass < 3; pass++) {
       for (let i = 0; i < candidates.length; i++) {
         for (let j = i + 1; j < candidates.length; j++) {
           const a = candidates[i];
           const b = candidates[j];
+          if (a.groupKey === b.groupKey) continue;
           const dx = b.x - a.x;
           const dy = b.y - a.y;
           const minX = (a.w + b.w) * 0.44;
@@ -13279,12 +13701,14 @@ function animate() {
     // 街區與自行車道散步紙雕行人（帶輕快步伐微彈，自動貼合立體路橋高度）
     for (let i = 0; i < animatedPedestrians.length; i++) {
       const ped = animatedPedestrians[i];
+      const pedMinT = ped.minT ?? 0.04;
+      const pedMaxT = ped.maxT ?? 0.96;
       ped.t += delta * ped.speedT * ped.dir;
-      if (ped.t > 0.96) {
-        ped.t = 0.96;
+      if (ped.t > pedMaxT) {
+        ped.t = pedMaxT;
         ped.dir = -1;
-      } else if (ped.t < 0.04) {
-        ped.t = 0.04;
+      } else if (ped.t < pedMinT) {
+        ped.t = pedMinT;
         ped.dir = 1;
       }
       const p = ped.curve.getPointAt(ped.t);
@@ -13423,13 +13847,15 @@ function animate() {
     // 自行車道與街道騎乘的 18 位自行車騎士
     for (let i = 0; i < animatedCyclists.length; i++) {
       const cyc = animatedCyclists[i];
+      const cycMinT = cyc.minT ?? 0.04;
+      const cycMaxT = cyc.maxT ?? 0.96;
       cyc.t += delta * cyc.speedT * cyc.dir;
       if (cyc.pingPong) {
-        if (cyc.t > 0.96) {
-          cyc.t = 0.96;
+        if (cyc.t > cycMaxT) {
+          cyc.t = cycMaxT;
           cyc.dir = -1;
-        } else if (cyc.t < 0.04) {
-          cyc.t = 0.04;
+        } else if (cyc.t < cycMinT) {
+          cyc.t = cycMinT;
           cyc.dir = 1;
         }
       } else {
