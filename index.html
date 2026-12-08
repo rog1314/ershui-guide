@@ -1655,7 +1655,7 @@ const LANDMARKS = [
     lat: 23.81267,
     lng: 120.61638,
     color: '#c084fc',
-    note: '光文路與光明路街廓內，依實景重繪三層樓ㄇ字型白色二水家政中心、紅柱迴廊與橫向青灰斜瓦主屋頂。',
+    note: '光文路與光明路街廓內，完整呈現緊鄰三層白牆紅柱二水家政中心旁的謝東閔故居小平房（淺灰白牆面、淡藍綠木造斜撐廊柱與窗框、紅春聯白木門、紅磚緣石走廊、白色木長椅）及前庭草坪石板步道、綠籬與紅鐵門小花園。',
   },
   {
     id: 10,
@@ -4565,48 +4565,216 @@ function createLandmarkPaperModel(lm, paperTex) {
     }
 
     case 9: {
-      // 謝東閔副總統故居（依實景重繪「實踐大學附設二水家政中心」）：
-      // 三層樓 ㄇ 字型米白校舍中庭＋正身深紅圓柱陽台迴廊與青灰橫脊斜瓦黃簷頂＋左右白色平頂側翼（已移除前方彩色拱門）
+      // 謝東閔副總統故居（依實景照片雙棟完整重繪）：
+      // 右側：三層樓 ㄇ 字型白色「實踐大學附設二水家政中心」（深紅圓柱陽台迴廊與青灰斜瓦黃簷頂）
+      // 左側緊鄰：真正的「謝東閔先生故居小平房」（淺灰白灰泥牆＋淺灰牆裙＋招牌淡藍綠色木構樑柱、斜撐與窗框＋白鐵窗花＋紅春聯白木門＋走廊白色木長椅＋紅磚緣石＋淺灰綠斜瓦屋頂雨槽）
+      // 平房前方：精緻「前庭小花園」（翠綠草坪＋灰石板步道＋兩道修剪整齊深綠灌木綠籬＋角落大樹與紫紅花叢＋紅鐵柵門、灰磚門柱「謝東閔故居」木牌、鳥屋信箱與古石磨！）
       const whiteWall = '#faf6ec';
       const yardGreen = '#74d678';
       const redCol = '#bd3b32';
       const roofSlate = '#4d6157';
 
-      // 1. 寬敞草綠中庭庭園與開放入口步道
-      const yard = paperBox(2.48, 0.12, 2.28, '#e6decb', paperTex, { y: 0.12, z: 0.08 });
-      const hedgeL = paperBox(0.32, 0.22, 0.96, yardGreen, paperTex, { x: -0.62, y: 0.24, z: 0.18, edge: false });
-      const hedgeR = paperBox(0.32, 0.22, 0.96, yardGreen, paperTex, { x: 0.62, y: 0.24, z: 0.18, edge: false });
-      root.add(yard, hedgeL, hedgeR);
-
-      // 2. 三層樓中央主體正身（開放陽台陰影＋深紅垂直廊柱＋屋脊橫向 90° 的青灰雙坡斜頂＋奶油黃簷口）
-      const mainBody = paperBox(2.34, 1.38, 0.66, whiteWall, paperTex, { y: 0.24, z: -0.68 });
-      // 二三樓陽台深色陰影條
-      const cor2 = paperBox(1.85, 0.26, 0.08, '#4a5564', paperTex, { y: 0.72, z: -0.34, edge: false });
-      const cor3 = paperBox(1.85, 0.26, 0.08, '#4a5564', paperTex, { y: 1.18, z: -0.34, edge: false });
-      // 正身深紅色垂直廊柱
-      [-0.78, -0.26, 0.26, 0.78].forEach((px) => {
-        root.add(paperBox(0.08, 1.38, 0.08, redCol, paperTex, { x: px, y: 0.24, z: -0.32, edge: false }));
+      // --- A. 右側：實踐大學附設二水家政中心（三層樓 ㄇ 字型白牆紅柱校舍，微移右側與故居平房緊鄰） ---
+      const centerGrp = new THREE.Group();
+      centerGrp.position.set(0.95, 0, 0.04);
+      const cYard = paperBox(1.86, 0.1, 2.02, '#e6decb', paperTex, { y: 0.05, z: 0.06 });
+      const cHedgeL = paperBox(0.24, 0.18, 0.78, yardGreen, paperTex, { x: -0.46, y: 0.16, z: 0.18, edge: false });
+      const cHedgeR = paperBox(0.24, 0.18, 0.78, yardGreen, paperTex, { x: 0.46, y: 0.16, z: 0.18, edge: false });
+      const mainBody = paperBox(1.8, 1.32, 0.58, whiteWall, paperTex, { y: 0.15, z: -0.64 });
+      const cor2 = paperBox(1.44, 0.24, 0.07, '#4a5564', paperTex, { y: 0.62, z: -0.34, edge: false });
+      const cor3 = paperBox(1.44, 0.24, 0.07, '#4a5564', paperTex, { y: 1.06, z: -0.34, edge: false });
+      [-0.6, -0.2, 0.2, 0.6].forEach((px) => {
+        centerGrp.add(paperBox(0.07, 1.32, 0.07, redCol, paperTex, { x: px, y: 0.15, z: -0.32, edge: false }));
       });
-      const soffit = paperBox(2.44, 0.09, 0.84, '#f5e29e', paperTex, { y: 1.6, z: -0.68, edge: false });
-      const mainRoof = paperGableRoof(0.88, 0.44, 2.5, roofSlate, paperTex, {
-        y: 1.68,
-        z: -0.68,
+      const soffit = paperBox(1.88, 0.08, 0.74, '#f5e29e', paperTex, { y: 1.46, z: -0.64, edge: false });
+      const mainRoof = paperGableRoof(0.78, 0.4, 1.94, roofSlate, paperTex, {
+        y: 1.54,
+        z: -0.64,
         rotY: Math.PI / 2,
       });
-      root.add(mainBody, cor2, cor3, soffit, mainRoof);
-
-      // 3. 左右三層樓白色平頂側翼（帶白色齒狀女兒牆與窗戶）
-      const wingL = paperBox(0.54, 1.28, 1.32, whiteWall, paperTex, { x: -0.9, y: 0.24, z: 0.18 });
-      const wingR = paperBox(0.54, 1.28, 1.32, whiteWall, paperTex, { x: 0.9, y: 0.24, z: 0.18 });
-      const paraL = paperBox(0.58, 0.12, 1.36, '#ffffff', paperTex, { x: -0.9, y: 1.52, z: 0.18 });
-      const paraR = paperBox(0.58, 0.12, 1.36, '#ffffff', paperTex, { x: 0.9, y: 1.52, z: 0.18 });
-      // 側翼內側陽台窗條
-      [-0.62, 0.62].forEach((wx) => {
-        [0.58, 1.04].forEach((wy) => {
-          root.add(paperBox(0.06, 0.24, 0.92, '#4a5564', paperTex, { x: wx, y: wy, z: 0.2, edge: false }));
+      const wingL = paperBox(0.44, 1.22, 1.18, whiteWall, paperTex, { x: -0.69, y: 0.15, z: 0.16 });
+      const wingR = paperBox(0.44, 1.22, 1.18, whiteWall, paperTex, { x: 0.69, y: 0.15, z: 0.16 });
+      const paraL = paperBox(0.48, 0.11, 1.22, '#ffffff', paperTex, { x: -0.69, y: 1.37, z: 0.16 });
+      const paraR = paperBox(0.48, 0.11, 1.22, '#ffffff', paperTex, { x: 0.69, y: 1.37, z: 0.16 });
+      [-0.46, 0.46].forEach((wx) => {
+        [0.48, 0.92].forEach((wy) => {
+          centerGrp.add(paperBox(0.05, 0.22, 0.82, '#4a5564', paperTex, { x: wx, y: wy, z: 0.18, edge: false }));
         });
       });
-      root.add(wingL, wingR, paraL, paraR);
+      centerGrp.add(cYard, cHedgeL, cHedgeR, mainBody, cor2, cor3, soffit, mainRoof, wingL, wingR, paraL, paraR);
+      root.add(centerGrp);
+
+      // --- B. 左側緊鄰：真正的「謝東閔先生故居小平房」＋「前庭小花園」（高度還原實景照片細節！） ---
+      const homeGrp = new THREE.Group();
+      homeGrp.position.set(-1.12, 0, 0.04);
+
+      const plasterWall = '#ecebe4';   // 淺灰白灰泥牆面
+      const wainscotGrey = '#9ea6ad';  // 下方平滑淺灰水泥牆裙
+      const mintTeal = '#62b3a9';      // 招牌淡藍綠色木造廊柱、斜撐與窗框
+      const mintLight = '#7ec9bf';     // 牆面垂直與橫向木框條
+      const celadonRoof = '#b5c2a6';   // 淺灰綠傳統雙坡斜瓦屋頂
+      const roofRidge = '#95a588';     // 屋脊圓瓦
+      const redBrick = '#a84b3b';      // 走廊前緣紅磚緣石
+
+      // B1. 平房前方翠綠小花園草坪地基＋後方長條平房水泥走廊基座
+      const gardenLawn = paperBox(2.14, 0.09, 2.04, '#72c962', paperTex, { y: 0.045, z: 0.06 });
+      const verandahFloor = paperBox(2.06, 0.13, 0.44, '#c7c9c6', paperTex, { y: 0.065, z: -0.02 });
+      const redBrickCurb = paperBox(2.08, 0.14, 0.06, redBrick, paperTex, { y: 0.07, z: 0.21, edge: false });
+      homeGrp.add(gardenLawn, verandahFloor, redBrickCurb);
+
+      // B2. 傳統一條龍小平房主體（淺灰白牆＋下方淺灰牆裙＋左右側山牆）
+      const houseBody = paperBox(2.02, 0.64, 0.72, plasterWall, paperTex, { y: 0.14, z: -0.56 });
+      const wainscot = paperBox(2.04, 0.17, 0.74, wainscotGrey, paperTex, { y: 0.14, z: -0.56, edge: false });
+      // 淡藍綠色水平腰線與柱位外露木結構框條
+      const midRail = paperBox(2.04, 0.035, 0.03, mintLight, paperTex, { y: 0.32, z: -0.19, edge: false });
+      const topBeamWall = paperBox(2.04, 0.045, 0.04, mintTeal, paperTex, { y: 0.72, z: -0.19, edge: false });
+      [-0.96, -0.48, 0.0, 0.48, 0.96].forEach((bx) => {
+        homeGrp.add(paperBox(0.042, 0.62, 0.032, mintLight, paperTex, { x: bx, y: 0.15, z: -0.19, edge: false }));
+      });
+      homeGrp.add(houseBody, wainscot, midRail, topBeamWall);
+
+      // B3. 正門白色雙開木門（紅春聯＋橫批＋「謝東閔」小木牌＋藍底門牌＋圓壁燈）與右側白色紗門
+      const mainDoorFrame = paperBox(0.38, 0.52, 0.04, mintTeal, paperTex, { x: -0.24, y: 0.16, z: -0.185, edge: false });
+      const mainDoorWhite = paperBox(0.32, 0.46, 0.045, '#f8fafc', paperTex, { x: -0.24, y: 0.16, z: -0.18, edge: false });
+      const mainDoorGlass = paperBox(0.24, 0.16, 0.052, '#3c525c', paperTex, { x: -0.24, y: 0.41, z: -0.178, edge: false });
+      // 紅春聯左右聯與上方橫批
+      const coupletL = paperBox(0.035, 0.36, 0.05, '#c92a2a', paperTex, { x: -0.45, y: 0.28, z: -0.18, edge: false });
+      const coupletR = paperBox(0.035, 0.36, 0.05, '#c92a2a', paperTex, { x: -0.03, y: 0.28, z: -0.18, edge: false });
+      const bannerTop = paperBox(0.32, 0.042, 0.05, '#c92a2a', paperTex, { x: -0.24, y: 0.66, z: -0.18, edge: false });
+      const wallLamp = new THREE.Mesh(new THREE.SphereGeometry(0.025, 6, 6), createPaperMaterial('#fffbeb'));
+      wallLamp.position.set(-0.24, 0.72, -0.16);
+      // 右側白色單開紗門（對應實景最右端門）
+      const sideDoorFrame = paperBox(0.26, 0.5, 0.04, mintTeal, paperTex, { x: 0.78, y: 0.16, z: -0.185, edge: false });
+      const sideDoorWhite = paperBox(0.21, 0.46, 0.045, '#f8fafc', paperTex, { x: 0.78, y: 0.16, z: -0.18, edge: false });
+      const sideDoorScreen = paperBox(0.16, 0.18, 0.052, '#475569', paperTex, { x: 0.78, y: 0.4, z: -0.178, edge: false });
+      homeGrp.add(
+        mainDoorFrame, mainDoorWhite, mainDoorGlass,
+        coupletL, coupletR, bannerTop, wallLamp,
+        sideDoorFrame, sideDoorWhite, sideDoorScreen
+      );
+
+      // B4. 淡藍綠色木框多格窗＋白色鐵窗花（左側一扇、右側兩扇）
+      [-0.72, 0.16, 0.49].forEach((wx) => {
+        const wFrame = paperBox(0.3, 0.28, 0.04, mintTeal, paperTex, { x: wx, y: 0.36, z: -0.185, edge: false });
+        const wGlass = paperBox(0.24, 0.22, 0.048, '#324852', paperTex, { x: wx, y: 0.39, z: -0.18, edge: false });
+        const grillV = paperBox(0.018, 0.22, 0.056, '#f1f5f9', paperTex, { x: wx, y: 0.39, z: -0.176, edge: false });
+        const grillH = paperBox(0.24, 0.018, 0.056, '#f1f5f9', paperTex, { x: wx, y: 0.49, z: -0.176, edge: false });
+        homeGrp.add(wFrame, wGlass, grillV, grillH);
+      });
+
+      // B5. 招牌「五根淡藍綠色木造走廊柱＋梯形水泥柱礎＋V 字斜撐＋簷口橫樑＋銀白雨槽與落水管」
+      const eaveBeam = paperBox(2.08, 0.055, 0.06, mintTeal, paperTex, { y: 0.68, z: 0.16 });
+      const rainGutter = paperBox(2.12, 0.045, 0.055, '#e2e8f0', paperTex, { y: 0.73, z: 0.22, edge: false });
+      const plinthGeo = new THREE.CylinderGeometry(0.036, 0.052, 0.14, 4);
+      plinthGeo.rotateY(Math.PI / 4);
+      const plinthMat = createPaperMaterial('#88929b');
+      const braceMat = createPaperMaterial(mintTeal);
+      [-0.95, -0.47, 0.01, 0.49, 0.95].forEach((px, idx) => {
+        const plinth = new THREE.Mesh(plinthGeo, plinthMat);
+        plinth.position.set(px, 0.18, 0.16);
+        const pillar = paperBox(0.048, 0.48, 0.048, mintTeal, paperTex, { x: px, y: 0.24, z: 0.16, edge: false });
+        // 實景標誌性的左右 V 型斜撐（斗拱斜木撐）
+        [-1, 1].forEach((side) => {
+          if ((idx === 0 && side === -1) || (idx === 4 && side === 1)) return;
+          const brace = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.17, 0.032), braceMat);
+          brace.position.set(px + side * 0.065, 0.625, 0.16);
+          brace.rotation.z = -side * 0.72;
+          homeGrp.add(brace);
+        });
+        homeGrp.add(plinth, pillar);
+      });
+      // 廊下白色長條木椅（大門右側兩張並排）＋左側深木色長椅
+      const benchWhite1 = paperBox(0.36, 0.11, 0.13, '#f3f4f0', paperTex, { x: 0.14, y: 0.14, z: -0.06, edge: false });
+      const benchBack1 = paperBox(0.36, 0.12, 0.03, '#e8eae4', paperTex, { x: 0.14, y: 0.24, z: -0.12, edge: false });
+      const benchWhite2 = paperBox(0.34, 0.11, 0.13, '#f3f4f0', paperTex, { x: 0.52, y: 0.14, z: -0.06, edge: false });
+      const benchBack2 = paperBox(0.34, 0.12, 0.03, '#e8eae4', paperTex, { x: 0.52, y: 0.24, z: -0.12, edge: false });
+      const benchBrown = paperBox(0.3, 0.11, 0.12, '#6b4c35', paperTex, { x: -0.7, y: 0.14, z: -0.06, edge: false });
+      homeGrp.add(eaveBeam, rainGutter, benchWhite1, benchBack1, benchWhite2, benchBack2, benchBrown);
+
+      // B6. 淺灰綠色雙坡斜瓦屋頂（長條延伸覆蓋整座平房與走廊）＋圓瓦屋脊
+      const cottageRoof = paperGableRoof(1.26, 0.34, 2.16, celadonRoof, paperTex, {
+        y: 0.75,
+        z: -0.34,
+        rotY: Math.PI / 2,
+      });
+      const ridgeBar = paperBox(2.16, 0.055, 0.075, roofRidge, paperTex, { y: 1.08, z: -0.34, edge: false });
+      homeGrp.add(cottageRoof, ridgeBar);
+
+      // B7. 平房前精緻小花園（兩道整齊深綠灌木綠籬、五階灰石板彎曲步道、大門兩階紅磚邊台階、大綠樹、紫紅花叢、紅鐵柵門、門柱木牌、小鳥屋信箱與古石磨！）
+      const hedgeDark = '#2f6f3e';
+      const gardenHedgeL = paperBox(0.54, 0.2, 0.22, hedgeDark, paperTex, { x: -0.74, y: 0.09, z: 0.36 });
+      const gardenHedgeR = paperBox(0.92, 0.2, 0.22, hedgeDark, paperTex, { x: 0.46, y: 0.09, z: 0.36 });
+      // 大門前兩階寬水泥台階
+      const step1 = paperBox(0.42, 0.09, 0.14, '#b8bdb9', paperTex, { x: -0.24, y: 0.06, z: 0.28, edge: false });
+      // 蜿蜒灰石板踏步步道（5 塊矩形灰石板）
+      [
+        [-0.24, 0.44], [-0.26, 0.59], [-0.30, 0.74], [-0.34, 0.88], [-0.36, 1.0],
+      ].forEach(([sx, sz]) => {
+        homeGrp.add(paperBox(0.28, 0.03, 0.1, '#9ba3ab', paperTex, { x: sx, y: 0.095, z: sz, edge: false }));
+      });
+      // 左側庭院綠蔭大樹（濃密雙層樹冠）
+      const treeTrunk = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.06, 0.48, 7), createPaperMaterial('#6b4c35'));
+      treeTrunk.position.set(-0.96, 0.32, 0.56);
+      const treeCrown1 = new THREE.Mesh(new THREE.SphereGeometry(0.26, 9, 8), createPaperMaterial('#2d7a42', { map: paperTex.grainMap }));
+      treeCrown1.position.set(-0.96, 0.66, 0.54);
+      treeCrown1.castShadow = true;
+      const treeCrown2 = new THREE.Mesh(new THREE.SphereGeometry(0.19, 8, 7), createPaperMaterial('#409152'));
+      treeCrown2.position.set(-0.82, 0.56, 0.68);
+      // 花園紫花（立鶴花）與紅白小花叢
+      const flowerDots = [
+        [-0.86, 0.84, '#8b5cf6'], [-0.74, 0.92, '#a78bfa'], [-0.66, 0.82, '#ffffff'],
+        [0.64, 0.78, '#ef4444'], [0.78, 0.86, '#f472b6'], [0.86, 0.72, '#fbbf24'],
+      ];
+      flowerDots.forEach(([fx, fz, fc]) => {
+        const bush = new THREE.Mesh(new THREE.SphereGeometry(0.095, 7, 6), createPaperMaterial('#4ca64c'));
+        bush.position.set(fx, 0.14, fz);
+        const bloom = new THREE.Mesh(new THREE.SphereGeometry(0.038, 6, 6), createPaperMaterial(fc));
+        bloom.position.set(fx, 0.22, fz + 0.02);
+        homeGrp.add(bush, bloom);
+      });
+      // 庭院入口：淺灰磚門柱＋琥珀木牌「謝東閔故居」＋紅色鐵柵門＋鳥屋木信箱＋古石磨
+      const gatePillar = paperBox(0.22, 0.44, 0.14, '#b8c0c8', paperTex, { x: -0.02, y: 0.09, z: 1.02 });
+      const gateSign = createCardSign(
+        0.18,
+        0.3,
+        (ctx, w, h) => {
+          ctx.fillStyle = '#c28b48';
+          ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = '#6b421c';
+          ctx.lineWidth = 6;
+          ctx.strokeRect(3, 3, w - 6, h - 6);
+          ctx.fillStyle = '#3b1d0a';
+          ctx.font = '900 28px "Noto Serif TC", serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ['謝', '東', '閔', '故', '居'].forEach((ch, idx) => {
+            ctx.fillText(ch, w * 0.5, 22 + idx * 29);
+          });
+        },
+        { canvasW: 90, canvasH: 165 }
+      );
+      gateSign.position.set(-0.02, 0.31, 1.1);
+      // 紅色鐵柵門（框＋細直條）
+      const gateTop = paperBox(0.46, 0.03, 0.03, '#dc2626', paperTex, { x: -0.36, y: 0.46, z: 1.02, edge: false });
+      const gateBot = paperBox(0.46, 0.03, 0.03, '#dc2626', paperTex, { x: -0.36, y: 0.13, z: 1.02, edge: false });
+      [-0.56, -0.46, -0.36, -0.26, -0.16].forEach((gx) => {
+        homeGrp.add(paperBox(0.022, 0.34, 0.022, '#dc2626', paperTex, { x: gx, y: 0.14, z: 1.02, edge: false }));
+      });
+      // 可愛木造小鳥屋信箱＋古石磨
+      const mailboxPost = paperBox(0.035, 0.24, 0.035, '#5c4033', paperTex, { x: -0.66, y: 0.09, z: 1.0, edge: false });
+      const mailbox = paperBox(0.11, 0.12, 0.09, '#8b5a3c', paperTex, { x: -0.66, y: 0.31, z: 1.0 });
+      const mailboxRoof = paperGableRoof(0.14, 0.06, 0.12, '#5c3a21', paperTex, { x: -0.66, y: 0.43, z: 1.0 });
+      const millstone = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.09, 0.095, 0.1, 12),
+        createPaperMaterial('#7e848a')
+      );
+      millstone.position.set(-0.84, 0.14, 0.96);
+
+      homeGrp.add(
+        gardenHedgeL, gardenHedgeR, step1, treeTrunk, treeCrown1, treeCrown2,
+        gatePillar, gateSign, gateTop, gateBot, mailboxPost, mailbox, mailboxRoof, millstone
+      );
+      root.add(homeGrp);
       break;
     }
 
