@@ -4744,12 +4744,174 @@ function createLandmarkPaperModel(lm, paperTex) {
     }
 
     case 11: {
-      // 董坐石硯藝術館：螺溪青灰石摺紙展館＋石硯立牌
-      const hall = paperBox(1.9, 1.18, 1.25, '#dce1d6', paperTex, { y: 0.12 });
-      const roof = paperGableRoof(2.1, 0.5, 1.42, '#52686b', paperTex, { y: 1.3 });
-      const inkstone = paperBox(0.48, 0.96, 0.15, '#48595c', paperTex, { x: 0.78, y: 0.12, z: 0.74 });
-      addWindowRow(root, 3, 0.68, 0.64, 0.28, 0.34, 1.1);
-      root.add(hall, roof, inkstone);
+      // 董坐石硯藝術館（依 2026 最新實景重繪）：
+      // 二層平頂紅磚二丁掛外牆＋左側上下兩對半圓拱窗（一樓白鐵放射防盜窗）＋右側二樓懸挑陽台紅磚牆燙金「董坐石硯藝術館」招牌＋兩台白色冷氣室外機＋一樓大門、台灣工藝之家銘牌、花盆陶甕、路旁白底「董坐石硯」立牌，屋頂再放一座招牌立體螺溪石硯台＋毛筆！
+      const brickRed = '#ae4735';
+      const brickDark = '#8d3627';
+      const creamSide = '#dfd9ce';
+      const bronzeMat = createPaperMaterial('#4a3728');
+      const archGlassMat = createPaperMaterial('#2f4c58');
+      const whiteGrillMat = createPaperMaterial('#f3f4f6');
+
+      // 1. 門前開闊水泥前庭地坪
+      const yard = paperBox(2.38, 0.08, 1.88, '#dcd7cc', paperTex, { y: 0.04, z: 0.16 });
+      root.add(yard);
+
+      // 2. 二層平頂紅磚主體（左側寬跨距拱窗棟＋右側突出二樓陽台入口棟）
+      const leftMain = paperBox(1.38, 1.32, 1.12, brickRed, paperTex, { x: -0.46, y: 0.08, z: -0.18 });
+      const leftSidePlaster = paperBox(0.04, 1.28, 1.08, creamSide, paperTex, { x: -1.16, y: 0.1, z: -0.18, edge: false });
+      const rightBase = paperBox(0.96, 0.68, 0.92, brickDark, paperTex, { x: 0.7, y: 0.08, z: -0.28 });
+      const right2F = paperBox(0.98, 0.64, 1.18, brickRed, paperTex, { x: 0.7, y: 0.76, z: -0.15 });
+      // 屋頂平頂紅磚女兒牆與灰白水泥平屋頂面
+      const parapetF = paperBox(2.36, 0.14, 0.08, brickRed, paperTex, { x: 0.02, y: 1.4, z: 0.42 });
+      const parapetB = paperBox(2.36, 0.12, 0.08, brickRed, paperTex, { x: 0.02, y: 1.4, z: -0.72 });
+      const roofDeck = paperBox(2.3, 0.06, 1.12, '#cbd5e1', paperTex, { x: 0.02, y: 1.38, z: -0.15, edge: false });
+      root.add(leftMain, leftSidePlaster, rightBase, right2F, parapetF, parapetB, roofDeck);
+
+      // 3. 左側一、二樓招牌「四扇半圓拱窗」（二樓深色玻璃拱窗；一樓附白色防盜窗格！）
+      const archGeo = new THREE.CylinderGeometry(0.24, 0.24, 0.05, 14, 1, false, 0, Math.PI);
+      archGeo.rotateZ(Math.PI / 2);
+      archGeo.rotateY(Math.PI / 2);
+      [-0.78, -0.14].forEach((wx) => {
+        // 二樓拱窗
+        const win2Rect = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.18, 0.05), archGlassMat);
+        win2Rect.position.set(wx, 0.98, 0.39);
+        const win2Arch = new THREE.Mesh(archGeo, archGlassMat);
+        win2Arch.position.set(wx, 1.07, 0.39);
+        const sill2 = paperBox(0.52, 0.04, 0.07, brickDark, paperTex, { x: wx, y: 0.87, z: 0.4, edge: false });
+        // 一樓拱窗＋白色防盜窗格
+        const win1Rect = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.28, 0.05), archGlassMat);
+        win1Rect.position.set(wx, 0.3, 0.39);
+        const win1Arch = new THREE.Mesh(archGeo, archGlassMat);
+        win1Arch.position.set(wx, 0.44, 0.39);
+        const grillH = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.025, 0.065), whiteGrillMat);
+        grillH.position.set(wx, 0.44, 0.405);
+        [-0.14, 0, 0.14].forEach((gx) => {
+          const bar = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.46, 0.06), whiteGrillMat);
+          bar.position.set(wx + gx, 0.38, 0.405);
+          root.add(bar);
+        });
+        root.add(win2Rect, win2Arch, sill2, win1Rect, win1Arch, grillH);
+      });
+
+      // 4. 右側二樓內縮陽台＋兩台白色冷氣室外機＋紅磚女兒牆燙金「董坐石硯藝術館」招牌
+      const balconyAlcove = paperBox(0.84, 0.4, 0.24, '#29353c', paperTex, { x: 0.7, y: 0.98, z: 0.34, edge: false });
+      const balconyWall = paperBox(0.98, 0.32, 0.08, brickRed, paperTex, { x: 0.7, y: 0.74, z: 0.44 });
+      [0.72, 0.97].forEach((ax) => {
+        const acUnit = paperBox(0.21, 0.2, 0.12, '#f8fafc', paperTex, { x: ax, y: 1.06, z: 0.41, edge: false });
+        const acFan = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.02, 10), bronzeMat);
+        acFan.rotation.x = Math.PI / 2;
+        acFan.position.set(ax, 1.15, 0.475);
+        root.add(acUnit, acFan);
+      });
+      const goldSign = createCardSign(
+        0.96,
+        0.26,
+        (ctx, w, h) => {
+          ctx.fillStyle = '#ae4735';
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = '#f8df8c';
+          ctx.font = '900 44px "Noto Serif TC", "Noto Sans TC", serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('董坐石硯藝術館', w * 0.5, h * 0.54);
+        },
+        { canvasW: 360, canvasH: 96 }
+      );
+      goldSign.position.set(0.7, 0.9, 0.495);
+      root.add(balconyAlcove, balconyWall, goldSign);
+
+      // 5. 右側一樓大門、台灣工藝之家銀牌與右側陶甕盆栽群
+      const doorFrame = paperBox(0.62, 0.56, 0.08, '#2d241e', paperTex, { x: 0.72, y: 0.1, z: 0.19, edge: false });
+      const doorGlow = paperBox(0.5, 0.44, 0.04, '#f6d58e', paperTex, { x: 0.72, y: 0.12, z: 0.22, edge: false });
+      const plaque = paperBox(0.14, 0.16, 0.03, '#e2e8f0', paperTex, { x: 0.3, y: 0.34, z: 0.24, edge: false });
+      const flowerPotMat = createPaperMaterial('#7c4a2d');
+      const bushMat = createPaperMaterial('#2f855a');
+      const pinkBloomMat = createPaperMaterial('#f43f5e');
+      [
+        [1.14, 0.44], [1.12, 0.74], [0.22, 0.62],
+      ].forEach(([px, pz], idx) => {
+        const jar = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.06, 0.15, 8), flowerPotMat);
+        jar.position.set(px, 0.155, pz);
+        const bush = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 7), bushMat);
+        bush.position.set(px, 0.27, pz);
+        root.add(jar, bush);
+        if (idx < 2) {
+          const fl = new THREE.Mesh(new THREE.SphereGeometry(0.05, 6, 6), pinkBloomMat);
+          fl.position.set(px + 0.04, 0.33, pz + 0.03);
+          root.add(fl);
+        }
+      });
+      root.add(doorFrame, doorGlow, plaque);
+
+      // 6. 左前角路旁黑色鐵架＋白底黑字「董坐石硯」招牌立牌
+      const poleL = paperBox(0.04, 1.38, 0.04, '#1f2937', paperTex, { x: -1.12, y: 0.08, z: 0.92, edge: false });
+      const roadSign = createCardSign(
+        0.74,
+        0.26,
+        (ctx, w, h) => {
+          ctx.fillStyle = '#f8f5ec';
+          ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = '#1f2937';
+          ctx.lineWidth = 10;
+          ctx.strokeRect(5, 5, w - 10, h - 10);
+          ctx.fillStyle = '#1e293b';
+          ctx.font = '900 48px "Noto Serif TC", "Noto Sans TC", serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('董坐石硯', w * 0.5, h * 0.54);
+        },
+        { canvasW: 280, canvasH: 98 }
+      );
+      roadSign.position.set(-0.82, 1.32, 0.92);
+      root.add(poleL, roadSign);
+
+      // 7. 屋頂大型招牌「立體螺溪石硯台＋墨池＋墨條＋毛筆」（視覺焦點超可愛！）
+      const inkstoneGroup = new THREE.Group();
+      inkstoneGroup.position.set(-0.08, 1.46, -0.14);
+      inkstoneGroup.rotation.y = 0.08;
+      const slateOuterMat = createPaperMaterial('#3b4c54', { map: paperTex.grainMap });
+      const slateInnerMat = createPaperMaterial('#4d626c', { map: paperTex.grainMap });
+      const inkPoolMat = createPaperMaterial('#111827');
+      // 硯台圓潤橢圓石雕主體底座與外框高起邊緣
+      const stoneBase = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.74, 0.24, 18), slateOuterMat);
+      stoneBase.scale.set(1.22, 1, 0.84);
+      stoneBase.position.y = 0.12;
+      stoneBase.castShadow = true;
+      addPaperEdges(stoneBase, 28, '#1e293b', 0.55);
+      // 硯堂（微凹研墨平面）＋深黑亮澤墨池
+      const grindingDeck = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.58, 0.05, 16), slateInnerMat);
+      grindingDeck.scale.set(1.18, 1, 0.78);
+      grindingDeck.position.y = 0.245;
+      const inkPool = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.22, 0.04, 14), inkPoolMat);
+      inkPool.scale.set(0.86, 1, 1.26);
+      inkPool.position.set(-0.34, 0.26, 0);
+      // 硯台上方金邊捲雲石雕裝飾（呼應大師龍雲硯雕工藝）
+      const carveCrest = new THREE.Mesh(
+        new THREE.TorusGeometry(0.18, 0.045, 6, 12, Math.PI),
+        createPaperMaterial('#5a717c')
+      );
+      carveCrest.position.set(-0.56, 0.27, 0);
+      carveCrest.rotation.y = Math.PI / 2;
+      // 靠於硯台上的黑金墨條＋竹管毛筆
+      const inkStick = paperBox(0.36, 0.09, 0.13, '#1e293b', paperTex, { x: 0.26, y: 0.27, z: 0.14 });
+      inkStick.rotation.y = -0.35;
+      const goldBand = paperBox(0.16, 0.02, 0.07, '#f5bc38', paperTex, { x: 0.26, y: 0.365, z: 0.14, edge: false });
+      goldBand.rotation.y = -0.35;
+      const brushShaft = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.032, 0.038, 0.96, 8),
+        createPaperMaterial('#c79a56')
+      );
+      brushShaft.rotation.z = Math.PI / 2;
+      brushShaft.rotation.y = 0.28;
+      brushShaft.position.set(0.08, 0.31, -0.26);
+      brushShaft.castShadow = true;
+      const brushTip = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.22, 8), createPaperMaterial('#1f2937'));
+      brushTip.rotation.z = Math.PI / 2;
+      brushTip.rotation.y = 0.28;
+      brushTip.position.set(-0.46, 0.31, -0.11);
+      inkstoneGroup.add(stoneBase, grindingDeck, inkPool, carveCrest, inkStick, goldBand, brushShaft, brushTip);
+      root.add(inkstoneGroup);
       break;
     }
 
