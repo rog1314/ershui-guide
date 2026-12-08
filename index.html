@@ -63,6 +63,7 @@
       height: 100%;
       z-index: 1;
       cursor: crosshair;
+      touch-action: none;
     }
 
     #canvas-container:active {
@@ -331,6 +332,40 @@
 
     .brand-toggle-btn:hover {
       background: #fff3b0;
+    }
+
+    .brand-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .brand-tour-btn {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      background: #ffe066;
+      color: var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.1s ease, background 0.12s ease;
+    }
+
+    .brand-tour-btn:hover {
+      background: #ffd13b;
+      transform: translateY(-1px);
+    }
+
+    .brand-tour-btn.is-active {
+      background: var(--accent);
+      color: #ffffff;
     }
 
     .brand-header {
@@ -1058,10 +1093,13 @@
       pointer-events: auto;
       padding: 5px 10px;
       font-size: 11px;
+      line-height: 1.35;
       color: var(--ink-muted);
       display: flex;
       align-items: center;
-      gap: 7px;
+      flex-wrap: wrap;
+      gap: 5px 7px;
+      max-width: calc(100vw - 24px);
     }
 
     .status-pill.is-hidden {
@@ -1242,9 +1280,12 @@
         <div class="brand-details">
           <div class="brand-header">
             <span id="brand-pill" class="phase-pill">✨ ERSHUI TRAVEL MAP・二水觀光導覽</span>
+            <button id="btn-auto-tour" class="brand-tour-btn" type="button" title="依距火車站由近到遠順序自動巡禮導覽各地標">
+              🎬 自動導覽
+            </button>
           </div>
           <p id="brand-meta" class="brand-meta">
-            二水漫遊指南｜精選 61 處在地景點、美食與便利商店・點擊地標直連 Google 地圖
+            二水漫遊指南｜精選 62 處在地景點、美食與便利商店・點擊地標直連 Google 地圖
           </p>
           <p class="brand-credit">
             <span id="credit-prefix">製作人 涂榮宗 · </span><a class="credit-mail" href="mailto:rog1314@gmail.com">rog1314@gmail.com</a><span id="credit-suffix"> ｜ 更新：2026-12-08 (v1.2)</span>
@@ -1287,17 +1328,11 @@
           </button>
         </div>
 
-        <!-- 整合式地圖設定面板（自動導覽、標籤顯示、底部提示列開關） -->
+        <!-- 整合式地圖設定面板（標籤顯示、底部提示列開關） -->
         <div id="settings-panel" class="paper-panel settings-panel" role="dialog" aria-label="地圖設定">
           <div class="settings-header">
             <span id="settings-title" class="settings-title">⚙️ 地圖設定</span>
             <button id="btn-close-settings" class="detail-close" type="button" aria-label="關閉設定">✕</button>
-          </div>
-          <div class="settings-row">
-            <span id="settings-tour-label">自動巡禮導覽</span>
-            <button id="btn-auto-tour" class="btn btn-ghost" type="button" title="依距火車站由近到遠順序自動巡禮導覽各地標">
-              🎬 開始自動導覽
-            </button>
           </div>
           <div class="settings-row">
             <span id="label-row-title">地圖標籤顯示</span>
@@ -1326,8 +1361,8 @@
         </div>
         <div class="side-panel-controls">
           <div class="unified-filter-grid" role="tablist" aria-label="整合分類篩選與地標導覽">
-            <button class="filter-pill is-active" type="button" data-filter="all">✨ 全部 (61)</button>
-            <button class="filter-pill" type="button" data-filter="spots">🏞️ 景點 (30)</button>
+            <button class="filter-pill is-active" type="button" data-filter="all">✨ 全部 (62)</button>
+            <button class="filter-pill" type="button" data-filter="spots">🏞️ 景點 (31)</button>
             <button class="filter-pill" type="button" data-filter="foods">🍜 美食 (26)</button>
             <button class="filter-pill" type="button" data-filter="stores">🏪 超商 (6)</button>
           </div>
@@ -1369,7 +1404,7 @@
       <div id="status-pill" class="paper-panel status-pill">
         <span><span id="hud-mode-prefix">模式：</span><strong id="hud-view-mode">立體模式（45度漫畫視角）</strong></span>
         <span>｜</span>
-        <span id="hud-controls-hint">左鍵旋轉・右鍵平移・滾輪縮放</span>
+        <span id="hud-controls-hint">電腦：左鍵旋轉・右鍵平移・滾輪縮放 ｜ 手機：單指旋轉・雙指平移與縮放</span>
         <button id="btn-close-status" class="status-close-btn" type="button" title="隱藏底部模式提示列（可於設定重新開啟）" aria-label="隱藏底部模式提示列">✕</button>
       </div>
     </footer>
@@ -1510,6 +1545,7 @@ const GOOGLE_MAPS_QUERY_MAP = {
   60: '彰農米糧 彰化縣二水鄉光文路102號',
   61: '金成利 草香芭樂 彰化縣二水鄉光文路100號',
   62: '山東夏氏蕭記燒餅 彰化縣二水鄉光文路115號',
+  63: '三義泉和德醬油店 彰化縣二水鄉文化一巷2號',
 };
 
 function getGoogleMapsUrl(lm) {
@@ -1627,8 +1663,8 @@ const LANDMARKS = [
     name: '手心蔥油餅',
     shortName: '手心蔥油餅',
     category: '在地小吃',
-    lat: 23.81208,
-    lng: 120.61740,
+    lat: 23.81252,
+    lng: 120.61764,
     color: '#fb7185',
     note: '文化村光文路 61 號（緊鄰光文路東側），經典藍色中華菱利小貨車攤車現煎酥香蔥油餅。',
   },
@@ -1660,8 +1696,8 @@ const LANDMARKS = [
     name: '二水車站四神湯',
     shortName: '車站四神湯',
     category: '在地小吃',
-    lat: 23.81234,
-    lng: 120.61850,
+    lat: 23.81240,
+    lng: 120.61868,
     color: '#b45309',
     note: '文化村惠民路 239 號旁巷口（緊鄰惠民路南側），黃昏出攤的無名白鐵推車古早味四神湯。',
   },
@@ -1784,8 +1820,8 @@ const LANDMARKS = [
     name: '謝毛宅（日治紅磚洋樓）',
     shortName: '謝毛宅',
     category: '歷史建築',
-    lat: 23.81248,
-    lng: 120.61687,
+    lat: 23.81241,
+    lng: 120.61681,
     color: '#b84a39',
     note: '光化村光文路 90 號（光文路西側、大門朝光文路），日治雙開間紅磚洗石子亭仔腳洋樓與圓弧山牆。',
   },
@@ -1841,8 +1877,8 @@ const LANDMARKS = [
     name: '二水國小炒麵（國小前麵）',
     shortName: '國小前炒麵',
     category: '在地小吃',
-    lat: 23.81230,
-    lng: 120.61665,
+    lat: 23.81226,
+    lng: 120.61663,
     color: '#f59e0b',
     note: '光化村光文路 96 號（謝毛宅下方、大門面光文路，旁有小路通往謝東閔故居），人氣古早味炒麵與湯品。',
   },
@@ -1852,8 +1888,8 @@ const LANDMARKS = [
     name: '二水炒麵（陳）',
     shortName: '二水炒麵(陳)',
     category: '在地小吃',
-    lat: 23.81267,
-    lng: 120.61710,
+    lat: 23.81256,
+    lng: 120.61699,
     color: '#ea580c',
     note: '光文路西側（謝毛宅上方、大門面光文路），在地老字號招牌古早味炒麵與綜合湯。',
   },
@@ -1885,8 +1921,8 @@ const LANDMARKS = [
     name: '二水阿貴小吃',
     shortName: '阿貴小吃',
     category: '在地小吃',
-    lat: 23.81018,
-    lng: 120.61882,
+    lat: 23.80996,
+    lng: 120.61898,
     color: '#dc2626',
     note: '文化村民族路 100 號，在地人氣熱炒與平價麵飯小吃館。',
   },
@@ -1946,8 +1982,8 @@ const LANDMARKS = [
     name: 'OKmart 二水光文店',
     shortName: 'OK 光文店',
     category: '便利商店',
-    lat: 23.81248,
-    lng: 120.61783,
+    lat: 23.81251,
+    lng: 120.61820,
     color: '#ef4444',
     note: '光文路 9 號（烤玉米下方與手心蔥油餅之間、靠光文路東側），車站步行 1 分鐘便利商店。',
   },
@@ -1958,8 +1994,8 @@ const LANDMARKS = [
     name: '烤玉米（二水車站）',
     shortName: '烤玉米(車站)',
     category: '在地小吃',
-    lat: 23.81255,
-    lng: 120.61816,
+    lat: 23.81257,
+    lng: 120.61838,
     color: '#e67e22',
     note: '光化村光文路 1 號（二水火車站前光文路東側與惠民路口、四神湯旁），在地飄香四十年的炭烤古早味烤玉米攤車。',
   },
@@ -1969,8 +2005,8 @@ const LANDMARKS = [
     name: '素珍ㄟ碗粿',
     shortName: '素珍ㄟ碗粿',
     category: '在地小吃',
-    lat: 23.81285,
-    lng: 120.61732,
+    lat: 23.81270,
+    lng: 120.61716,
     color: '#d97706',
     note: '光化村光文路 88 號（二水車站步行 1 分鐘、光文路西側），軟 Q 古早味肉燥碗粿配清甜竹筍豆腐湯。',
   },
@@ -2210,6 +2246,17 @@ const LANDMARKS = [
     lng: 120.61708,
     color: '#e07a5f',
     note: '光文路 115 號（位於鄭鼎宅日治紅磚洋樓內），人氣老街手作炭烤酥香「山東夏氏蕭記燒餅」，甜鹹口味皆深受在地人與旅人喜愛。',
+  },
+  {
+    id: 63,
+    group: 'spot',
+    name: '三義泉和德醬油店',
+    shortName: '三義泉醬油店',
+    category: '百年工藝',
+    lat: 23.81206,
+    lng: 120.61782,
+    color: '#78350f',
+    note: '文化村文化一巷 2 號（二水車站步行 2 分鐘巷弄內），創立逾百年的古法手工柴燒黑豆釀造醬油老字號，保留傳統大甕日曝蔭油與醇厚豆香。',
   },
 ];
 
@@ -2737,13 +2784,12 @@ const GEO_ROADS = [
     name: '光文路往二水國小聯絡小路（鄭鼎宅旁）',
     surfaceLabel: null,
     isMinorLane: true,
-    width: 0.22,
+    width: 0.14,
     color: '#7c8a9e',
     centerLineColor: null,
     points: [
-      [23.81189, 120.61662], // 接光文路（鄭鼎宅下方旁）
-      [23.81156, 120.61705],
-      [23.8114, 120.6176], // 通往二水國小校園西側
+      [23.81192, 120.61666], // 與國小前炒麵旁巷口對齊接光文路
+      [23.81158, 120.61702], // 精巧短巷至鄭鼎宅下方
     ],
   },
   {
@@ -2751,13 +2797,74 @@ const GEO_ROADS = [
     name: '光文路往謝東閔故居聯絡小路（國小前炒麵旁）',
     surfaceLabel: null,
     isMinorLane: true,
-    width: 0.2,
+    width: 0.14,
     color: '#7c8a9e',
     centerLineColor: null,
     points: [
-      [23.81198, 120.61674], // 接光文路（國小前炒麵下方旁）
-      [23.81237, 120.61632],
-      [23.81256, 120.61624], // 通往謝東閔故居前庭
+      [23.81192, 120.61666], // 與鄭鼎宅旁巷口對齊接光文路
+      [23.81224, 120.61634], // 精巧短巷至謝東閔故居前
+    ],
+  },
+  {
+    id: 'wenhua1WestStub',
+    name: '文化一巷西段（光文路進三義泉和德醬油店）',
+    surfaceLabel: null,
+    isMinorLane: true,
+    width: 0.12,
+    color: '#7c8a9e',
+    centerLineColor: null,
+    points: [
+      [23.81238, 120.61722], // 接光文路東側
+      [23.81218, 120.61744], // 文化一巷岔口
+      [23.81196, 120.61768], // 經三義泉和德醬油店前
+    ],
+  },
+  {
+    id: 'wenhua1Connector',
+    name: '文化一巷聯絡小巷（三義泉醬油店通往文化一巷主線）',
+    surfaceLabel: '文化一巷',
+    labelT: 0.52,
+    labelSize: 0.34,
+    isMinorLane: true,
+    width: 0.12,
+    color: '#7c8a9e',
+    centerLineColor: null,
+    points: [
+      [23.81218, 120.61744], // 接文化一巷西段
+      [23.81225, 120.61802], // 繞過 OK 與四神湯後方
+      [23.81213, 120.61870], // 銜接文化一巷・文聖巷
+    ],
+  },
+  {
+    id: 'shengdeLane',
+    name: '聖德巷（溪邊巷經工房和食西側直通員集路三段）',
+    surfaceLabel: '聖德巷',
+    labelT: 0.5,
+    labelSize: 0.36,
+    isMinorLane: true,
+    width: 0.14,
+    color: '#7c8a9e',
+    centerLineColor: null,
+    points: [
+      [23.80977, 120.61784], // 接溪邊巷（工房和食西側正旁）
+      [23.80924, 120.61728],
+      [23.80872, 120.61671], // 筆直南下銜接員集路三段
+    ],
+  },
+  {
+    id: 'andeLane',
+    name: '安德巷（員集路三段緊鄰安德宮東側直通民生路）',
+    surfaceLabel: '安德巷',
+    labelT: 0.5,
+    labelSize: 0.36,
+    isMinorLane: true,
+    width: 0.14,
+    color: '#7c8a9e',
+    centerLineColor: null,
+    points: [
+      [23.80959, 120.61601], // 接員集路三段（安德宮東側廟埕旁）
+      [23.80932, 120.61517],
+      [23.80905, 120.61433], // 沿安德宮旁斜向西南銜接民生路
     ],
   },
   {
@@ -3832,16 +3939,6 @@ function createSummitTerrace(height) {
  */
 function createLandmarkPaperModel(lm, paperTex) {
   const root = new THREE.Group();
-
-  // 小巧淡卡紙黏貼底片（緊貼地標原點、絕不壓到相鄰路面）
-  const tabRadius = lm.isOrigin ? 1.55 : lm.id === 21 || lm.id === 24 ? 1.55 : 0.92;
-  const tabGeo = new THREE.CylinderGeometry(tabRadius, tabRadius + 0.08, 0.12, 16);
-  const tabMat = createPaperMaterial('#e8dac0', { map: paperTex.grainMap });
-  const tab = new THREE.Mesh(tabGeo, tabMat);
-  tab.position.y = 0.06;
-  tab.receiveShadow = true;
-  addPaperEdges(tab, 35, '#6a4b35', 0.45);
-  root.add(tab);
 
   const pinColor = lm.color;
   const addWindowRow = (parent, count, y, z, w = 0.24, h = 0.34, span = 1.4) => {
@@ -7187,13 +7284,54 @@ function createLandmarkPaperModel(lm, paperTex) {
       break;
     }
 
+    case 63: {
+      // 三義泉和德醬油店（百年手工黑豆柴燒醬油老宅＋前庭一排深褐陶製大醬缸＋古樸深木招牌）
+      const body = paperBox(1.56, 1.12, 1.02, '#f5ebd6', paperTex, { y: 0.08, z: -0.18 });
+      const brick = paperBox(1.6, 0.34, 1.06, '#9a4a33', paperTex, { y: 0.08, z: -0.18, edge: false });
+      const roof = paperGableRoof(1.74, 0.48, 1.24, '#4b3832', paperTex, { y: 1.2, z: -0.18 });
+      const door = paperBox(0.46, 0.68, 0.06, '#5c3a21', paperTex, { y: 0.1, z: 0.35, edge: false });
+      const sign = createCardSign(
+        1.48,
+        0.38,
+        (ctx, w, h) => {
+          ctx.fillStyle = '#451a03';
+          ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = '#f59e0b';
+          ctx.lineWidth = 7;
+          ctx.strokeRect(5, 5, w - 10, h - 10);
+          ctx.fillStyle = '#fef3c7';
+          ctx.font = '900 42px "Noto Sans TC", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('🍶 三義泉醬油', w * 0.5, h * 0.52);
+        },
+        { canvasW: 360, canvasH: 94 }
+      );
+      sign.position.set(0, 1.02, 0.38);
+      // 庭院三口招牌古法日曝大醬缸
+      const vatGeo = new THREE.CylinderGeometry(0.14, 0.16, 0.32, 10);
+      const lidGeo = new THREE.ConeGeometry(0.17, 0.08, 10);
+      const vatMat = createPaperMaterial('#5c2d16', { map: paperTex.grainMap });
+      const lidMat = createPaperMaterial('#d4a359');
+      [-0.46, 0.0, 0.46].forEach((vx) => {
+        const vat = new THREE.Mesh(vatGeo, vatMat);
+        vat.position.set(vx, 0.24, 0.56);
+        vat.castShadow = true;
+        const lid = new THREE.Mesh(lidGeo, lidMat);
+        lid.position.set(vx, 0.44, 0.56);
+        root.add(vat, lid);
+      });
+      root.add(body, brick, roof, door, sign);
+      break;
+    }
+
     default: {
       root.add(paperBox(1.1, 1.0, 1.1, pinColor, paperTex, { y: 0.12 }));
     }
   }
 
   // 全區地標圖示進一步精巧微縮（#1 二水火車站維持主角比例，其餘景點、美食、古宅與超商皆更輕巧不重疊、不壓路）
-  const tightStreetIds = new Set([30, 31, 32, 33, 34, 40, 41, 49, 50, 51, 54, 57, 58, 59]);
+  const tightStreetIds = new Set([30, 31, 32, 33, 34, 40, 41, 49, 50, 51, 54, 57, 58, 59, 63]);
   const cartIds = new Set([10, 12, 14, 55, 56]);
   const storeIds = new Set([35, 36, 37, 38, 39, 52]);
   const mansionIds = new Set([25, 26, 27]);
@@ -7350,7 +7488,7 @@ const UI_TEXT = {
     pageTitle: '彰化縣二水鄉觀光地圖',
     brandPill: '✨ ERSHUI TRAVEL MAP・二水觀光導覽',
     brandTitle: '彰化縣二水鄉觀光地圖',
-    brandMeta: '二水漫遊指南｜精選 61 處在地景點、美食與便利商店・點擊地標直連 Google 地圖',
+    brandMeta: '二水漫遊指南｜精選 62 處在地景點、美食與便利商店・點擊地標直連 Google 地圖',
     creditPrefix: '製作人 涂榮宗 · ',
     creditSuffix: ' ｜ 更新：2026-12-08 (v1.2)',
     btnFlat: '🗺️ 平面',
@@ -7369,7 +7507,7 @@ const UI_TEXT = {
     settingsStatusLabel: '底部模式提示列',
     statusShown: '👁️ 顯示中',
     statusHidden: '🙈 已隱藏',
-    btnAutoTour: '🎬 開始自動導覽',
+    btnAutoTour: '🎬 自動導覽',
     btnAutoTourTitle: '依距火車站由近到遠順序自動巡禮導覽各地標',
     tourProgress: (cur, total) => `⏸️ 導覽中 ${cur}/${total}`,
     tourHud: (cur, total, name) => `自動導覽 (${cur}/${total})：${name}`,
@@ -7380,8 +7518,8 @@ const UI_TEXT = {
     sideTitle: '📍 二水地標導覽',
     btnCollapse: '收合',
     btnExpand: '展開',
-    filterAll: '✨ 全部 (61)',
-    filterSpots: '🏞️ 景點 (30)',
+    filterAll: '✨ 全部 (62)',
+    filterSpots: '🏞️ 景點 (31)',
     filterFoods: '🍜 美食 (26)',
     filterStores: '🏪 超商 (6)',
     labelRowTitle: '地圖標籤顯示',
@@ -7403,15 +7541,15 @@ const UI_TEXT = {
     mode3dTop: '立體模式（俯視視角）',
     mode3dFree: (deg) => `立體模式（自由視角 ${deg}°）`,
     mode2d: '平面模式（無特效動畫）',
-    hint3d: '左鍵旋轉・右鍵平移・滾輪縮放',
-    hint2d: '左鍵拖曳平移・滾輪縮放',
+    hint3d: '電腦：左鍵旋轉・右鍵平移・滾輪縮放 ｜ 手機：單指旋轉・雙指平移與縮放',
+    hint2d: '電腦：左鍵拖曳・滾輪縮放 ｜ 手機：單指拖曳・雙指縮放',
   },
   en: {
     htmlLang: 'en',
     pageTitle: 'Ershui Township Travel Map, Changhua',
     brandPill: '✨ ERSHUI TRAVEL MAP · CHANGHUA',
     brandTitle: 'Ershui Township Travel Map',
-    brandMeta: '61 curated local sights, eats & stores · Tap any landmark for Google Maps',
+    brandMeta: '62 curated local sights, eats & stores · Tap any landmark for Google Maps',
     creditPrefix: 'Created by Tu Jung-Tsung · ',
     creditSuffix: ' | Updated: 2026-12-08 (v1.2)',
     btnFlat: '🗺️ 2D',
@@ -7430,7 +7568,7 @@ const UI_TEXT = {
     settingsStatusLabel: 'Bottom Status Bar',
     statusShown: '👁️ Visible',
     statusHidden: '🙈 Hidden',
-    btnAutoTour: '🎬 Start Auto Tour',
+    btnAutoTour: '🎬 Auto Tour',
     btnAutoTourTitle: 'Automatically tour landmarks from nearest to farthest',
     tourProgress: (cur, total) => `⏸️ Tour ${cur}/${total}`,
     tourHud: (cur, total, name) => `Auto Tour (${cur}/${total}): ${name}`,
@@ -7441,8 +7579,8 @@ const UI_TEXT = {
     sideTitle: '📍 Ershui Guide',
     btnCollapse: 'Hide',
     btnExpand: 'Open',
-    filterAll: '✨ All (61)',
-    filterSpots: '🏞️ Sights (30)',
+    filterAll: '✨ All (62)',
+    filterSpots: '🏞️ Sights (31)',
     filterFoods: '🍜 Food (26)',
     filterStores: '🏪 Stores (6)',
     labelRowTitle: 'Map Labels',
@@ -7464,15 +7602,15 @@ const UI_TEXT = {
     mode3dTop: '3D Mode (Top-Down)',
     mode3dFree: (deg) => `3D Mode (Free Angle ${deg}°)`,
     mode2d: '2D Flat Map (Static)',
-    hint3d: 'Left-drag Rotate · Right-drag Pan · Scroll Zoom',
-    hint2d: 'Drag to Pan · Scroll to Zoom',
+    hint3d: 'PC: Left Rotate · Right Pan · Scroll Zoom | Mobile: 1-Finger Rotate · 2-Finger Pan & Zoom',
+    hint2d: 'PC: Drag Pan · Scroll Zoom | Mobile: 1-Finger Pan · 2-Finger Pinch Zoom',
   },
   ja: {
     htmlLang: 'ja',
     pageTitle: '彰化県二水郷 観光マップ',
     brandPill: '✨ ERSHUI TRAVEL MAP・二水観光ガイド',
     brandTitle: '彰化県二水郷 観光マップ',
-    brandMeta: '厳選61スポット・グルメ・コンビニ｜ピンをクリックでGoogleマップ連携',
+    brandMeta: '厳選62スポット・グルメ・コンビニ｜ピンをクリックでGoogleマップ連携',
     creditPrefix: '制作：涂榮宗 · ',
     creditSuffix: ' ｜ 更新：2026-12-08 (v1.2)',
     btnFlat: '🗺️ 平面',
@@ -7491,7 +7629,7 @@ const UI_TEXT = {
     settingsStatusLabel: '下部ステータスバー',
     statusShown: '👁️ 表示中',
     statusHidden: '🙈 非表示',
-    btnAutoTour: '🎬 自動ツアー開始',
+    btnAutoTour: '🎬 自動ツアー',
     btnAutoTourTitle: '二水駅から近い順にスポットを自動案内',
     tourProgress: (cur, total) => `⏸️ 案内中 ${cur}/${total}`,
     tourHud: (cur, total, name) => `自動ツアー (${cur}/${total})：${name}`,
@@ -7502,8 +7640,8 @@ const UI_TEXT = {
     sideTitle: '📍 二水スポット案内',
     btnCollapse: '閉じる',
     btnExpand: '開く',
-    filterAll: '✨ すべて (61)',
-    filterSpots: '🏞️ 観光 (30)',
+    filterAll: '✨ すべて (62)',
+    filterSpots: '🏞️ 観光 (31)',
     filterFoods: '🍜 グルメ (26)',
     filterStores: '🏪 コンビニ (6)',
     labelRowTitle: 'マップラベル',
@@ -7525,15 +7663,15 @@ const UI_TEXT = {
     mode3dTop: '立体モード（俯瞰視点）',
     mode3dFree: (deg) => `立体モード（自由視点 ${deg}°）`,
     mode2d: '平面モード（静止表示）',
-    hint3d: '左ドラッグ回転・右ドラッグ移動・スクロール拡大縮小',
-    hint2d: 'ドラッグで移動・スクロールで拡大縮小',
+    hint3d: 'PC：左回転・右移動・ホイール拡大 ｜ スマホ：1本指回転・2本指移動＆拡大',
+    hint2d: 'PC：ドラッグ移動・ホイール拡大 ｜ スマホ：1本指移動・2本指ピンチ拡大',
   },
   ko: {
     htmlLang: 'ko',
     pageTitle: '장화현 얼수이향 관광지도',
     brandPill: '✨ ERSHUI TRAVEL MAP · 얼수이 관광 안내',
     brandTitle: '장화현 얼수이향 관광지도',
-    brandMeta: '엄선 61곳 명소·맛집·편의점｜마커 클릭 시 Google 지도 바로 연결',
+    brandMeta: '엄선 62곳 명소·맛집·편의점｜마커 클릭 시 Google 지도 바로 연결',
     creditPrefix: '제작: 투룽쭝(涂榮宗) · ',
     creditSuffix: ' ｜ 업데이트: 2026-12-08 (v1.2)',
     btnFlat: '🗺️ 평면',
@@ -7552,7 +7690,7 @@ const UI_TEXT = {
     settingsStatusLabel: '하단 상태 표시줄',
     statusShown: '👁️ 표시 중',
     statusHidden: '🙈 숨김',
-    btnAutoTour: '🎬 자동 투어 시작',
+    btnAutoTour: '🎬 자동 투어',
     btnAutoTourTitle: '얼수이역에서 가까운 순서대로 자동 투어',
     tourProgress: (cur, total) => `⏸️ 투어 ${cur}/${total}`,
     tourHud: (cur, total, name) => `자동 투어 (${cur}/${total}): ${name}`,
@@ -7563,8 +7701,8 @@ const UI_TEXT = {
     sideTitle: '📍 얼수이 명소 안내',
     btnCollapse: '접기',
     btnExpand: '펼치기',
-    filterAll: '✨ 전체 (61)',
-    filterSpots: '🏞️ 명소 (30)',
+    filterAll: '✨ 전체 (62)',
+    filterSpots: '🏞️ 명소 (31)',
     filterFoods: '🍜 맛집 (26)',
     filterStores: '🏪 편의점 (6)',
     labelRowTitle: '지도 라벨 표시',
@@ -7586,8 +7724,8 @@ const UI_TEXT = {
     mode3dTop: '입체 모드 (수직 부감)',
     mode3dFree: (deg) => `입체 모드 (자유 시점 ${deg}°)`,
     mode2d: '평면 모드 (정적 지도)',
-    hint3d: '좌클릭 회전 · 우클릭 이동 · 휠 확대/축소',
-    hint2d: '드래그 이동 · 휠 확대/축소',
+    hint3d: 'PC: 좌클릭 회전·우클릭 이동·휠 확대 ｜ 모바일: 한 손가락 회전·두 손가락 이동/확대',
+    hint2d: 'PC: 드래그 이동·휠 확대 ｜ 모바일: 한 손가락 이동·두 손가락 확대/축소',
   },
 };
 
@@ -7901,6 +8039,11 @@ const LANDMARK_I18N = {
     ja: ['鄭鼎宅／蕭記焼餅', '鄭鼎宅／山東夏氏蕭記焼餅', '老街グルメ', '鄭鼎宅（光文路115号）内で焼き上げる香ばしい山東式サクサク焼餅（甘・塩）。'],
     ko: ['정딩 고택/샤오지 사오빙', '정딩 고택 / 샤오지 화덕빵 (산둥 샤씨)', '옛거리 간식', '정딩 양옥(광원루 115번지) 안에서 숯불에 바삭하게 구워내는 인기 산둥식 달콤·짭짤 화덕빵 맛집입니다.'],
   },
+  63: {
+    en: ['Sanyiquan Soy Sauce', 'Sanyiquan Hede Heritage Soy Sauce', 'Century Craft', 'A century-old wood-fired black-bean soy sauce brewery in Wenhua 1st Ln. near Ershui Station, preserving sun-fermented ceramic vats.'],
+    ja: ['三義泉醤油店', '三義泉和徳醤油店（老舗醸造所）', '百年工芸', '二水駅近くの文化一巷にある百年以上の歴史を誇る薪火仕込み黒豆醤油の老舗。大甕の天日熟成が名物。'],
+    ko: ['산이취안 간장가게', '산이취안 허더 전통 간장 양조장', '백년 공예', '얼수이역 인근 원화1항 골목의 100년 전통 장작불 흑두 간장 양조장으로 전통 항아리 자연 숙성 간장을 빚습니다.'],
+  },
 };
 
 function getLocalizedLandmark(lm, lang = 'zh') {
@@ -8006,15 +8149,24 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 0.94;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.domElement.style.touchAction = 'none';
 container.appendChild(renderer.domElement);
 
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
-controls.dampingFactor = 0.075;
+controls.dampingFactor = 0.068;
+controls.rotateSpeed = 0.78;
+controls.panSpeed = 1.05;
+controls.zoomSpeed = 1.15;
+controls.zoomToCursor = true;
 controls.screenSpacePanning = false;
 controls.minDistance = 2.6;
 controls.maxDistance = 172;
 controls.maxPolarAngle = Math.PI * 0.47;
+controls.touches = {
+  ONE: THREE.TOUCH.ROTATE,
+  TWO: THREE.TOUCH.DOLLY_PAN,
+};
 controls.target.set(
   CAMERA_PRESETS.birdEye45.target.x,
   CAMERA_PRESETS.birdEye45.target.y,
@@ -8358,7 +8510,7 @@ function createPaperTrainCar({
 }) {
   const car = new THREE.Group();
 
-  // 底盤與轉向架輪組
+  // 底盤與雙轉向架輪組（銀框小輪子＋車門踏階，增添精緻鐵道模型質感）
   const chassis = new THREE.Mesh(
     new THREE.BoxGeometry(width * 0.88, 0.16, length * 0.92),
     createPaperMaterial('#4a3e35')
@@ -8366,6 +8518,21 @@ function createPaperTrainCar({
   chassis.position.y = 0.14;
   chassis.castShadow = true;
   car.add(chassis);
+  const wheelGeo = new THREE.CylinderGeometry(0.085, 0.085, 0.055, 8);
+  wheelGeo.rotateZ(Math.PI / 2);
+  const wheelMat = createPaperMaterial('#27272a');
+  const hubGeo = new THREE.CylinderGeometry(0.045, 0.045, 0.062, 6);
+  hubGeo.rotateZ(Math.PI / 2);
+  const hubMat = createPaperMaterial('#cbd5e1');
+  [-length * 0.32, -length * 0.16, length * 0.16, length * 0.32].forEach((wz) => {
+    [-width * 0.42, width * 0.42].forEach((wx) => {
+      const tw = new THREE.Mesh(wheelGeo, wheelMat);
+      tw.position.set(wx, 0.075, wz);
+      const th = new THREE.Mesh(hubGeo, hubMat);
+      th.position.set(wx, 0.075, wz);
+      car.add(tw, th);
+    });
+  });
 
   // 車體底色與塗裝規範
   const bodyColors = {
@@ -8394,13 +8561,27 @@ function createPaperTrainCar({
   addPaperEdges(body, 22, '#543624', 0.52);
   car.add(body);
 
-  // 連續深色車窗帶
+  // 連續深色車窗框＋明亮晴空藍分格小車窗＋側車門線條
   const winBand = new THREE.Mesh(
     new THREE.BoxGeometry(width + 0.025, modelType === 'drc1000' ? 0.24 : 0.21, length * 0.84),
     createPaperMaterial('#2f2c2a')
   );
   winBand.position.y = 0.16 + height * 0.5;
   car.add(winBand);
+
+  const paneMat = createPaperMaterial('#bae6fd', { emissive: '#e0f2fe', emissiveIntensity: 0.24 });
+  const paneGeo = new THREE.BoxGeometry(width + 0.036, modelType === 'drc1000' ? 0.17 : 0.15, length * 0.17);
+  [-0.28, -0.09, 0.09, 0.28].forEach((frac) => {
+    const pane = new THREE.Mesh(paneGeo, paneMat);
+    pane.position.set(0, 0.16 + height * 0.5, length * frac);
+    car.add(pane);
+  });
+  const doorMat = createPaperMaterial(modelType === 'drc1000' ? '#eab308' : '#e2e8f0');
+  [-length * 0.43, length * 0.43].forEach((dz) => {
+    const door = new THREE.Mesh(new THREE.BoxGeometry(width + 0.028, bodyH * 0.82, 0.11), doorMat);
+    door.position.set(0, bodyY - 0.02, dz);
+    car.add(door);
+  });
 
   // 依真實車型塗裝特徵繪製色帶與車門細節
   if (modelType === 'emu3000') {
@@ -8425,7 +8606,7 @@ function createPaperTrainCar({
     yelStripe.position.y = 0.16 + height * 0.3;
     car.add(blueStripe, yelStripe);
   } else if (modelType === 'drc1000') {
-    // DRC1000 國立集集美術館：蕉黃車身＋森林綠與米白山景彩繪腰帶
+    // DRC1000 國立集集美術館：蕉黃車身＋森林綠與米白山景彩繪腰帶＋可愛馬卡龍彩繪色塊
     const greenBand = new THREE.Mesh(
       new THREE.BoxGeometry(width + 0.03, 0.13, length * 0.92),
       createPaperMaterial('#4b7a50')
@@ -8436,7 +8617,11 @@ function createPaperTrainCar({
       createPaperMaterial('#f7f0dc')
     );
     creamAccent.position.y = 0.16 + height * 0.31;
-    car.add(greenBand, creamAccent);
+    const artDot1 = new THREE.Mesh(new THREE.BoxGeometry(width + 0.036, 0.09, 0.12), createPaperMaterial('#fb7185'));
+    artDot1.position.set(0, 0.16 + height * 0.23, -length * 0.22);
+    const artDot2 = new THREE.Mesh(new THREE.BoxGeometry(width + 0.036, 0.09, 0.12), createPaperMaterial('#38bdf8'));
+    artDot2.position.set(0, 0.16 + height * 0.23, length * 0.22);
+    car.add(greenBand, creamAccent, artDot1, artDot2);
   }
 
   // 車頂與冷氣散熱設備（DRC1000 雙組大型冷氣箱、電聯車流線屋頂）
@@ -8909,8 +9094,8 @@ function addCurveSurfaceLabel(
 const SURROUNDING_TOWNSHIPS = [
   { name: '田中鎮', x: -50, z: -40 },
   { name: '名間鄉', x: 56, z: -56 },
-  { name: '集集鎮', x: 118, z: 14 },
-  { name: '竹山鎮', x: 86, z: 50 },
+  { name: '名間鄉', x: 118, z: 14 },
+  { name: '竹山鎮', x: 104, z: 80 },
   { name: '林內鄉', x: 20, z: 74 },
   { name: '溪州鄉', x: -67, z: 18 },
 ];
@@ -8964,179 +9149,545 @@ const animatedCassiaVisitors = [];
 const animatedWaterRunners = [];
 let animatedTugOfWar = null;
 
+// 共用可愛人物與車輛細節幾何／材質（兼顧 60fps 流暢效能與精緻可愛細節！）
+const cuteSharedMats = {
+  skin: createPaperMaterial('#fae0c6'),
+  skinWarm: createPaperMaterial('#f0cca6'),
+  eye: createPaperMaterial('#1e293b'),
+  cheek: createPaperMaterial('#fca5b4'),
+  shoe: createPaperMaterial('#334155'),
+  boot: createPaperMaterial('#ca8a04'),
+  pants: createPaperMaterial('#3b4e6b'),
+  denim: createPaperMaterial('#2f5a96'),
+  white: createPaperMaterial('#fffdf7'),
+  silver: createPaperMaterial('#e2e8f0'),
+  chrome: createPaperMaterial('#cbd5e1'),
+  tire: createPaperMaterial('#27272a'),
+  glass: createPaperMaterial('#7dd3fc'),
+  headlight: createPaperMaterial('#fef08a'),
+  taillight: createPaperMaterial('#ef4444'),
+  basket: createPaperMaterial('#d4a359'),
+  wood: createPaperMaterial('#9a6838'),
+  saddle: createPaperMaterial('#6b4423'),
+  guava: createPaperMaterial('#84cc16'),
+  ribbon: createPaperMaterial('#ef4444'),
+  straw: createPaperMaterial('#ead08c'),
+  hairColors: [
+    createPaperMaterial('#3b2d24'),
+    createPaperMaterial('#5c3d28'),
+    createPaperMaterial('#272220'),
+  ],
+  packColors: [
+    createPaperMaterial('#fb7185'),
+    createPaperMaterial('#38bdf8'),
+    createPaperMaterial('#fbbf24'),
+    createPaperMaterial('#34d399'),
+    createPaperMaterial('#a78bfa'),
+  ],
+};
+
+function addCuteFaceDetails(headGroup, y, zFront, rScale = 1.0) {
+  const eyeGeo = new THREE.SphereGeometry(0.013 * rScale, 5, 5);
+  const cheekGeo = new THREE.SphereGeometry(0.014 * rScale, 5, 5);
+  [-1, 1].forEach((side) => {
+    const eye = new THREE.Mesh(eyeGeo, cuteSharedMats.eye);
+    eye.position.set(side * 0.028 * rScale, y + 0.008 * rScale, zFront);
+    const cheek = new THREE.Mesh(cheekGeo, cuteSharedMats.cheek);
+    cheek.scale.set(1.2, 0.72, 0.55);
+    cheek.position.set(side * 0.044 * rScale, y - 0.012 * rScale, zFront - 0.008 * rScale);
+    headGroup.add(eye, cheek);
+  });
+}
+
 function createPaperCyclistMesh(jerseyColor, bikeColor) {
   const g = new THREE.Group();
-  const wheelMat = createPaperMaterial('#2e2a28');
   const frameMat = createPaperMaterial(bikeColor);
+  const jerseyMat = createPaperMaterial(jerseyColor, { map: paperTex.grainMap });
 
-  // 前後雙輪（直立薄圓環）
-  const wheelGeo = new THREE.TorusGeometry(0.11, 0.022, 6, 12);
+  // 前後精緻輪組（黑胎＋亮銀輪框＋十字輻條＋輪軸）
+  const wheelGeo = new THREE.TorusGeometry(0.115, 0.022, 6, 14);
   wheelGeo.rotateY(Math.PI / 2);
-  const wFront = new THREE.Mesh(wheelGeo, wheelMat);
-  wFront.position.set(0, 0.12, 0.22);
-  wFront.castShadow = true;
-  const wRear = new THREE.Mesh(wheelGeo, wheelMat);
-  wRear.position.set(0, 0.12, -0.2);
-  wRear.castShadow = true;
+  const rimGeo = new THREE.TorusGeometry(0.088, 0.009, 5, 12);
+  rimGeo.rotateY(Math.PI / 2);
+  const spokeGeo = new THREE.BoxGeometry(0.01, 0.175, 0.01);
 
-  // 腳踏車車架與龍頭把手
-  const frameBar = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.04, 0.42), frameMat);
-  frameBar.position.set(0, 0.21, 0.01);
-  const seatPost = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.16, 0.035), frameMat);
-  seatPost.position.set(0, 0.24, -0.09);
-  const fork = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.24, 0.035), frameMat);
-  fork.position.set(0, 0.24, 0.19);
+  [0.22, -0.2].forEach((wz) => {
+    const tire = new THREE.Mesh(wheelGeo, cuteSharedMats.tire);
+    tire.position.set(0, 0.125, wz);
+    tire.castShadow = true;
+    const rim = new THREE.Mesh(rimGeo, cuteSharedMats.silver);
+    rim.position.set(0, 0.125, wz);
+    const sp1 = new THREE.Mesh(spokeGeo, cuteSharedMats.silver);
+    sp1.position.set(0, 0.125, wz);
+    const sp2 = new THREE.Mesh(spokeGeo, cuteSharedMats.silver);
+    sp2.position.set(0, 0.125, wz);
+    sp2.rotation.x = Math.PI / 2;
+    g.add(tire, rim, sp1, sp2);
+  });
+
+  // 完整鑽石型車架＋皮革坐墊＋龍頭手把＋可愛復古藤編菜籃＋前車燈＋紅尾燈
+  const topTube = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.032, 0.36), frameMat);
+  topTube.position.set(0, 0.24, 0.02);
+  const downTube = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.032, 0.3), frameMat);
+  downTube.position.set(0, 0.175, 0.07);
+  downTube.rotation.x = -0.58;
+  const seatPost = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.19, 0.028), frameMat);
+  seatPost.position.set(0, 0.23, -0.09);
+  const saddle = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.034, 0.12), cuteSharedMats.saddle);
+  saddle.position.set(0, 0.33, -0.1);
+  const fork = new THREE.Mesh(new THREE.BoxGeometry(0.032, 0.25, 0.032), frameMat);
+  fork.position.set(0, 0.245, 0.19);
   fork.rotation.x = -0.22;
-  const handlebar = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.03, 0.035), wheelMat);
-  handlebar.position.set(0, 0.35, 0.16);
+  const handlebar = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.026, 0.028), cuteSharedMats.silver);
+  handlebar.position.set(0, 0.365, 0.155);
+  [-0.11, 0.11].forEach((gx) => {
+    const grip = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.032, 0.032), cuteSharedMats.tire);
+    grip.position.set(gx, 0.365, 0.155);
+    g.add(grip);
+  });
+  // 藤編菜籃＋小小粉紅花束＋前小圓燈＋紅尾燈
+  const basket = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.1, 0.1), cuteSharedMats.basket);
+  basket.position.set(0, 0.315, 0.24);
+  const blossom = new THREE.Mesh(new THREE.SphereGeometry(0.035, 6, 6), cuteSharedMats.cheek);
+  blossom.position.set(0.02, 0.37, 0.24);
+  const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.022, 6, 6), cuteSharedMats.headlight);
+  lamp.position.set(0, 0.29, 0.295);
+  const tailLamp = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.026, 0.022), cuteSharedMats.taillight);
+  tailLamp.position.set(0, 0.22, -0.29);
 
-  // 微微前傾的騎乘騎士（繽紛車衣＋安全帽）
-  const torso = new THREE.Mesh(
-    new THREE.ConeGeometry(0.095, 0.26, 6),
-    createPaperMaterial(jerseyColor, { map: paperTex.grainMap })
-  );
-  torso.position.set(0, 0.37, -0.03);
-  torso.rotation.x = 0.28;
+  // 可愛 Q 版騎乘騎士（圓潤車衣＋白領＋小背包＋伸手握把雙臂＋踩踏雙腳＋笑臉＋遮陽安全帽）
+  const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.092, 0.22, 8), jerseyMat);
+  torso.position.set(0, 0.42, -0.04);
+  torso.rotation.x = 0.32;
   torso.castShadow = true;
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.075, 8, 8), createPaperMaterial('#f5d5b5'));
-  head.position.set(0, 0.53, 0.04);
-  const helmet = new THREE.Mesh(
-    new THREE.SphereGeometry(0.082, 8, 6, 0, Math.PI * 2, 0, Math.PI * 0.58),
-    createPaperMaterial(bikeColor)
-  );
-  helmet.position.set(0, 0.55, 0.04);
+  const pack = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.13, 0.065), cuteSharedMats.packColors[0]);
+  pack.position.set(0, 0.43, -0.125);
+  pack.rotation.x = 0.32;
+  [-1, 1].forEach((side) => {
+    const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.02, 0.18, 6), jerseyMat);
+    arm.position.set(side * 0.082, 0.42, 0.06);
+    arm.rotation.x = 1.05;
+    arm.rotation.z = -side * 0.18;
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.024, 0.16, 6), cuteSharedMats.pants);
+    leg.position.set(side * 0.055, 0.25 + (side > 0 ? 0.02 : -0.02), -0.03 + (side > 0 ? 0.03 : -0.02));
+    const shoe = new THREE.Mesh(new THREE.BoxGeometry(0.042, 0.032, 0.072), cuteSharedMats.white);
+    shoe.position.set(side * 0.055, 0.165 + (side > 0 ? 0.02 : -0.02), 0.0 + (side > 0 ? 0.03 : -0.02));
+    g.add(arm, leg, shoe);
+  });
 
-  g.add(wFront, wRear, frameBar, seatPost, fork, handlebar, torso, head, helmet);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.082, 10, 8), cuteSharedMats.skin);
+  head.position.set(0, 0.575, 0.035);
+  head.castShadow = true;
+  addCuteFaceDetails(g, 0.575, 0.11, 1.02);
+  const helmet = new THREE.Mesh(
+    new THREE.SphereGeometry(0.09, 10, 6, 0, Math.PI * 2, 0, Math.PI * 0.56),
+    frameMat
+  );
+  helmet.position.set(0, 0.59, 0.035);
+  const visor = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.016, 0.06), cuteSharedMats.white);
+  visor.position.set(0, 0.615, 0.105);
+
+  g.add(
+    topTube, downTube, seatPost, saddle, fork, handlebar, basket, blossom, lamp, tailLamp,
+    torso, pack, head, helmet, visor
+  );
   g.scale.setScalar(0.76);
   return g;
 }
 
 function createPaperFarmerMesh(shirtColor) {
   const g = new THREE.Group();
-  const body = new THREE.Mesh(
-    new THREE.ConeGeometry(0.11, 0.3, 6),
-    createPaperMaterial(shirtColor, { map: paperTex.grainMap })
-  );
-  body.position.y = 0.17;
-  body.castShadow = true;
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.078, 8, 8), createPaperMaterial('#e8c19a'));
-  head.position.y = 0.36;
-  // 經典台灣農夫「尖頂竹編斗笠」
+  const shirtMat = createPaperMaterial(shirtColor, { map: paperTex.grainMap });
+
+  // 可愛雙腿＋黃色雨鞋
+  [-0.045, 0.045].forEach((lx) => {
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.026, 0.11, 6), cuteSharedMats.denim);
+    leg.position.set(lx, 0.08, 0);
+    const boot = new THREE.Mesh(new THREE.BoxGeometry(0.052, 0.055, 0.075), cuteSharedMats.boot);
+    boot.position.set(lx, 0.028, 0.012);
+    g.add(leg, boot);
+  });
+
+  // 上衣＋牛仔吊帶褲＋頸部白毛巾＋可愛雙臂
+  const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.078, 0.095, 0.18, 8), shirtMat);
+  upper.position.y = 0.22;
+  upper.castShadow = true;
+  const overall = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.105, 0.13, 8), cuteSharedMats.denim);
+  overall.position.y = 0.16;
+  const bib = new THREE.Mesh(new THREE.BoxGeometry(0.105, 0.1, 0.03), cuteSharedMats.denim);
+  bib.position.set(0, 0.23, 0.072);
+  const towel = new THREE.Mesh(new THREE.TorusGeometry(0.068, 0.018, 5, 10), cuteSharedMats.white);
+  towel.rotation.x = Math.PI / 2;
+  towel.position.y = 0.31;
+
+  [-1, 1].forEach((side) => {
+    const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.022, 0.14, 6), shirtMat);
+    arm.position.set(side * 0.105, 0.22, 0.015);
+    arm.rotation.z = side * 0.25;
+    const hand = new THREE.Mesh(new THREE.SphereGeometry(0.024, 6, 6), cuteSharedMats.skinWarm);
+    hand.position.set(side * 0.125, 0.145, 0.025);
+    g.add(arm, hand);
+  });
+
+  // 迷你木柄鋤頭
+  const hoeHandle = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.38, 5), cuteSharedMats.wood);
+  hoeHandle.position.set(0.14, 0.21, 0.04);
+  hoeHandle.rotation.z = -0.18;
+  const hoeBlade = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.045, 0.018), cuteSharedMats.chrome);
+  hoeBlade.position.set(0.185, 0.05, 0.06);
+  hoeBlade.rotation.x = 0.3;
+
+  // Q 版頭＋圓眼腮紅＋經典台灣尖頂竹編斗笠（含紅帽帶結）
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.085, 10, 8), cuteSharedMats.skinWarm);
+  head.position.y = 0.385;
+  head.castShadow = true;
+  addCuteFaceDetails(g, 0.385, 0.078, 1.0);
   const hat = new THREE.Mesh(
-    new THREE.ConeGeometry(0.19, 0.1, 10),
-    createPaperMaterial('#dfc078', { map: paperTex.grainMap })
+    new THREE.ConeGeometry(0.205, 0.11, 12),
+    createPaperMaterial('#e2c275', { map: paperTex.grainMap })
   );
-  hat.position.y = 0.44;
+  hat.position.y = 0.47;
   hat.castShadow = true;
-  addPaperEdges(hat, 30, '#8a6835', 0.45);
-  g.add(body, head, hat);
+  addPaperEdges(hat, 30, '#8a6835', 0.42);
+  const hatKnot = new THREE.Mesh(new THREE.SphereGeometry(0.022, 6, 6), cuteSharedMats.wood);
+  hatKnot.position.y = 0.525;
+  const ribbon = new THREE.Mesh(new THREE.BoxGeometry(0.036, 0.02, 0.025), cuteSharedMats.ribbon);
+  ribbon.position.set(0, 0.32, 0.085);
+
+  g.add(upper, overall, bib, towel, hoeHandle, hoeBlade, head, hat, hatKnot, ribbon);
   g.scale.setScalar(0.7);
   return g;
 }
 
 function createPaperVehicleMesh(kind, color) {
   const g = new THREE.Group();
-  const wheelMat = createPaperMaterial('#2f2b28');
-  const wheelGeo = new THREE.CylinderGeometry(0.08, 0.08, 0.06, 8);
+  const bodyMat = createPaperMaterial(color, { map: paperTex.grainMap });
+  const wheelGeo = new THREE.CylinderGeometry(0.082, 0.082, 0.058, 10);
   wheelGeo.rotateZ(Math.PI / 2);
+  const hubGeo = new THREE.CylinderGeometry(0.045, 0.045, 0.064, 8);
+  hubGeo.rotateZ(Math.PI / 2);
+
+  const addDetailedWheel = (wx, wz, scale = 1.0) => {
+    const w = new THREE.Mesh(wheelGeo, cuteSharedMats.tire);
+    w.scale.setScalar(scale);
+    w.position.set(wx, 0.082 * scale, wz);
+    const hub = new THREE.Mesh(hubGeo, cuteSharedMats.silver);
+    hub.scale.setScalar(scale);
+    hub.position.set(wx, 0.082 * scale, wz);
+    g.add(w, hub);
+  };
+
+  if (kind === 'scooter') {
+    // 台灣街頭可愛復古小綿羊機車＋戴安全帽 Q 版騎士！
+    addDetailedWheel(0, 0.17, 0.82);
+    addDetailedWheel(0, -0.16, 0.82);
+    const deck = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.05, 0.36), bodyMat);
+    deck.position.set(0, 0.11, 0);
+    const shield = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.22, 0.065), bodyMat);
+    shield.position.set(0, 0.21, 0.16);
+    shield.rotation.x = -0.18;
+    shield.castShadow = true;
+    const handle = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.03, 0.035), cuteSharedMats.silver);
+    handle.position.set(0, 0.32, 0.13);
+    const headlight = new THREE.Mesh(new THREE.SphereGeometry(0.032, 8, 8), cuteSharedMats.headlight);
+    headlight.position.set(0, 0.295, 0.2);
+    const rearBody = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.12, 0.2), bodyMat);
+    rearBody.position.set(0, 0.17, -0.11);
+    rearBody.castShadow = true;
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.05, 0.19), cuteSharedMats.tire);
+    seat.position.set(0, 0.245, -0.09);
+    const tail = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.035, 0.02), cuteSharedMats.taillight);
+    tail.position.set(0, 0.19, -0.215);
+
+    // Q 版機車騎士
+    const riderCoat = createPaperMaterial('#fff5eb');
+    const riderBody = new THREE.Mesh(new THREE.CylinderGeometry(0.058, 0.072, 0.18, 8), riderCoat);
+    riderBody.position.set(0, 0.35, -0.05);
+    riderBody.castShadow = true;
+    const riderHead = new THREE.Mesh(new THREE.SphereGeometry(0.072, 8, 8), cuteSharedMats.skin);
+    riderHead.position.set(0, 0.485, -0.035);
+    addCuteFaceDetails(g, 0.485, 0.03, 0.88);
+    const riderHelmet = new THREE.Mesh(
+      new THREE.SphereGeometry(0.08, 8, 6, 0, Math.PI * 2, 0, Math.PI * 0.62),
+      bodyMat
+    );
+    riderHelmet.position.set(0, 0.495, -0.035);
+    g.add(deck, shield, handle, headlight, rearBody, seat, tail, riderBody, riderHead, riderHelmet);
+    return g;
+  }
 
   if (kind === 'truck') {
-    const cab = new THREE.Mesh(
-      new THREE.BoxGeometry(0.32, 0.24, 0.26),
-      createPaperMaterial(color, { map: paperTex.grainMap })
-    );
-    cab.position.set(0, 0.17, 0.2);
+    // 台灣經典可愛藍色發財車（圓潤車頭＋天藍擋風玻璃＋後視鏡＋鍍鉻保桿＋圓頭燈＋滿載二水芭樂果箱！）
+    const cab = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.26, 0.28), bodyMat);
+    cab.position.set(0, 0.19, 0.21);
     cab.castShadow = true;
-    const bed = new THREE.Mesh(
-      new THREE.BoxGeometry(0.34, 0.16, 0.42),
-      createPaperMaterial('#ebe3cf', { map: paperTex.grainMap })
-    );
+    const cabRoof = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.04, 0.24), cuteSharedMats.white);
+    cabRoof.position.set(0, 0.33, 0.2);
+    const frontGlass = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.12, 0.025), cuteSharedMats.glass);
+    frontGlass.position.set(0, 0.245, 0.35);
+    const sideGlass = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.11, 0.16), cuteSharedMats.glass);
+    sideGlass.position.set(0, 0.245, 0.22);
+    const frontBumper = new THREE.Mesh(new THREE.BoxGeometry(0.37, 0.05, 0.04), cuteSharedMats.silver);
+    frontBumper.position.set(0, 0.085, 0.36);
+    const grille = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.055, 0.02), cuteSharedMats.chrome);
+    grille.position.set(0, 0.14, 0.352);
+
+    // 貨斗＋側護欄＋滿載二水青翠芭樂與紙箱
+    const bed = new THREE.Mesh(new THREE.BoxGeometry(0.37, 0.13, 0.44), cuteSharedMats.white);
     bed.position.set(0, 0.14, -0.15);
     bed.castShadow = true;
-    const glass = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.11, 0.05), createPaperMaterial('#394552'));
-    glass.position.set(0, 0.22, 0.32);
-    g.add(cab, bed, glass);
+    const cargoCrate = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.12, 0.17), cuteSharedMats.basket);
+    cargoCrate.position.set(0, 0.24, -0.05);
+    const cargoBox = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.11, 0.16), createPaperMaterial('#e8c793'));
+    cargoBox.position.set(-0.03, 0.23, -0.25);
+    [-0.07, 0, 0.07].forEach((gx) => {
+      const guava = new THREE.Mesh(new THREE.SphereGeometry(0.038, 6, 6), cuteSharedMats.guava);
+      guava.position.set(gx, 0.305, -0.05);
+      g.add(guava);
+    });
+
+    // 可愛圓頭燈＋紅尾燈＋左右後視鏡
+    [-0.12, 0.12].forEach((lx) => {
+      const hl = new THREE.Mesh(new THREE.SphereGeometry(0.028, 6, 6), cuteSharedMats.headlight);
+      hl.position.set(lx, 0.145, 0.352);
+      const tl = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.032, 0.02), cuteSharedMats.taillight);
+      tl.position.set(lx, 0.13, -0.375);
+      const mirror = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.05, 0.025), cuteSharedMats.tire);
+      mirror.position.set(lx > 0 ? 0.2 : -0.2, 0.24, 0.32);
+      g.add(hl, tl, mirror);
+    });
+    g.add(cab, cabRoof, frontGlass, sideGlass, frontBumper, grille, bed, cargoCrate, cargoBox);
+  } else if (kind === 'van') {
+    // 可愛復古馬卡龍雙色胖卡觀光小巴（奶油白車頂＋大圓燈＋車頂行李架＋彩色旅行箱！）
+    const lower = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.16, 0.68), bodyMat);
+    lower.position.y = 0.14;
+    lower.castShadow = true;
+    const upper = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.15, 0.64), cuteSharedMats.white);
+    upper.position.y = 0.285;
+    upper.castShadow = true;
+    const frontWin = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.11, 0.025), cuteSharedMats.glass);
+    frontWin.position.set(0, 0.28, 0.322);
+    const backWin = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.1, 0.025), cuteSharedMats.glass);
+    backWin.position.set(0, 0.28, -0.322);
+    const sideWin = new THREE.Mesh(new THREE.BoxGeometry(0.355, 0.1, 0.52), cuteSharedMats.glass);
+    sideWin.position.set(0, 0.28, -0.02);
+    const rack = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.02, 0.34), cuteSharedMats.silver);
+    rack.position.set(0, 0.372, -0.06);
+    const luggage = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.075, 0.16), createPaperMaterial('#f59e0b'));
+    luggage.position.set(0, 0.415, -0.08);
+    const badge = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.02, 8), cuteSharedMats.silver);
+    badge.rotation.x = Math.PI / 2;
+    badge.position.set(0, 0.17, 0.345);
+    const bumperF = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.045, 0.04), cuteSharedMats.silver);
+    bumperF.position.set(0, 0.085, 0.35);
+    const bumperR = bumperF.clone();
+    bumperR.position.z = -0.35;
+    [-0.12, 0.12].forEach((lx) => {
+      const hl = new THREE.Mesh(new THREE.SphereGeometry(0.03, 6, 6), cuteSharedMats.headlight);
+      hl.position.set(lx, 0.155, 0.345);
+      const tl = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.038, 0.022), cuteSharedMats.taillight);
+      tl.position.set(lx, 0.155, -0.345);
+      const mirror = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.045, 0.025), cuteSharedMats.white);
+      mirror.position.set(lx > 0 ? 0.195 : -0.195, 0.24, 0.26);
+      g.add(hl, tl, mirror);
+    });
+    g.add(lower, upper, frontWin, backWin, sideWin, rack, luggage, badge, bumperF, bumperR);
   } else {
-    const body = new THREE.Mesh(
-      new THREE.BoxGeometry(0.32, 0.15, 0.62),
-      createPaperMaterial(color, { map: paperTex.grainMap })
-    );
-    body.position.y = 0.13;
+    // 可愛漫畫雙色圓潤小汽車（銀色保桿＋大圓頭燈＋紅尾燈＋天藍車窗＋後視鏡！）
+    const body = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.15, 0.64), bodyMat);
+    body.position.y = 0.135;
     body.castShadow = true;
-    const cabin = new THREE.Mesh(
-      new THREE.BoxGeometry(0.27, 0.13, 0.34),
-      createPaperMaterial('#f5efe2', { map: paperTex.grainMap })
-    );
-    cabin.position.set(0, 0.24, -0.02);
+    const cabin = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.135, 0.36), cuteSharedMats.white);
+    cabin.position.set(0, 0.265, -0.02);
     cabin.castShadow = true;
-    const win = new THREE.Mesh(new THREE.BoxGeometry(0.29, 0.08, 0.26), createPaperMaterial('#394552'));
-    win.position.set(0, 0.24, -0.02);
-    g.add(body, cabin, win);
+    const frontWin = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.095, 0.03), cuteSharedMats.glass);
+    frontWin.position.set(0, 0.265, 0.16);
+    frontWin.rotation.x = -0.16;
+    const backWin = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.09, 0.03), cuteSharedMats.glass);
+    backWin.position.set(0, 0.265, -0.2);
+    backWin.rotation.x = 0.16;
+    const sideWin = new THREE.Mesh(new THREE.BoxGeometry(0.312, 0.088, 0.27), cuteSharedMats.glass);
+    sideWin.position.set(0, 0.265, -0.02);
+    const grille = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.042, 0.02), cuteSharedMats.silver);
+    grille.position.set(0, 0.125, 0.324);
+    const bumperF = new THREE.Mesh(new THREE.BoxGeometry(0.37, 0.042, 0.04), cuteSharedMats.silver);
+    bumperF.position.set(0, 0.08, 0.33);
+    const bumperR = bumperF.clone();
+    bumperR.position.z = -0.33;
+    [-0.12, 0.12].forEach((lx) => {
+      const hl = new THREE.Mesh(new THREE.SphereGeometry(0.028, 6, 6), cuteSharedMats.headlight);
+      hl.position.set(lx, 0.15, 0.324);
+      const tl = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.034, 0.022), cuteSharedMats.taillight);
+      tl.position.set(lx, 0.15, -0.324);
+      const mirror = new THREE.Mesh(new THREE.BoxGeometry(0.042, 0.032, 0.028), bodyMat);
+      mirror.position.set(lx > 0 ? 0.195 : -0.195, 0.225, 0.11);
+      g.add(hl, tl, mirror);
+    });
+    g.add(body, cabin, frontWin, backWin, sideWin, grille, bumperF, bumperR);
   }
 
   [
-    [-0.16, 0.18],
-    [0.16, 0.18],
-    [-0.16, -0.18],
-    [0.16, -0.18],
-  ].forEach(([wx, wz]) => {
-    const w = new THREE.Mesh(wheelGeo, wheelMat);
-    w.position.set(wx, 0.08, wz);
-    g.add(w);
-  });
+    [-0.17, 0.19],
+    [0.17, 0.19],
+    [-0.17, -0.19],
+    [0.17, -0.19],
+  ].forEach(([wx, wz]) => addDetailedWheel(wx, wz, 1.0));
   return g;
 }
 
 function createPaperPersonMesh(coatColor, scale = 1.0) {
   const s = scale * 0.72;
   const g = new THREE.Group();
-  const body = new THREE.Mesh(
-    new THREE.ConeGeometry(0.11 * s, 0.32 * s, 6),
-    createPaperMaterial(coatColor, { map: paperTex.grainMap })
-  );
-  body.position.y = 0.18 * s;
+  const coatMat = createPaperMaterial(coatColor, { map: paperTex.grainMap });
+  // 依服裝色碼穩定分配多變可愛髮型／帽飾與小背包
+  let colorHash = 0;
+  for (let i = 0; i < coatColor.length; i++) colorHash = (colorHash * 31 + coatColor.charCodeAt(i)) | 0;
+  const style = Math.abs(colorHash) % 3;
+  const hairMat = cuteSharedMats.hairColors[Math.abs(colorHash >> 2) % cuteSharedMats.hairColors.length];
+  const packMat = cuteSharedMats.packColors[Math.abs(colorHash >> 3) % cuteSharedMats.packColors.length];
+
+  // 可愛雙腳＋深色小鞋
+  [-0.042 * s, 0.042 * s].forEach((lx) => {
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.024 * s, 0.022 * s, 0.11 * s, 6), cuteSharedMats.pants);
+    leg.position.set(lx, 0.075 * s, 0);
+    const shoe = new THREE.Mesh(new THREE.BoxGeometry(0.044 * s, 0.034 * s, 0.068 * s), cuteSharedMats.shoe);
+    shoe.position.set(lx, 0.018 * s, 0.012 * s);
+    g.add(leg, shoe);
+  });
+
+  // 圓潤 Q 版外套／洋裝＋白領圍巾＋可愛小手雙臂
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.072 * s, 0.105 * s, 0.22 * s, 8), coatMat);
+  body.position.y = 0.215 * s;
   body.castShadow = true;
-  const head = new THREE.Mesh(
-    new THREE.SphereGeometry(0.085 * s, 8, 8),
-    createPaperMaterial('#f5d5b5')
-  );
-  head.position.y = 0.4 * s;
+  const collar = new THREE.Mesh(new THREE.TorusGeometry(0.062 * s, 0.016 * s, 5, 10), cuteSharedMats.white);
+  collar.rotation.x = Math.PI / 2;
+  collar.position.y = 0.32 * s;
+
+  [-1, 1].forEach((side) => {
+    const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.023 * s, 0.02 * s, 0.135 * s, 6), coatMat);
+    arm.position.set(side * 0.102 * s, 0.23 * s, 0.01 * s);
+    arm.rotation.z = side * 0.26;
+    const hand = new THREE.Mesh(new THREE.SphereGeometry(0.024 * s, 6, 6), cuteSharedMats.skin);
+    hand.position.set(side * 0.122 * s, 0.16 * s, 0.018 * s);
+    g.add(arm, hand);
+  });
+
+  // 可愛旅遊小背包（一半以上旅客背著出遊）
+  if (style !== 2) {
+    const pack = new THREE.Mesh(new THREE.BoxGeometry(0.105 * s, 0.125 * s, 0.06 * s), packMat);
+    pack.position.set(0, 0.235 * s, -0.095 * s);
+    g.add(pack);
+  }
+
+  // Q 版圓頭＋黑亮豆豆眼＋粉嫩小腮紅
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.092 * s, 10, 8), cuteSharedMats.skin);
+  head.position.y = 0.415 * s;
   head.castShadow = true;
+  addCuteFaceDetails(g, 0.415 * s, 0.084 * s, s * 1.05);
+
   const hair = new THREE.Mesh(
-    new THREE.SphereGeometry(0.088 * s, 8, 6, 0, Math.PI * 2, 0, Math.PI * 0.55),
-    createPaperMaterial('#3b2d24')
+    new THREE.SphereGeometry(0.096 * s, 10, 6, 0, Math.PI * 2, 0, Math.PI * 0.56),
+    hairMat
   );
-  hair.position.y = 0.42 * s;
-  g.add(body, head, hair);
+  hair.position.y = 0.428 * s;
+  g.add(body, collar, head, hair);
+
+  if (style === 0) {
+    // 俏皮小髮髻丸子頭
+    const bun = new THREE.Mesh(new THREE.SphereGeometry(0.042 * s, 7, 7), hairMat);
+    bun.position.set(0, 0.505 * s, -0.055 * s);
+    g.add(bun);
+  } else if (style === 1) {
+    // 繽紛棒球遮陽帽
+    const cap = new THREE.Mesh(
+      new THREE.SphereGeometry(0.1 * s, 8, 6, 0, Math.PI * 2, 0, Math.PI * 0.46),
+      packMat
+    );
+    cap.position.y = 0.44 * s;
+    const brim = new THREE.Mesh(new THREE.BoxGeometry(0.11 * s, 0.018 * s, 0.075 * s), packMat);
+    brim.position.set(0, 0.455 * s, 0.095 * s);
+    g.add(cap, brim);
+  } else {
+    // 渡假草編遮陽帽＋彩色帽帶
+    const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.155 * s, 0.165 * s, 0.018 * s, 12), cuteSharedMats.straw);
+    brim.position.y = 0.48 * s;
+    const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.082 * s, 0.095 * s, 0.068 * s, 10), cuteSharedMats.straw);
+    crown.position.y = 0.515 * s;
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(0.094 * s, 0.096 * s, 0.02 * s, 10), packMat);
+    band.position.y = 0.495 * s;
+    g.add(brim, crown, band);
+  }
   return g;
 }
 
 function createPaperMonkeyMesh() {
   const g = new THREE.Group();
   const furMat = createPaperMaterial('#9e744e', { map: paperTex.grainMap });
-  const faceMat = createPaperMaterial('#e8b89a');
+  const bellyMat = createPaperMaterial('#f3dcc2');
+  const faceMat = createPaperMaterial('#f7cfb0');
+  const innerEarMat = createPaperMaterial('#fca5b4');
+  const bananaMat = createPaperMaterial('#facc15');
 
-  const body = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.22, 0.24), furMat);
-  body.position.y = 0.16;
+  // 圓滾滾可愛猴身＋奶油暖色肚皮＋四隻小手腳與肉球掌
+  const body = new THREE.Mesh(new THREE.SphereGeometry(0.125, 10, 8), furMat);
+  body.scale.set(0.92, 1.05, 1.08);
+  body.position.y = 0.17;
   body.castShadow = true;
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 8), furMat);
-  head.position.set(0, 0.32, 0.08);
+  const belly = new THREE.Mesh(new THREE.SphereGeometry(0.088, 8, 8), bellyMat);
+  belly.scale.set(0.85, 0.95, 0.65);
+  belly.position.set(0, 0.16, 0.085);
+
+  [-0.085, 0.085].forEach((lx) => {
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.025, 0.12, 6), furMat);
+    leg.position.set(lx, 0.065, -0.02);
+    const foot = new THREE.Mesh(new THREE.SphereGeometry(0.032, 6, 6), faceMat);
+    foot.position.set(lx, 0.02, 0.02);
+    const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.022, 0.14, 6), furMat);
+    arm.position.set(lx * 1.25, 0.21, 0.055);
+    arm.rotation.x = 0.65;
+    arm.rotation.z = lx > 0 ? -0.22 : 0.22;
+    const paw = new THREE.Mesh(new THREE.SphereGeometry(0.028, 6, 6), faceMat);
+    paw.position.set(lx * 1.25, 0.175, 0.125);
+    g.add(leg, foot, arm, paw);
+  });
+
+  // 手拿一根可愛彎彎小香蕉（八卦山台灣獼猴招牌萌點！）
+  const banana = new THREE.Mesh(
+    new THREE.TorusGeometry(0.055, 0.017, 6, 10, Math.PI * 0.85),
+    bananaMat
+  );
+  banana.position.set(0.11, 0.21, 0.15);
+  banana.rotation.set(0.3, 0.4, -0.8);
+
+  // Q 版圓頭＋頭頂呆毛＋粉紅內耳＋黑亮豆豆眼與粉嫩腮紅！
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.115, 10, 8), furMat);
+  head.position.set(0, 0.34, 0.075);
   head.castShadow = true;
-  const face = new THREE.Mesh(new THREE.SphereGeometry(0.075, 8, 8), faceMat);
-  face.position.set(0, 0.31, 0.14);
-  const earL = new THREE.Mesh(new THREE.SphereGeometry(0.04, 6, 6), faceMat);
-  earL.position.set(-0.1, 0.33, 0.07);
-  const earR = earL.clone();
-  earR.position.x = 0.1;
-  // 向上翹起的捲尾（台灣獼猴特徵）
-  const tail1 = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.025, 0.24, 6), furMat);
+  const tuft = new THREE.Mesh(new THREE.ConeGeometry(0.032, 0.068, 6), furMat);
+  tuft.position.set(0, 0.465, 0.07);
+  tuft.rotation.x = -0.2;
+  const face = new THREE.Mesh(new THREE.SphereGeometry(0.082, 10, 8), faceMat);
+  face.scale.set(1.06, 0.92, 0.78);
+  face.position.set(0, 0.33, 0.138);
+  addCuteFaceDetails(g, 0.34, 0.195, 1.12);
+
+  [-1, 1].forEach((side) => {
+    const earOuter = new THREE.Mesh(new THREE.SphereGeometry(0.044, 8, 8), furMat);
+    earOuter.position.set(side * 0.108, 0.355, 0.068);
+    const earInner = new THREE.Mesh(new THREE.SphereGeometry(0.028, 6, 6), innerEarMat);
+    earInner.position.set(side * 0.112, 0.355, 0.088);
+    g.add(earOuter, earInner);
+  });
+
+  // 向上翹起的俏皮捲尾（台灣獼猴特徵）
+  const tail1 = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.026, 0.24, 6), furMat);
   tail1.position.set(0, 0.22, -0.17);
-  tail1.rotation.x = -0.6;
-  const tail2 = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.022, 0.14, 6), furMat);
-  tail2.position.set(0, 0.34, -0.22);
+  tail1.rotation.x = -0.62;
+  const tail2 = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.022, 0.16, 6), furMat);
+  tail2.position.set(0, 0.35, -0.22);
   tail2.rotation.x = 0.55;
-  g.add(body, head, face, earL, earR, tail1, tail2);
-  g.scale.setScalar(1.15);
+  g.add(body, belly, banana, head, tuft, face, tail1, tail2);
+  g.scale.setScalar(1.22);
   return g;
 }
 
@@ -9236,24 +9787,28 @@ function buildPapercraftLife(jijiCurve, mountainWorldPts, roadCurveMap, bikeCurv
     });
   }
 
-  // 3. 主要道路上行駛的 16 台紙雕小汽車與藍色小貨車
+  // 3. 主要道路上行駛的 20 台可愛漫畫小汽車、雙色胖卡觀光小巴、滿載芭樂藍色發財車與街頭小綿羊機車！
   const vehicleRoutes = [
-    { roadId: 'yuanji45', dir: 1, t: 0.18, speed: 3.4, kind: 'car', color: '#c85a44' },
-    { roadId: 'yuanji45', dir: -1, t: 0.72, speed: 3.1, kind: 'truck', color: '#2b5ea8' },
-    { roadId: 'yuanji3', dir: 1, t: 0.25, speed: 3.0, kind: 'car', color: '#e2ae44' },
-    { roadId: 'yuanji3', dir: -1, t: 0.78, speed: 3.3, kind: 'car', color: '#588296' },
-    { roadId: 'yuanji12', dir: 1, t: 0.14, speed: 3.8, kind: 'truck', color: '#2b5ea8' },
-    { roadId: 'yuanji12', dir: -1, t: 0.62, speed: 3.6, kind: 'car', color: '#6b945e' },
-    { roadId: 'minsheng', dir: 1, t: 0.28, speed: 3.2, kind: 'car', color: '#d4744c' },
-    { roadId: 'minsheng', dir: -1, t: 0.75, speed: 3.0, kind: 'truck', color: '#4d7aa8' },
-    { roadId: 'nantong', dir: 1, t: 0.22, speed: 3.9, kind: 'car', color: '#b85342' },
-    { roadId: 'nantong', dir: -1, t: 0.68, speed: 3.5, kind: 'car', color: '#d8b44c' },
-    { roadId: 'shanjiao', dir: 1, t: 0.2, speed: 3.5, kind: 'truck', color: '#2b5ea8' },
-    { roadId: 'shanjiao', dir: -1, t: 0.7, speed: 3.2, kind: 'car', color: '#688c5e' },
-    { roadId: 'huiminMain', dir: 1, t: 0.35, speed: 2.4, kind: 'car', color: '#c97848' },
-    { roadId: 'haifengMain', dir: -1, t: 0.55, speed: 2.6, kind: 'truck', color: '#2b5ea8' },
-    { roadId: 'guozhen', dir: 1, t: 0.4, speed: 3.0, kind: 'car', color: '#628496' },
-    { roadId: 'county152West', dir: 1, t: 0.45, speed: 3.8, kind: 'car', color: '#c45b42' },
+    { roadId: 'yuanji45', dir: 1, t: 0.18, speed: 3.4, kind: 'car', color: '#ff6b57' },
+    { roadId: 'yuanji45', dir: -1, t: 0.72, speed: 3.1, kind: 'truck', color: '#2b7de9' },
+    { roadId: 'yuanji3', dir: 1, t: 0.25, speed: 3.0, kind: 'car', color: '#fbbf24' },
+    { roadId: 'yuanji3', dir: -1, t: 0.78, speed: 3.2, kind: 'van', color: '#38bdf8' },
+    { roadId: 'yuanji12', dir: 1, t: 0.14, speed: 3.8, kind: 'truck', color: '#2b7de9' },
+    { roadId: 'yuanji12', dir: -1, t: 0.62, speed: 3.5, kind: 'van', color: '#f472b6' },
+    { roadId: 'minsheng', dir: 1, t: 0.28, speed: 3.2, kind: 'car', color: '#fb923c' },
+    { roadId: 'minsheng', dir: -1, t: 0.75, speed: 3.0, kind: 'truck', color: '#3b82f6' },
+    { roadId: 'nantong', dir: 1, t: 0.22, speed: 3.9, kind: 'van', color: '#34d399' },
+    { roadId: 'nantong', dir: -1, t: 0.68, speed: 3.5, kind: 'car', color: '#facc15' },
+    { roadId: 'shanjiao', dir: 1, t: 0.2, speed: 3.5, kind: 'truck', color: '#2b7de9' },
+    { roadId: 'shanjiao', dir: -1, t: 0.7, speed: 3.2, kind: 'car', color: '#4ade80' },
+    { roadId: 'huiminMain', dir: 1, t: 0.35, speed: 2.4, kind: 'car', color: '#f472b6' },
+    { roadId: 'haifengMain', dir: -1, t: 0.55, speed: 2.6, kind: 'truck', color: '#2b7de9' },
+    { roadId: 'guozhen', dir: 1, t: 0.4, speed: 3.0, kind: 'car', color: '#60a5fa' },
+    { roadId: 'county152West', dir: 1, t: 0.45, speed: 3.8, kind: 'car', color: '#ff6b57' },
+    { roadId: 'guangwen', dir: 1, t: 0.32, speed: 2.2, kind: 'scooter', color: '#fb7185' },
+    { roadId: 'huiminMain', dir: -1, t: 0.68, speed: 2.3, kind: 'scooter', color: '#38bdf8' },
+    { roadId: 'minsheng', dir: 1, t: 0.62, speed: 2.5, kind: 'scooter', color: '#fbbf24' },
+    { roadId: 'yuanji3', dir: 1, t: 0.56, speed: 2.6, kind: 'scooter', color: '#34d399' },
   ];
   vehicleRoutes.forEach((vr) => {
     const curve = roadCurveMap.get(vr.roadId);
@@ -10891,15 +11446,14 @@ function buildChongdePagoda() {
   addPaperEdges(baseUpper, 24, '#2b3445', 0.45);
   pagoda.add(baseUpper);
 
-  // 2. 七層逐層內縮中式八角塔身、繞廊欄杆與飛簷紅橘琉璃瓦頂
+  // 2. 七層等寬中式八角塔身、繞廊欄杆與飛簷紅橘琉璃瓦頂（每層等寬整齊，不作上窄下寬）
   let curY = 0.15;
   const tiers = 7;
   for (let t = 0; t < tiers; t++) {
-    const frac = t / (tiers - 1);
-    const bodyR = 0.285 * (1 - frac * 0.48);
-    const bodyH = t === 0 ? 0.21 : 0.145 * (1 - frac * 0.18);
-    const eaveOuterR = bodyR * 1.46;
-    const eaveH = 0.068 * (1 - frac * 0.16);
+    const bodyR = 0.245;
+    const bodyH = t === 0 ? 0.18 : 0.145;
+    const eaveOuterR = bodyR * 1.42;
+    const eaveH = 0.062;
 
     // 暖米白八角塔身牆面
     const body = new THREE.Mesh(new THREE.CylinderGeometry(bodyR * 0.97, bodyR, bodyH, 8), wallMat);
@@ -11554,6 +12108,75 @@ function buildGeographicFeatures() {
       });
     }
 
+    // 二水火車站前廣場鋪面擴寬（完整矩形廣場對齊紅線）＋廣場中央迷你小花園（草坪、石砌花台、繽紛小花與可愛小樹）
+    if (road.id === 'guangwen') {
+      const plazaPos = latLngToWorld(23.81285, 120.61786);
+      const pW = 1.66;
+      const pD = 1.16;
+      const sh = new THREE.Mesh(new THREE.PlaneGeometry(pW + 0.16, pD + 0.16), roadShoulderCapMat);
+      sh.rotation.set(-Math.PI / 2, 0, Math.PI * 0.25);
+      sh.position.set(plazaPos.x, 0.084, plazaPos.z);
+      sh.renderOrder = 2;
+      const as = new THREE.Mesh(new THREE.PlaneGeometry(pW, pD), roadAsphaltCapMatSide);
+      as.rotation.set(-Math.PI / 2, 0, Math.PI * 0.25);
+      as.position.set(plazaPos.x, 0.114, plazaPos.z);
+      as.renderOrder = 3;
+      roadTargetGroup.add(sh, as);
+
+      // 廣場中央小花園（對應綠框位置：石砌邊框＋翠綠草皮＋彩色花圃＋小圓樹＋木長椅）
+      const gardenPos = latLngToWorld(23.81289, 120.61784);
+      const garden = new THREE.Group();
+      garden.position.set(gardenPos.x, 0.118, gardenPos.z);
+      garden.rotation.y = Math.PI * 0.25;
+      const curb = new THREE.Mesh(
+        new THREE.BoxGeometry(0.46, 0.045, 0.64),
+        createPaperMaterial('#f3ebd8', { map: paperTex.grainMap })
+      );
+      curb.position.y = 0.022;
+      curb.receiveShadow = true;
+      addPaperEdges(curb, 28, '#46546b', 0.45);
+      const lawn = new THREE.Mesh(
+        new THREE.BoxGeometry(0.38, 0.052, 0.56),
+        createPaperMaterial('#7ed957', { map: paperTex.grainMap })
+      );
+      lawn.position.y = 0.026;
+      const gTrunk = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.022, 0.032, 0.18, 6),
+        createPaperMaterial('#8b5a3c')
+      );
+      gTrunk.position.set(0, 0.13, -0.05);
+      const gCrown = new THREE.Mesh(
+        new THREE.SphereGeometry(0.125, 9, 8),
+        createPaperMaterial('#4ade80', { map: paperTex.grainMap })
+      );
+      gCrown.scale.set(1.05, 0.88, 1.05);
+      gCrown.position.set(0, 0.27, -0.05);
+      gCrown.castShadow = true;
+      const gCrownPink = new THREE.Mesh(
+        new THREE.SphereGeometry(0.068, 8, 7),
+        createPaperMaterial('#f472b6')
+      );
+      gCrownPink.position.set(0.09, 0.22, 0.04);
+      const flowerColors = ['#fb7185', '#facc15', '#f472b6', '#38bdf8', '#fb923c'];
+      [
+        [-0.12, -0.2], [0.11, -0.18], [-0.11, 0.16], [0.12, 0.18], [0, 0.21],
+      ].forEach(([fx, fz], idx) => {
+        const fl = new THREE.Mesh(
+          new THREE.SphereGeometry(0.032, 6, 6),
+          createPaperMaterial(flowerColors[idx % flowerColors.length])
+        );
+        fl.position.set(fx, 0.075, fz);
+        garden.add(fl);
+      });
+      const bench = new THREE.Mesh(
+        new THREE.BoxGeometry(0.18, 0.035, 0.065),
+        createPaperMaterial('#b87a4b')
+      );
+      bench.position.set(0, 0.07, 0.11);
+      garden.add(curb, lawn, gTrunk, gCrown, gCrownPink, bench);
+      roadTargetGroup.add(garden);
+    }
+
     if (road.hasOverpass) {
       buildOverpassStructure(roadCurve, road, segs);
     }
@@ -11790,7 +12413,8 @@ function buildGeographicFeatures() {
     { curve: babaoOneCurve, r: 0.72 },
     { curve: babaoTwoCurve, r: 0.72 },
   ];
-  const allCampusZones = [campusZone, ...extraSchoolZones, pagodaZone];
+  const mudZonePos = latLngToWorld(23.80056, 120.64635);
+  const allCampusZones = [campusZone, ...extraSchoolZones, pagodaZone, { x: mudZonePos.x, z: mudZonePos.z, avoidRadius: 2.8 }];
 
   // --- H. 可愛漫畫動態生態（先生成農田回傳佔位區，再放透明住家以確保零重疊！） ---
   const placedFarmZones = buildPapercraftLife(
@@ -12567,7 +13191,7 @@ renderer.domElement.addEventListener('pointerdown', (e) => {
 
 renderer.domElement.addEventListener('pointerup', (e) => {
   const moved = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
-  if (moved > 6) return;
+  if (moved > 10) return;
 
   const rect = renderer.domElement.getBoundingClientRect();
   pointerNDC.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
@@ -12575,6 +13199,31 @@ renderer.domElement.addEventListener('pointerup', (e) => {
   raycaster.setFromCamera(pointerNDC, camera);
   const id = pickVisibleLandmarkHit();
   if (id) selectLandmark(id, true);
+});
+
+// 雙擊地圖空白處平滑拉近該位置（比照主流地圖直覺操作，桌面與觸控裝置皆適用！）
+const groundClickPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+const groundHitPoint = new THREE.Vector3();
+renderer.domElement.addEventListener('dblclick', (e) => {
+  const rect = renderer.domElement.getBoundingClientRect();
+  pointerNDC.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+  pointerNDC.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+  raycaster.setFromCamera(pointerNDC, camera);
+  if (pickVisibleLandmarkHit()) return;
+  if (!raycaster.ray.intersectPlane(groundClickPlane, groundHitPoint)) return;
+
+  stopAutoTour();
+  const nextTarget = new THREE.Vector3(
+    THREE.MathUtils.clamp(groundHitPoint.x, -95, 145),
+    Math.max(0, getBaguaMountainHeight(groundHitPoint.x, groundHitPoint.z)),
+    THREE.MathUtils.clamp(groundHitPoint.z, -95, 105)
+  );
+  const offset = camera.position.clone().sub(controls.target);
+  const curDist = offset.length();
+  const nextDist = Math.max(controls.minDistance * 1.4, curDist * 0.58);
+  offset.setLength(nextDist);
+  const nextPos = nextTarget.clone().add(offset);
+  startCameraTransition(nextPos, nextTarget, 420);
 });
 
 // ============================================================================
@@ -12738,7 +13387,7 @@ function setMapMode(mode) {
     scene.fog.near = 9999;
     scene.fog.far = 10000;
 
-    // 鎖定為純俯視平面拖曳平移＋滾輪縮放（無傾斜旋轉）
+    // 鎖定為純俯視平面拖曳平移＋滾輪／雙指縮放（手機單指直接流暢拖曳！）
     controls.enableRotate = false;
     controls.minPolarAngle = 0.001;
     controls.maxPolarAngle = 0.06;
@@ -12747,6 +13396,10 @@ function setMapMode(mode) {
       LEFT: THREE.MOUSE.PAN,
       MIDDLE: THREE.MOUSE.DOLLY,
       RIGHT: THREE.MOUSE.PAN,
+    };
+    controls.touches = {
+      ONE: THREE.TOUCH.PAN,
+      TWO: THREE.TOUCH.DOLLY_PAN,
     };
 
     const p = CAMERA_PRESETS.topDown;
@@ -12772,7 +13425,7 @@ function setMapMode(mode) {
     scene.fog.near = 210;
     scene.fog.far = 490;
 
-    // 恢復 3D 自由軌道旋轉＋平移＋縮放
+    // 恢復 3D 自由軌道旋轉＋平移＋縮放（手機單指旋轉、雙指平移與縮放）
     controls.enableRotate = true;
     controls.minPolarAngle = 0;
     controls.maxPolarAngle = Math.PI * 0.47;
@@ -12781,6 +13434,10 @@ function setMapMode(mode) {
       LEFT: THREE.MOUSE.ROTATE,
       MIDDLE: THREE.MOUSE.DOLLY,
       RIGHT: THREE.MOUSE.PAN,
+    };
+    controls.touches = {
+      ONE: THREE.TOUCH.ROTATE,
+      TWO: THREE.TOUCH.DOLLY_PAN,
     };
 
     const p = CAMERA_PRESETS.birdEye45;
@@ -12986,15 +13643,19 @@ function selectLandmark(id, flyTo = false, { fromAutoTour = false } = {}) {
     const currentOffset = camera.position.clone().sub(controls.target);
 
     if (fromAutoTour) {
-      // 自動導覽：使用合適觀賞距離逐站巡禮
+      // 自動導覽：超近距離微縮特寫視角（立體與平面模式皆大幅拉近），讓建築、人物、花園與街景細節清晰放大呈現！
+      const isLargeLandmark = lm.id === 1 || lm.id === 6 || lm.id === 8 || lm.id === 21 || lm.id === 24 || lm.id === 44;
       if (mapMode === '2d') {
         cameraTransition = null;
-        camera.position.set(x - 0.12, elev + 56, z + 0.12);
+        const flatH = isLargeLandmark ? 15 : 10.5;
+        camera.position.set(x - 0.12, elev + flatH, z + 0.12);
         controls.target.copy(lookTarget);
         controls.update();
       } else {
-        const camPos = new THREE.Vector3(x - 24, elev + 28, z + 24);
-        startCameraTransition(camPos, lookTarget, 950);
+        const horiz = isLargeLandmark ? 5.6 : 3.9;
+        const vert = isLargeLandmark ? 6.4 : 4.5;
+        const camPos = new THREE.Vector3(x - horiz, elev + vert, z + horiz);
+        startCameraTransition(camPos, lookTarget, 900);
       }
     } else if (mapMode === '2d') {
       // 平面模式點選：以該景點為中心平移，完整維持當下縮放比例不拉遠！
@@ -13562,6 +14223,20 @@ function animate() {
   }
 
   controls.update();
+
+  // 柔和限制地圖平移邊界，避免滑動超出地圖有效視野區
+  if (!cameraTransition) {
+    const clampedX = THREE.MathUtils.clamp(controls.target.x, -95, 145);
+    const clampedZ = THREE.MathUtils.clamp(controls.target.z, -95, 105);
+    if (clampedX !== controls.target.x || clampedZ !== controls.target.z) {
+      const dx = clampedX - controls.target.x;
+      const dz = clampedZ - controls.target.z;
+      controls.target.x = clampedX;
+      controls.target.z = clampedZ;
+      camera.position.x += dx;
+      camera.position.z += dz;
+    }
+  }
 
   // 更新動態指北針
   const azimuth = controls.getAzimuthalAngle();
