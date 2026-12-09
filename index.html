@@ -84,6 +84,7 @@
       overflow: hidden;
     }
 
+    /* 3D 懸浮地標可愛漫畫對話氣泡標籤（緊貼景點上方不漂高、嚴格防互相重疊） */
     .landmark-label {
       position: absolute;
       transform: translate(-50%, -100%);
@@ -212,9 +213,15 @@
     .landmark-label:hover,
     .landmark-label.is-selected {
       background: #fff3b0;
-      transform: translate(-50%, -112%) scale(1.06);
+      transform: translate(-50%, -108%) scale(1.06);
       box-shadow: 3px 4px 0 var(--ink);
       z-index: 30;
+    }
+
+    #labels-layer.is-flat-mode .landmark-label:hover,
+    #labels-layer.is-flat-mode .landmark-label.is-selected {
+      transform: translate(-50%, 4px) scale(1.05);
+      box-shadow: 2px 2px 0 var(--ink);
     }
 
     .landmark-badge {
@@ -995,6 +1002,83 @@
       margin-bottom: 10px;
     }
 
+    .detail-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin: 4px 0 8px;
+    }
+
+    .detail-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #fff3c4;
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+    }
+
+    /* 初始載入進度條過場畫面（載入完成自動淡出） */
+    #loading-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: linear-gradient(160deg, #bce6ff 0%, #e6f7d9 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.35s ease;
+    }
+
+    #loading-overlay.is-done {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .loading-card {
+      background: var(--page);
+      border: var(--comic-border);
+      border-radius: 18px;
+      box-shadow: var(--comic-shadow);
+      padding: 18px 24px;
+      width: min(300px, 86vw);
+      text-align: center;
+    }
+
+    .loading-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .loading-sub {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+
+    .loading-bar-track {
+      width: 100%;
+      height: 11px;
+      background: #e2e8f0;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    #loading-bar-fill {
+      height: 100%;
+      width: 18%;
+      background: linear-gradient(90deg, #ff6b57 0%, #ffd966 55%, #3db876 100%);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
     .detail-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1208,6 +1292,15 @@
   </style>
 </head>
 <body>
+  <!-- 初始載入進度條過場 -->
+  <div id="loading-overlay" role="status" aria-live="polite">
+    <div class="loading-card">
+      <div class="loading-title">🚂 彰化縣二水鄉觀光地圖</div>
+      <div id="loading-sub" class="loading-sub">正在展開立體觀光地圖…</div>
+      <div class="loading-bar-track"><div id="loading-bar-fill"></div></div>
+    </div>
+  </div>
+
   <!-- Three.js 3D 觀光地圖畫布 -->
   <div id="canvas-container" aria-label="彰化縣二水鄉觀光地圖"></div>
   <div class="paper-vignette"></div>
@@ -1383,6 +1476,7 @@
           <button id="detail-close" class="detail-close" type="button" aria-label="關閉資訊卡">✕</button>
         </div>
         <h2 id="detail-title" class="detail-title">地標名稱</h2>
+        <div id="detail-tags" class="detail-tags"></div>
         <p id="detail-note" class="detail-note"></p>
         <div class="detail-grid">
           <div class="detail-metric">
@@ -1729,8 +1823,8 @@ const LANDMARKS = [
     name: '二水庄外花園手工麵包坊',
     shortName: '庄外花園麵包坊',
     category: '烘焙甜點',
-    lat: 23.81815,
-    lng: 120.60465,
+    lat: 23.81856,
+    lng: 120.60486,
     color: '#c48f45',
     note: '過圳村過圳路 589 號（過圳路南側下方），以在地稻米打造的田園手工米麵包坊。',
   },
@@ -1970,8 +2064,8 @@ const LANDMARKS = [
     name: '萊爾富 二水源泉店',
     shortName: '萊爾富 源泉店',
     category: '便利商店',
-    lat: 23.79948,
-    lng: 120.64378,
+    lat: 23.79964,
+    lng: 120.64376,
     color: '#e11d48',
     note: '員集路二段 275 號（員集路二段南側、近源泉車站與源泉故事屋），自行車騎士補給好去處。',
   },
@@ -2868,6 +2962,36 @@ const GEO_ROADS = [
     ],
   },
   {
+    id: 'yuanji45AlleyWest',
+    name: '員集路四段聯絡小巷（接海豐路桃山廟彎道）',
+    surfaceLabel: null,
+    isMinorLane: true,
+    width: 0.16,
+    color: '#7c8a9e',
+    centerLineColor: null,
+    points: [
+      [23.82262, 120.60995], // 接員集路四段（台鐵縱貫線北側）
+      [23.82348, 120.61082], // 向東北上行後圓弧右轉
+      [23.82355, 120.61108],
+      [23.82285, 120.61162],
+      [23.82216, 120.61226], // 銜接海豐路彎角
+    ],
+  },
+  {
+    id: 'yuanji45Alley348',
+    name: '員集路四段 348 巷（二水古早麵旁接海豐路）',
+    surfaceLabel: null,
+    isMinorLane: true,
+    width: 0.16,
+    color: '#7c8a9e',
+    centerLineColor: null,
+    points: [
+      [23.82088, 120.61119], // 接員集路四段（二水古早麵西側旁）
+      [23.82124, 120.61184],
+      [23.82136, 120.61254], // 銜接海豐路
+    ],
+  },
+  {
     id: 'xibianLane',
     name: '溪邊巷（接過圳路・沿八堡二圳南側經工房和食北側接民族路／員集路）',
     surfaceLabel: '溪邊巷',
@@ -3182,7 +3306,7 @@ const GEO_ROUTES = {
     id: 'babaoCanalOne',
     name: '八堡一圳（鐵道北側・往西北灌溉）',
     surfaceLabel: '八堡一圳',
-    labelT: 0.56,
+    labelT: 0.36,
     category: 'water',
     color: '#38bdf8',
     width: 0.24,
@@ -4235,17 +4359,17 @@ function createLandmarkPaperModel(lm, paperTex) {
       );
       root.add(ts);
 
-      // --- 3. 右側實景「中華民國空軍 F-5E 中正號戰鬥機」三座水泥柱展示台 ---
-      const jetBaseX = 1.92;
-      const jetBaseZ = 0.0;
-      // 紅磚圓形展示座墊＋三根圓柱水泥基座（前1後2，依二八水水公園實景！）
+      // --- 3. 右側實景「中華民國空軍 F-5E 中正號戰鬥機」三座水泥柱展示台（往後退離火車不重疊＋改為翠綠草地基座！） ---
+      const jetBaseX = 2.38;
+      const jetBaseZ = -0.14;
+      // 翠綠公園草坪展示座墊＋三根圓柱水泥基座（前1後2，依二八水水公園實景！）
       const jetPad = new THREE.Mesh(
         new THREE.CylinderGeometry(1.12, 1.18, 0.1, 18),
-        createPaperMaterial('#c76b50')
+        createPaperMaterial('#6ec962', { map: paperTex.grainMap })
       );
       jetPad.position.set(jetBaseX, 0.17, jetBaseZ);
       jetPad.receiveShadow = true;
-      addPaperEdges(jetPad, 30, '#2b3445', 0.55);
+      addPaperEdges(jetPad, 30, '#3f8c44', 0.45);
       root.add(jetPad);
 
       const concMat = createPaperMaterial('#b8bec4');
@@ -7811,13 +7935,17 @@ function createLandmarkPaperModel(lm, paperTex) {
   const cartIds = new Set([10, 12, 14, 55, 56]);
   const storeIds = new Set([35, 36, 37, 38, 39, 52]);
   const mansionIds = new Set([25, 26, 27]);
-  const parkClusterIds = new Set([18, 19, 20, 44, 46, 47, 48, 53]);
+  const parkClusterIds = new Set([18, 19, 20, 44, 48, 53]);
+  // 源泉區五大代表性地標（源泉車站、林先生廟、八堡圳取水口、八堡一二圳取水口、源泉村芒果樹）適度放大突顯辨識度！
+  const yuanquanHeroIds = new Set([5, 7, 8, 46, 47]);
   const modelScale = lm.isOrigin
     ? 0.58
     : lm.id === 24
     ? 0.5
     : lm.id === 21
     ? 0.42
+    : yuanquanHeroIds.has(lm.id)
+    ? 0.36
     : lm.id === 29
     ? 0.31
     : lm.id === 3
@@ -8637,8 +8765,11 @@ controls.zoomSpeed = 1.15;
 controls.zoomToCursor = true;
 controls.screenSpacePanning = false;
 controls.minDistance = 2.6;
-controls.maxDistance = 172;
-controls.maxPolarAngle = Math.PI * 0.47;
+controls.maxDistance = 128;
+controls.maxPolarAngle = Math.PI * 0.46;
+// 左右以二水火車站預設視角 (-45°) 為中心限制 180°（-135° ~ +45°），禁止繞至八卦山脈後方！
+controls.minAzimuthAngle = -Math.PI * 0.75;
+controls.maxAzimuthAngle = Math.PI * 0.25;
 controls.touches = {
   ONE: THREE.TOUCH.ROTATE,
   TWO: THREE.TOUCH.DOLLY_PAN,
@@ -9319,23 +9450,122 @@ function buildPrintedPaperGround() {
     ctx.fill();
   }
 
+  // 參考實際 Google 空照圖：於各景點周邊地面繪製低對比水彩風田地、聚落屋頂與林蔭樹叢裝飾（美化地景且絕不干擾主視覺！）
+  const worldToGroundPx = (wx, wz) => [
+    ((wx - 24) / 270 + 0.5) * cw,
+    ((wz - 10) / 216 + 0.5) * ch,
+  ];
+  const drawAerialPaddyCluster = (lat, lng, cols, rows, angleDeg = -32) => {
+    const wp = latLngToWorld(lat, lng);
+    const [cx, cy] = worldToGroundPx(wp.x, wp.z);
+    const cellW = 16;
+    const cellH = 9;
+    const paddyPal = [
+      'rgba(146, 206, 118, 0.34)',
+      'rgba(184, 224, 134, 0.34)',
+      'rgba(232, 222, 148, 0.32)',
+      'rgba(132, 194, 112, 0.30)',
+    ];
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate((angleDeg * Math.PI) / 180);
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const rx = (c - cols * 0.5) * (cellW + 3);
+        const ry = (r - rows * 0.5) * (cellH + 3);
+        ctx.fillStyle = paddyPal[(r * 3 + c) % paddyPal.length];
+        ctx.fillRect(rx, ry, cellW, cellH);
+        ctx.strokeStyle = 'rgba(84, 138, 72, 0.16)';
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(rx, ry, cellW, cellH);
+      }
+    }
+    ctx.restore();
+  };
+  const drawAerialVillageCluster = (lat, lng, count, spreadPx = 38) => {
+    const wp = latLngToWorld(lat, lng);
+    const [cx, cy] = worldToGroundPx(wp.x, wp.z);
+    const roofPal = [
+      'rgba(176, 182, 188, 0.26)',
+      'rgba(196, 184, 168, 0.24)',
+      'rgba(162, 174, 184, 0.24)',
+    ];
+    for (let k = 0; k < count; k++) {
+      const ang = (k / count) * Math.PI * 2 + rng() * 0.6;
+      const dist = 10 + rng() * spreadPx;
+      const hx = cx + Math.cos(ang) * dist;
+      const hy = cy + Math.sin(ang) * dist;
+      const hw = 6 + rng() * 7;
+      const hh = 4.5 + rng() * 5;
+      ctx.save();
+      ctx.translate(hx, hy);
+      ctx.rotate(-0.65 + (rng() - 0.5) * 0.35);
+      ctx.fillStyle = roofPal[k % roofPal.length];
+      ctx.fillRect(-hw * 0.5, -hh * 0.5, hw, hh);
+      ctx.strokeStyle = 'rgba(110, 122, 134, 0.16)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(-hw * 0.5, -hh * 0.5, hw, hh);
+      ctx.restore();
+    }
+  };
+  const drawAerialGroveCluster = (lat, lng, count, spreadPx = 32) => {
+    const wp = latLngToWorld(lat, lng);
+    const [cx, cy] = worldToGroundPx(wp.x, wp.z);
+    const grovePal = [
+      'rgba(78, 152, 84, 0.22)',
+      'rgba(96, 168, 92, 0.20)',
+      'rgba(66, 138, 76, 0.20)',
+    ];
+    for (let k = 0; k < count; k++) {
+      const ang = rng() * Math.PI * 2;
+      const dist = 6 + rng() * spreadPx;
+      ctx.fillStyle = grovePal[k % grovePal.length];
+      ctx.beginPath();
+      ctx.arc(cx + Math.cos(ang) * dist, cy + Math.sin(ang) * dist, 5.5 + rng() * 6.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  };
+
+  // 空照圖實景田園（過圳村、上豊村、修仁村、源泉合興村、鼻子頭花旗木南側農田）
+  drawAerialPaddyCluster(23.8178, 120.6032, 5, 4, -26);
+  drawAerialPaddyCluster(23.8202, 120.6062, 4, 3, -28);
+  drawAerialPaddyCluster(23.8180, 120.6104, 4, 4, -34);
+  drawAerialPaddyCluster(23.8034, 120.6242, 5, 4, -36);
+  drawAerialPaddyCluster(23.8022, 120.6295, 5, 4, -32);
+  drawAerialPaddyCluster(23.7968, 120.6400, 5, 3, -22);
+  drawAerialPaddyCluster(23.7966, 120.6485, 5, 4, -18);
+  drawAerialPaddyCluster(23.7972, 120.6562, 5, 4, -14);
+  // 空照圖實景聚落淡雅民宅紋理（二水街區、裕民村、源泉村、倡和村、過圳村）
+  drawAerialVillageCluster(23.8124, 120.6168, 18, 42);
+  drawAerialVillageCluster(23.8098, 120.6152, 14, 34);
+  drawAerialVillageCluster(23.8068, 120.6228, 12, 30);
+  drawAerialVillageCluster(23.7995, 120.6442, 12, 28);
+  drawAerialVillageCluster(23.8184, 120.6054, 10, 26);
+  // 空照圖實景山麓林蔭與果園樹冠紋理（豐柏廣場、坑內坑、桃山廟、碧雲禪寺、水之心、源泉芒果樹周邊）
+  drawAerialGroveCluster(23.8235, 120.6202, 14, 30);
+  drawAerialGroveCluster(23.8268, 120.6132, 14, 28);
+  drawAerialGroveCluster(23.8206, 120.6152, 12, 26);
+  drawAerialGroveCluster(23.8124, 120.6225, 12, 26);
+  drawAerialGroveCluster(23.8094, 120.6228, 10, 24);
+  drawAerialGroveCluster(23.8004, 120.6432, 10, 24);
+
   const groundTex = new THREE.CanvasTexture(canvas);
   groundTex.colorSpace = THREE.SRGBColorSpace;
   groundTex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
 
-  const groundGeo = new THREE.PlaneGeometry(360, 280);
+  const groundGeo = new THREE.PlaneGeometry(270, 216);
   groundGeo.rotateX(-Math.PI / 2);
   const groundMat = createPaperMaterial('#ffffff', { map: groundTex });
   const groundMesh = new THREE.Mesh(groundGeo, groundMat);
-  groundMesh.position.set(24, -0.02, 12);
+  groundMesh.position.set(24, -0.02, 10);
   groundMesh.receiveShadow = true;
   scene.add(groundMesh);
 
-  // 外圍無限延伸明亮春綠草地底面（與晴朗藍天霧氣柔和融合）
-  const outerGeo = new THREE.PlaneGeometry(1400, 1400);
+  // 精簡俐落的微縮地圖外框底面（大幅縮減不必要的外圍大空間邊界！）
+  const outerGeo = new THREE.PlaneGeometry(310, 250);
   outerGeo.rotateX(-Math.PI / 2);
   const outerMesh = new THREE.Mesh(outerGeo, createPaperMaterial('#b9e696'));
-  outerMesh.position.set(24, -0.14, 12);
+  outerMesh.position.set(24, -0.14, 10);
   outerMesh.receiveShadow = true;
   scene.add(outerMesh);
 }
@@ -11901,7 +12131,7 @@ function buildChongdePagoda() {
 
   const stoneMat = createPaperMaterial('#dcd6ca');
   const wallMat = createPaperMaterial('#f7f0e2');
-  const tileMat = createPaperMaterial('#c94a30');
+  const tileMat = createPaperMaterial('#1f5e3f');
   const ridgeMat = createPaperMaterial('#e8b84b');
   const redTrimMat = createPaperMaterial('#b83428');
   const winMat = createPaperMaterial('#333e50');
@@ -13543,7 +13773,7 @@ function buildLandmarkAnchors() {
 
     const priority = lm.id === 1 ? 1 : MAJOR_SPOT_IDS.has(lm.id) ? 2 : MANSION_IDS.has(lm.id) ? 3 : 4;
     const labelOffsetY =
-      lm.id === 24 ? 5.2 : lm.id === 21 ? 2.8 : lm.id === 6 || lm.id === 22 ? 1.9 : 1.15;
+      lm.id === 24 ? 4.4 : lm.id === 21 ? 2.2 : lm.id === 6 || lm.id === 22 ? 1.35 : 0.78;
     const offNE = lm.labelOffsetNE || 0;
     const offSE = lm.labelOffsetSE || 0;
     const lx = x + (offNE + offSE) * Math.SQRT1_2;
@@ -14059,7 +14289,56 @@ controls.addEventListener('change', () => {
 const detailCard = document.getElementById('detail-card');
 const detailCat = document.getElementById('detail-cat');
 const detailTitle = document.getElementById('detail-title');
+const detailTags = document.getElementById('detail-tags');
 const detailNote = document.getElementById('detail-note');
+
+// 實用旅遊標籤（時段／季節／預約／免費／交通等，依地標屬性與四語系自動對應）
+const LANDMARK_TIPS_BY_ID = {
+  1: { zh: ['🚂 縱貫線＆集集線轉乘', '🚲 站前租單車'], en: ['🚂 Rail Hub', '🚲 Bike Rental'], ja: ['🚂 乗換拠点', '🚲 レンタサイクル'], ko: ['🚂 환승 허브', '🚲 자전거 대여'] },
+  3: { zh: ['🆓 免費參觀', '📸 親子鐵道拍照'], en: ['🆓 Free Entry', '📸 Family Photo Spot'], ja: ['🆓 入場無料', '📸 鉄道フォト'], ko: ['🆓 무료 관람', '📸 기차 포토존'] },
+  4: { zh: ['🐒 賞台灣獼猴', '🌅 建議上午健行'], en: ['🐒 Wild Macaques', '🌅 Best in Morning'], ja: ['🐒 タイワンザル', '🌅 午前ハイキング'], ko: ['🐒 야생 원숭이', '🌅 오전 산행 추천'] },
+  5: { zh: ['🚉 無人招呼站', '🚲 自行車道必經'], en: ['🚉 Unmanned Station', '🚲 Bikeway Stop'], ja: ['🚉 無人駅', '🚲 サイクリング'], ko: ['🚉 무인역', '🚲 자전거길 경유'] },
+  6: { zh: ['🌸 3月下旬～4月下旬盛開', '🚂 集集小火車同框'], en: ['🌸 Late Mar–Late Apr Bloom', '🚂 Train Photo Spot'], ja: ['🌸 3月下旬〜4月下旬見頃', '🚂 列車撮影名所'], ko: ['🌸 3월 말~4월 말 만개', '🚂 기차 명소'] },
+  7: { zh: ['💦 11月二水跑水節', '🆓 免費參拜'], en: ['💦 Nov Water-Run Fest', '🆓 Free Visit'], ja: ['💦 11月跑水節', '🆓 参拝無料'], ko: ['💦 11월 파오수이제', '🆓 무료 관람'] },
+  8: { zh: ['💦 11月跑水節源頭', '🌳 水利公園休憩'], en: ['💦 Babao Canal Source', '🌳 Riverside Park'], ja: ['💦 八堡圳取水源', '🌳 公園散策'], ko: ['💦 바바오 수로 발원', '🌳 공원 휴식'] },
+  9: { zh: ['🆓 免費參觀', '☀️ 建議白天造訪'], en: ['🆓 Free Entry', '☀️ Daytime Visit'], ja: ['🆓 見学無料', '☀️ 日中訪問推奨'], ko: ['🆓 무료 입장', '☀️ 주간 방문 추천'] },
+  11: { zh: ['📞 建議先電話預約', '🎨 臺灣工藝之家'], en: ['📞 Reservation Advised', '🎨 Craft Master'], ja: ['📞 事前予約推奨', '🎨 台湾工芸の家'], ko: ['📞 사전 예약 권장', '🎨 대만 공예 명가'] },
+  21: { zh: ['⛩️ 全年香火鼎盛', '🚗 附設停車場'], en: ['⛩️ Major Temple', '🚗 Parking Available'], ja: ['⛩️ 名刹参拝', '🚗 駐車場あり'], ko: ['⛩️ 대표 사원', '🚗 주차 가능'] },
+  22: { zh: ['🌼 2月底～3月中旬盛開', '📸 黃金花道'], en: ['🌼 Late Feb–Mid Mar Bloom', '📸 Golden Lane'], ja: ['🌼 2月末〜3月中旬見頃', '📸 黄金の花道'], ko: ['🌼 2월 말~3월 중순 만개', '📸 황금 꽃길'] },
+  24: { zh: ['🔭 景觀高塔地標', '🌄 八卦山遠眺'], en: ['🔭 Observation Tower', '🌄 Panoramic View'], ja: ['🔭 展望タワー', '🌄 絶景パノラマ'], ko: ['🔭 전망 타워', '🌄 파노라마 뷰'] },
+  29: { zh: ['⛩️ 二水信仰中心', '🍜 廟口美食圈'], en: ['⛩️ Town Mazu Temple', '🍜 Street Food Hub'], ja: ['⛩️ 二水の守護廟', '🍜 グルメ周辺'], ko: ['⛩️ 마주 사원', '🍜 맛집 밀집'] },
+  43: { zh: ['📅 週末／預約開放', '🎨 社區文創空間'], en: ['📅 Weekends / By Appt', '🎨 Cultural Space'], ja: ['📅 週末・予約公開', '🎨 文化スペース'], ko: ['📅 주말·예약 개방', '🎨 문화 공간'] },
+  46: { zh: ['💦 11月跑水節主場', '🌊 八堡一二圳分水'], en: ['💦 Nov Festival Hub', '🌊 Historic Sluice'], ja: ['💦 11月跑水節会場', '🌊 分水門史跡'], ko: ['💦 11월 축제 현장', '🌊 수문 사적'] },
+  47: { zh: ['🌳 百年老樹綠蔭', '🚲 單車休憩點'], en: ['🌳 Century Mango Tree', '🚲 Bike Rest Stop'], ja: ['🌳 樹齢百年マンゴー', '🚲 休憩スポット'], ko: ['🌳 백년 망고나무', '🚲 자전거 쉼터'] },
+  63: { zh: ['🍶 百年手工柴燒', '🎁 在地伴手禮'], en: ['🍶 Century Craft Brewery', '🎁 Local Souvenir'], ja: ['🍶 百年薪火醸造', '🎁 おすすめ土産'], ko: ['🍶 백년 전통 간장', '🎁 현지 기념품'] },
+};
+
+function getTipsForLandmark(lm, lang) {
+  const custom = LANDMARK_TIPS_BY_ID[lm.id];
+  if (custom) return custom[lang] || custom.zh;
+  const morningIds = new Set([30, 31, 32, 33, 41, 49, 50, 62]);
+  const afternoonIds = new Set([10, 12, 14, 40, 55, 56]);
+  const cafeIds = new Set([17, 42, 53, 54, 59]);
+  const pick = (zh, en, ja, ko) => ({ zh, en, ja, ko }[lang] || zh);
+  if (lm.group === 'store') {
+    return lm.id === 52
+      ? pick(['🛒 生鮮日用品補給'], ['🛒 Supermarket'], ['🛒 スーパー補給'], ['🛒 마트 보급'])
+      : pick(['🕒 24小時補給'], ['🕒 Open 24 Hours'], ['🕒 24時間営業'], ['🕒 24시간 운영']);
+  }
+  if (morningIds.has(lm.id)) {
+    return pick(['🌅 早午餐時段為主', '🍜 在地人氣老店'], ['🌅 Morning–Noon Best', '🍜 Local Favorite'], ['🌅 朝〜昼営業中心', '🍜 地元人気店'], ['🌅 오전~점심 추천', '🍜 현지 맛집']);
+  }
+  if (afternoonIds.has(lm.id)) {
+    return pick(['🌇 午後～傍晚出攤', '🍢 銅板街邊小吃'], ['🌇 Afternoon–Evening', '🍢 Street Snack'], ['🌇 午後〜夕方営業', '🍢 食べ歩き'], ['🌇 오후~저녁 영업', '🍢 길거리 간식']);
+  }
+  if (cafeIds.has(lm.id)) {
+    return pick(['☕ 午後甜點輕食', '📸 特色休憩空間'], ['☕ Afternoon Treats', '📸 Cozy Stop'], ['☕ カフェ・スイーツ', '📸 休憩スポット'], ['☕ 디저트·카페', '📸 휴식 공간']);
+  }
+  if (lm.group === 'food') {
+    return pick(['🍜 在地推薦美食'], ['🍜 Local Dining'], ['🍜 おすすめグルメ'], ['🍜 현지 추천 맛집']);
+  }
+  return pick(['📍 二水精選景點', '🆓 開放參觀'], ['📍 Featured Sight', '🆓 Open Visit'], ['📍 おすすめスポット', '🆓 見学可能'], ['📍 추천 명소', '🆓 관람 가능']);
+}
 const detailDist = document.getElementById('detail-dist');
 const detailBearing = document.getElementById('detail-bearing');
 const detailGmaps = document.getElementById('detail-gmaps');
@@ -14075,6 +14354,10 @@ function renderDetailCardForLandmark(targetObj) {
   detailCat.textContent = `${lm.displayNum}. ${loc.category}`;
   detailCat.style.borderLeft = `3px solid ${lm.color}`;
   detailTitle.textContent = loc.name;
+  if (detailTags) {
+    const tips = getTipsForLandmark(lm, currentLang);
+    detailTags.innerHTML = tips.map((tip) => `<span class="detail-tag">${tip}</span>`).join('');
+  }
   detailNote.textContent = loc.note;
   detailDist.textContent =
     distanceMeters < 5
@@ -14530,7 +14813,7 @@ function updateFloatingLabels() {
     const h = isFlat ? 22 : 26;
     const effPriority = isSelected ? -2 : isHovered ? -1 : item.priority;
 
-    // 依 CSS transform 計算標籤實際螢幕矩形（平面模式往下延伸、立體模式往上延伸）
+    // 依 CSS transform 計算標籤實際螢幕矩形（平面模式緊貼下方、立體模式緊貼上方，嚴格防互相重疊）
     const rectTop = isFlat ? screenY + 4 : screenY - h;
     const rectBot = isFlat ? screenY + 4 + h : screenY;
 
@@ -14661,9 +14944,26 @@ function updateFloatingLabels() {
 // ============================================================================
 // 11. 啟動建構與主渲染迴圈（已移除 500m 經緯格線圖層）
 // ============================================================================
+const loadingOverlay = document.getElementById('loading-overlay');
+const loadingBarFill = document.getElementById('loading-bar-fill');
+const loadingSub = document.getElementById('loading-sub');
+const setLoadProgress = (pct, msg) => {
+  if (loadingBarFill) loadingBarFill.style.width = `${pct}%`;
+  if (loadingSub && msg) loadingSub.textContent = msg;
+};
+setLoadProgress(25, '正在繪製二水地形與空照田野…');
 buildPrintedPaperGround();
+setLoadProgress(65, '正在建置道路、鐵道與八堡圳水系…');
 buildGeographicFeatures();
+setLoadProgress(92, '正在擺放 62 處二水特色地標…');
 buildLandmarkAnchors();
+setLoadProgress(100, '載入完成！');
+requestAnimationFrame(() => {
+  if (loadingOverlay) {
+    loadingOverlay.classList.add('is-done');
+    setTimeout(() => loadingOverlay.remove(), 420);
+  }
+});
 
 const clock = new THREE.Clock();
 
@@ -14688,22 +14988,27 @@ function animate() {
     controls.target.lerpVectors(cameraTransition.fromTarget, cameraTransition.toTarget, eased);
     if (progress >= 1) cameraTransition = null;
   } else if (isAutoTour && mapMode === '3d') {
-    // 立體自動導覽停留期間：以柔和慢速環繞當前景點，展現立體可愛模型細節
+    // 立體自動導覽停留期間：於山脈前方 180° 範圍內左右柔和擺動觀賞（絕不繞至山後）
     const offset = camera.position.clone().sub(controls.target);
-    const orbitAngle = delta * 0.22;
-    const cosA = Math.cos(orbitAngle);
-    const sinA = Math.sin(orbitAngle);
-    const nx = offset.x * cosA - offset.z * sinA;
-    const nz = offset.x * sinA + offset.z * cosA;
-    camera.position.set(controls.target.x + nx, controls.target.y + offset.y, controls.target.z + nz);
+    const curAz = Math.atan2(offset.x, offset.z);
+    const minAz = -Math.PI * 0.65;
+    const maxAz = Math.PI * 0.15;
+    const stepAz = Math.sin(elapsed * 0.45) * delta * 0.24;
+    const nextAz = THREE.MathUtils.clamp(curAz + stepAz, minAz, maxAz);
+    const horizDist = Math.hypot(offset.x, offset.z);
+    camera.position.set(
+      controls.target.x + Math.sin(nextAz) * horizDist,
+      controls.target.y + offset.y,
+      controls.target.z + Math.cos(nextAz) * horizDist
+    );
   }
 
   controls.update();
 
-  // 柔和限制地圖平移邊界，避免滑動超出地圖有效視野區
+  // 緊湊限制地圖平移邊界，去除多餘外圍空白區域
   if (!cameraTransition) {
-    const clampedX = THREE.MathUtils.clamp(controls.target.x, -95, 145);
-    const clampedZ = THREE.MathUtils.clamp(controls.target.z, -95, 105);
+    const clampedX = THREE.MathUtils.clamp(controls.target.x, -56, 112);
+    const clampedZ = THREE.MathUtils.clamp(controls.target.z, -56, 78);
     if (clampedX !== controls.target.x || clampedZ !== controls.target.z) {
       const dx = clampedX - controls.target.x;
       const dz = clampedZ - controls.target.z;
