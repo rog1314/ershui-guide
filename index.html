@@ -1958,8 +1958,8 @@ const LANDMARKS = [
     name: '萊爾富 二水有白柚店',
     shortName: '萊爾富 有白柚店',
     category: '便利商店',
-    lat: 23.81107,
-    lng: 120.61500,
+    lat: 23.81094,
+    lng: 120.61522,
     color: '#e11d48',
     note: '員集路三段 739 號，以二水特產命名的特色萊爾富門市。',
   },
@@ -2554,13 +2554,13 @@ const GEO_ROADS = [
       [23.81568, 120.61049],
       [23.8147, 120.61218],
       [23.81443, 120.61276],
-      [23.81385, 120.61300], // 順接跨民生路，全程保持於八堡二圳河道南側下方
-      [23.81310, 120.61337], // 橫跨民生路（位於八堡二圳下方）
-      [23.81259, 120.61383], // 沿八堡二圳河道南側平行向東
-      [23.81213, 120.61434],
-      [23.81173, 120.61481], // 銜接金歐爸旁過圳路 37 巷聯絡小路
-      [23.81141, 120.61523],
-      [23.81117, 120.61558], // 銜接員集路三段與溪邊巷
+      [23.81402, 120.61306], // 順接跨民生路並直接覆蓋於八堡二圳河道正上方
+      [23.81360, 120.61341], // 精準銜接民生路（位於八堡二圳正上方）
+      [23.81289, 120.61403], // 沿八堡二圳河道正上方覆蓋向東
+      [23.81254, 120.61440],
+      [23.81214, 120.61485], // 精準銜接金歐爸旁過圳路 37 巷聯絡小路
+      [23.81174, 120.61535],
+      [23.81136, 120.61586], // 精準銜接員集路三段（位於八堡二圳正上方）
     ],
   },
   {
@@ -2899,7 +2899,8 @@ const GEO_ROADS = [
       [23.81087, 120.61378], // 經金歐爸與全聯之間向東北轉進
       [23.81114, 120.61415],
       [23.81144, 120.61448],
-      [23.81173, 120.61481], // 銜接八堡二圳下方之過圳路
+      [23.81178, 120.61466],
+      [23.81214, 120.61485], // 延伸銜接上移覆蓋八堡二圳之過圳路
     ],
   },
   {
@@ -3306,10 +3307,9 @@ const GEO_ROUTES = {
       [23.81771, 120.60903],
       [23.8185, 120.60723],
       [23.81893, 120.60672],
-      [23.81892, 120.60601],
-      [23.81885, 120.60403],
-      [23.81944, 120.60372],
-      [23.82037, 120.60385],
+      [23.81945, 120.60585], // 改道沿庄外花園與過圳路北側平順流過
+      [23.82005, 120.60485],
+      [23.82055, 120.60385],
       [23.82193, 120.603],
       [23.82334, 120.60186],
       [23.82442, 120.60182],
@@ -4505,9 +4505,155 @@ function createLandmarkPaperModel(lm, paperTex) {
       const gateBeam = paperBox(1.42, 0.18, 0.22, '#c84232', paperTex, { y: 0.9, z: 1.56 });
       const gateRoof = paperGableRoof(1.62, 0.3, 0.44, '#e36e38', paperTex, { y: 1.08, z: 1.56 });
 
+      // 4. 廟旁左側：可愛古代老仙人「林先生」（仙風道骨道袍＋長白鬍鬚＋道冠髮髻＋掛葫蘆竹杖＋水利圖卷！）
+      const sage = new THREE.Group();
+      sage.position.set(-1.52, 0.08, 0.72);
+      sage.rotation.y = 0.25;
+      const robeMat = createPaperMaterial('#e8f4f8', { map: paperTex.grainMap });
+      const trimBlueMat = createPaperMaterial('#4f8fcb');
+      const goldSashMat = createPaperMaterial('#eab308');
+      const whiteHairMat = createPaperMaterial('#ffffff');
+      const skinSageMat = createPaperMaterial('#fae0c6');
+      const eyeDarkMat = createPaperMaterial('#1e293b');
+      const cheekPinkMat = createPaperMaterial('#fca5b4');
+      const staffWoodMat = createPaperMaterial('#8c5a2b');
+      // 飄逸道袍長衫＋寬袖＋天藍衣襟與金黃腰帶
+      const robe = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.27, 0.62, 10), robeMat);
+      robe.position.y = 0.34;
+      robe.castShadow = true;
+      const lapel = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.42, 0.06), trimBlueMat);
+      lapel.position.set(0, 0.42, 0.16);
+      const sash = new THREE.Mesh(new THREE.TorusGeometry(0.195, 0.032, 6, 12), goldSashMat);
+      sash.rotation.x = Math.PI / 2;
+      sash.position.y = 0.38;
+      // 寬大仙袖＋雙手
+      [-1, 1].forEach((side) => {
+        const sleeve = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.28, 7), robeMat);
+        sleeve.position.set(side * 0.23, 0.48, 0.05);
+        sleeve.rotation.z = side * 0.52;
+        sleeve.rotation.x = 0.35;
+        const hand = new THREE.Mesh(new THREE.SphereGeometry(0.052, 7, 7), skinSageMat);
+        hand.position.set(side * 0.28, 0.42, 0.14);
+        sage.add(sleeve, hand);
+      });
+      // 慈祥 Q 版老仙人頭＋黑豆眼＋粉嫩腮紅＋白眉＋飄逸長白鬍鬚＋道士髮髻與玉冠
+      const sHead = new THREE.Mesh(new THREE.SphereGeometry(0.19, 12, 10), skinSageMat);
+      sHead.position.y = 0.82;
+      sHead.castShadow = true;
+      [-1, 1].forEach((side) => {
+        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.024, 6, 6), eyeDarkMat);
+        eye.position.set(side * 0.062, 0.84, 0.175);
+        const brow = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.022, 0.02), whiteHairMat);
+        brow.position.set(side * 0.065, 0.895, 0.175);
+        brow.rotation.z = -side * 0.15;
+        const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.032, 6, 6), cheekPinkMat);
+        cheek.scale.set(1.2, 0.72, 0.55);
+        cheek.position.set(side * 0.098, 0.79, 0.155);
+        sage.add(eye, brow, cheek);
+      });
+      const beard = new THREE.Mesh(new THREE.ConeGeometry(0.125, 0.34, 8), whiteHairMat);
+      beard.rotation.x = Math.PI;
+      beard.position.set(0, 0.62, 0.165);
+      const mustache = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.045, 0.05), whiteHairMat);
+      mustache.position.set(0, 0.75, 0.185);
+      const hairCap = new THREE.Mesh(
+        new THREE.SphereGeometry(0.198, 10, 7, 0, Math.PI * 2, 0, Math.PI * 0.56),
+        whiteHairMat
+      );
+      hairCap.position.y = 0.845;
+      const topBun = new THREE.Mesh(new THREE.SphereGeometry(0.082, 8, 8), whiteHairMat);
+      topBun.position.y = 1.06;
+      const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.075, 0.065, 8), trimBlueMat);
+      crown.position.y = 1.08;
+      const hairpin = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.24, 6), goldSashMat);
+      hairpin.rotation.z = Math.PI / 2;
+      hairpin.position.y = 1.08;
+      // 右手執仙人竹杖（掛小金葫蘆）＋左手持八堡圳引水圖卷
+      const staff = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.028, 1.12, 7), staffWoodMat);
+      staff.position.set(0.32, 0.56, 0.18);
+      const gourdBot = new THREE.Mesh(new THREE.SphereGeometry(0.058, 8, 7), createPaperMaterial('#e5a93c'));
+      gourdBot.position.set(0.36, 0.96, 0.21);
+      const gourdTop = new THREE.Mesh(new THREE.SphereGeometry(0.038, 7, 7), createPaperMaterial('#e5a93c'));
+      gourdTop.position.set(0.36, 1.03, 0.21);
+      const scroll = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.26, 8), createPaperMaterial('#f5e6c4'));
+      scroll.rotation.z = Math.PI * 0.36;
+      scroll.position.set(-0.31, 0.45, 0.18);
+      sage.add(robe, lapel, sash, sHead, beard, mustache, hairCap, topBun, crown, hairpin, staff, gourdBot, gourdTop, scroll);
+
+      // 5. 廟旁右側：兩座寫實可愛「籠仔篙」（八堡圳傳統圓錐竹編攔水石籠：斜交竹條骨架＋水平竹箍＋滿填深灰濁水溪鵝卵石！）
+      const bambooMat = createPaperMaterial('#d4a359', { map: paperTex.grainMap });
+      const bambooRingMat = createPaperMaterial('#a67532');
+      const stoneMats = [
+        createPaperMaterial('#64748b'),
+        createPaperMaterial('#475569'),
+        createPaperMaterial('#788594'),
+      ];
+      const buildLongZiGao = (cx, cz, tiltZ, rotY) => {
+        const cage = new THREE.Group();
+        cage.position.set(cx, 0.08, cz);
+        cage.rotation.set(0.06, rotY, tiltZ);
+        // 8 根上聚下開的圓錐形長竹竿（頂端略微交錯伸出，還原實景籠仔篙尖頂！）
+        const ribCount = 8;
+        const rBot = 0.38;
+        const rTop = 0.075;
+        const hCone = 0.96;
+        for (let r = 0; r < ribCount; r++) {
+          const ang = (r / ribCount) * Math.PI * 2;
+          const xB = Math.cos(ang) * rBot;
+          const zB = Math.sin(ang) * rBot;
+          const xT = Math.cos(ang) * rTop;
+          const zT = Math.sin(ang) * rTop;
+          const dx = xT - xB;
+          const dz = zT - zB;
+          const len = Math.hypot(dx, hCone, dz) + 0.14;
+          const rib = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.022, len, 6), bambooMat);
+          rib.position.set((xB + xT) * 0.5, hCone * 0.52, (zB + zT) * 0.5);
+          rib.quaternion.setFromUnitVectors(
+            new THREE.Vector3(0, 1, 0),
+            new THREE.Vector3(dx, hCone, dz).normalize()
+          );
+          rib.castShadow = true;
+          cage.add(rib);
+        }
+        // 4 道水平竹篾纏繞圓箍（由寬而窄緊束竹籠）
+        [
+          [0.14, 0.34],
+          [0.36, 0.275],
+          [0.58, 0.205],
+          [0.80, 0.135],
+        ].forEach(([ry, rr]) => {
+          const hoop = new THREE.Mesh(new THREE.TorusGeometry(rr, 0.022, 6, 14), bambooRingMat);
+          hoop.rotation.x = Math.PI / 2;
+          hoop.position.y = ry;
+          cage.add(hoop);
+        });
+        // 竹籠內部滿填圓潤濁水溪鵝卵石（透過竹條縫隙清楚可見！）
+        const stones = [
+          [0, 0.14, 0, 0.14],
+          [0.14, 0.13, 0.09, 0.11],
+          [-0.14, 0.13, 0.08, 0.115],
+          [0.08, 0.13, -0.14, 0.11],
+          [-0.12, 0.13, -0.12, 0.105],
+          [0.06, 0.28, 0.06, 0.105],
+          [-0.08, 0.28, 0.04, 0.1],
+          [0.01, 0.27, -0.09, 0.105],
+          [0, 0.42, 0, 0.095],
+        ];
+        stones.forEach(([sx, sy, sz, sr], idx) => {
+          const st = new THREE.Mesh(new THREE.DodecahedronGeometry(sr, 0), stoneMats[idx % stoneMats.length]);
+          st.scale.set(1.12, 0.84, 1.05);
+          st.position.set(sx, sy, sz);
+          st.castShadow = true;
+          cage.add(st);
+        });
+        return cage;
+      };
+      const lzg1 = buildLongZiGao(1.62, 0.32, -0.08, 0.2);
+      const lzg2 = buildLongZiGao(1.72, 1.06, 0.06, 0.9);
+
       root.add(
         beamFront, sideRoofL, sideRoofR, midRoof, greenEdge, blueEdge, midRidge, tailL, tailR,
-        censer, gateL, gateR, gateBeam, gateRoof
+        censer, gateL, gateR, gateBeam, gateRoof, sage, lzg1, lzg2
       );
       break;
     }
