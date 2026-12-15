@@ -22,21 +22,21 @@
   </script>
 
   <style>
-    /* 可愛漫畫觀光地圖 UI：奶油白底色、粗黑藍漫畫墨線框、俏皮硬陰影與馬卡龍亮色系 */
+    /* 可愛卡通黏土動畫風 UI（Cute Claymorphism）：奶油軟陶立體質感、溫潤內光澤、胖胖圓角與柔和棚拍陰影 */
     :root {
-      --page: #fffdf7;
-      --page-soft: #fff9eb;
-      --core: #ffffff;
-      --ink: #2b3445;
-      --ink-muted: #5b6880;
+      --page: #fffaf2;
+      --page-soft: #fff2de;
+      --core: #fffdf8;
+      --ink: #4d3829;
+      --ink-muted: #7f6755;
       --edge: #ffd966;
-      --accent: #ff6b57;
-      --accent-soft: #ff8c7a;
-      --sage: #3db876;
-      --teal: #38a8d9;
-      --comic-border: 2.5px solid #2b3445;
-      --comic-shadow: 4px 4px 0 #2b3445;
-      --comic-shadow-sm: 2.5px 2.5px 0 #2b3445;
+      --accent: #ff7a63;
+      --accent-soft: #ff9c8a;
+      --sage: #58c27d;
+      --teal: #57bce8;
+      --comic-border: 2px solid rgba(255, 255, 255, 0.92);
+      --comic-shadow: 0 10px 24px rgba(108, 76, 48, 0.16), inset 0 -5px 0 rgba(212, 186, 154, 0.52), inset 0 3px 0 rgba(255, 255, 255, 0.95);
+      --comic-shadow-sm: 0 4px 10px rgba(108, 76, 48, 0.16), inset 0 -3px 0 rgba(206, 178, 144, 0.48), inset 0 2px 0 rgba(255, 255, 255, 0.92);
     }
 
     * {
@@ -50,10 +50,107 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #bce6ff;
+      background: #9ad0f5;
       color: var(--ink);
       font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
       user-select: none;
+    }
+
+    /* 🌇 黃昏暖陽軟陶主題配色 */
+    body.theme-sunset {
+      --page: #fff4e8;
+      --page-soft: #ffe5cc;
+      --core: #fff9f2;
+      --ink: #543326;
+      --ink-muted: #8a5e4b;
+      --accent: #f06d4f;
+      --comic-shadow: 0 10px 24px rgba(124, 62, 34, 0.22), inset 0 -5px 0 rgba(226, 174, 134, 0.56), inset 0 3px 0 rgba(255, 250, 240, 0.92);
+      --comic-shadow-sm: 0 4px 10px rgba(124, 62, 34, 0.2), inset 0 -3px 0 rgba(218, 166, 126, 0.52), inset 0 2px 0 rgba(255, 250, 240, 0.88);
+    }
+
+    /* 🌙 夜晚溫馨微光軟陶主題配色（深藍莓黏土＋暖奶油星光字） */
+    body.theme-night {
+      --page: #253352;
+      --page-soft: #314268;
+      --core: #2c3b5e;
+      --ink: #f7efe0;
+      --ink-muted: #c2cde2;
+      --accent: #ff8c69;
+      --sage: #58c984;
+      --comic-border: 2px solid rgba(172, 198, 245, 0.28);
+      --comic-shadow: 0 12px 28px rgba(8, 12, 26, 0.52), inset 0 -5px 0 rgba(16, 24, 42, 0.65), inset 0 3px 0 rgba(132, 164, 224, 0.22);
+      --comic-shadow-sm: 0 5px 12px rgba(8, 12, 26, 0.42), inset 0 -3px 0 rgba(16, 24, 42, 0.55), inset 0 2px 0 rgba(132, 164, 224, 0.22);
+    }
+
+    body.theme-night .landmark-label {
+      background: #2b3a5c;
+      color: #f9f1e2;
+      border-color: rgba(178, 204, 248, 0.35);
+      box-shadow: 0 6px 14px rgba(6, 10, 24, 0.5), inset 0 -3px 0 rgba(15, 22, 38, 0.65), inset 0 2px 0 rgba(146, 178, 236, 0.22);
+    }
+
+    body.theme-night .landmark-label.is-food {
+      background: #423347;
+      border-color: rgba(255, 194, 150, 0.38);
+      box-shadow: 0 6px 14px rgba(6, 10, 24, 0.5), inset 0 -3px 0 rgba(36, 22, 36, 0.65), inset 0 2px 0 rgba(255, 206, 168, 0.22);
+    }
+
+    body.theme-night .landmark-label.is-store {
+      background: #244042;
+      border-color: rgba(134, 228, 174, 0.38);
+      box-shadow: 0 6px 14px rgba(6, 10, 24, 0.5), inset 0 -3px 0 rgba(14, 34, 34, 0.65), inset 0 2px 0 rgba(152, 238, 188, 0.22);
+    }
+
+    body.theme-night .landmark-label:hover,
+    body.theme-night .landmark-label.is-selected {
+      background: #ffd975;
+      color: #3d2a1d;
+    }
+
+    body.theme-night .landmark-item {
+      background: rgba(49, 66, 104, 0.72);
+      border-color: rgba(164, 192, 242, 0.22);
+      box-shadow: 0 3px 8px rgba(8, 12, 26, 0.3), inset 0 -2px 0 rgba(18, 26, 46, 0.55);
+    }
+
+    body.theme-night .landmark-item:hover {
+      background: #3b4f7a;
+    }
+
+    body.theme-night .landmark-item.is-selected {
+      background: #4d5f8c;
+      border-color: rgba(255, 217, 117, 0.6);
+    }
+
+    body.theme-night .detail-tag {
+      background: #3f4e74;
+      color: #ffe399;
+      border-color: rgba(255, 217, 117, 0.38);
+      box-shadow: 0 3px 8px rgba(8, 12, 26, 0.32), inset 0 -2px 0 rgba(18, 26, 46, 0.5);
+    }
+
+    body.theme-night .detail-metric {
+      background: #314268;
+      border-color: rgba(164, 192, 242, 0.22);
+    }
+
+    body.theme-night .brand-tour-btn,
+    body.theme-night .phase-pill,
+    body.theme-night .side-tab.is-active {
+      color: #3f2b1d;
+    }
+
+    body.theme-night .btn:hover,
+    body.theme-night .filter-pill:hover {
+      background: #465b8a;
+      color: #ffffff;
+    }
+
+    body.theme-night .brand-credit,
+    body.theme-night .brand-credit .credit-mail,
+    body.theme-night .settings-footer,
+    body.theme-night .settings-footer a {
+      color: rgba(212, 224, 246, 0.82);
     }
 
     #canvas-container {
@@ -84,7 +181,7 @@
       overflow: hidden;
     }
 
-    /* 3D 懸浮地標可愛漫畫對話氣泡標籤（緊貼景點上方不漂高、嚴格防互相重疊） */
+    /* 3D 懸浮地標胖胖軟陶黏土氣泡標籤（溫潤立體圓角、緊貼景點不漂高、嚴格防重疊） */
     .landmark-label {
       position: absolute;
       transform: translate(-50%, -100%);
@@ -93,36 +190,38 @@
       display: flex;
       align-items: center;
       gap: 5px;
-      padding: 3px 9px 3px 4px;
+      padding: 3.5px 10px 4.5px 5px;
       border-radius: 999px;
-      background: var(--core);
+      background: #fffaf0;
       color: var(--ink);
       font-family: 'Noto Sans TC', sans-serif;
       font-size: 11px;
       font-weight: 800;
       white-space: nowrap;
-      border: 2px solid var(--ink);
-      box-shadow: var(--comic-shadow-sm);
+      border: 1.8px solid rgba(255, 255, 255, 0.94);
+      box-shadow: 0 5px 12px rgba(108, 76, 48, 0.2), inset 0 -3px 0 rgba(208, 184, 152, 0.55), inset 0 2px 0 rgba(255, 255, 255, 0.95);
       transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
     }
 
     .landmark-label.is-food {
-      background: #fff5e6;
-      border-color: #c94e2c;
+      background: #fff0df;
+      border-color: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 5px 12px rgba(168, 92, 54, 0.2), inset 0 -3px 0 rgba(235, 174, 128, 0.62), inset 0 2px 0 rgba(255, 255, 255, 0.92);
     }
 
     .landmark-label.is-store {
-      background: #ecfdf3;
-      border-color: #15803d;
+      background: #e9faef;
+      border-color: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 5px 12px rgba(46, 122, 76, 0.18), inset 0 -3px 0 rgba(146, 212, 168, 0.62), inset 0 2px 0 rgba(255, 255, 255, 0.92);
     }
 
     /* 平面模式：所有景點標籤統一置於圖示正下方，緊貼精巧不跑位！ */
     #labels-layer.is-flat-mode .landmark-label {
       transform: translate(-50%, 4px);
       font-size: 10px;
-      padding: 2px 7px 2px 3px;
-      border-width: 1.6px;
-      box-shadow: 1.5px 1.5px 0 var(--ink);
+      padding: 2.5px 8px 3.5px 4px;
+      border-width: 1.5px;
+      box-shadow: 0 3px 7px rgba(108, 76, 48, 0.18), inset 0 -2px 0 rgba(208, 184, 152, 0.55), inset 0 1.5px 0 rgba(255, 255, 255, 0.92);
     }
 
     /* 重新規劃的「功能分類與標籤控制膠囊列」 */
@@ -143,41 +242,44 @@
 
     .filter-pill {
       appearance: none;
-      border: 2px solid var(--ink);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
       background: var(--page-soft);
       color: var(--ink);
       font-family: 'Noto Sans TC', sans-serif;
       font-size: 11.5px;
       font-weight: 800;
-      padding: 4px 10px;
+      padding: 5px 11px 6px;
       border-radius: 999px;
       cursor: pointer;
-      box-shadow: 2px 2px 0 var(--ink);
-      transition: transform 0.08s ease, background 0.12s ease;
+      box-shadow: var(--comic-shadow-sm);
+      transition: transform 0.1s ease, background 0.14s ease, box-shadow 0.14s ease;
     }
 
     .filter-pill:hover {
       transform: translateY(-1px);
-      background: #fff3b0;
+      background: #ffeeb3;
     }
 
     .filter-pill.is-active {
-      background: #38bdf8;
+      background: #57bce8;
       color: #ffffff;
+      box-shadow: 0 4px 10px rgba(56, 152, 204, 0.28), inset 0 -3px 0 rgba(36, 128, 178, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.5);
     }
 
     .filter-pill[data-filter="foods"].is-active {
-      background: #ff7a45;
+      background: #ff8c5a;
+      box-shadow: 0 4px 10px rgba(214, 102, 54, 0.28), inset 0 -3px 0 rgba(196, 84, 38, 0.42), inset 0 2px 0 rgba(255, 255, 255, 0.45);
     }
 
     .filter-pill[data-filter="stores"].is-active {
-      background: #16a34a;
+      background: #52bd78;
+      box-shadow: 0 4px 10px rgba(48, 148, 86, 0.26), inset 0 -3px 0 rgba(34, 124, 68, 0.42), inset 0 2px 0 rgba(255, 255, 255, 0.45);
     }
 
     .filter-divider {
       width: 2px;
       height: 18px;
-      background: rgba(43, 52, 69, 0.22);
+      background: rgba(127, 103, 85, 0.22);
       margin: 0 2px;
     }
 
@@ -185,58 +287,60 @@
     .side-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 5px;
+      gap: 6px;
       margin-bottom: 8px;
     }
 
     .side-tab {
       appearance: none;
-      border: 2px solid var(--ink);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
       background: var(--page-soft);
       color: var(--ink);
       font-family: 'Noto Sans TC', sans-serif;
       font-size: 11px;
       font-weight: 800;
-      padding: 5px 4px;
-      border-radius: 10px;
+      padding: 6px 4px 7px;
+      border-radius: 14px;
       cursor: pointer;
       text-align: center;
-      box-shadow: 2px 2px 0 var(--ink);
-      transition: background 0.12s ease, transform 0.08s ease;
+      box-shadow: var(--comic-shadow-sm);
+      transition: background 0.12s ease, transform 0.1s ease;
     }
 
     .side-tab.is-active {
-      background: #ffe066;
+      background: #ffe07d;
       transform: translateY(-1px);
+      box-shadow: 0 5px 11px rgba(180, 134, 38, 0.22), inset 0 -3px 0 rgba(214, 162, 48, 0.5), inset 0 2px 0 rgba(255, 255, 255, 0.8);
     }
 
     .landmark-label:hover,
     .landmark-label.is-selected {
-      background: #fff3b0;
-      transform: translate(-50%, -108%) scale(1.06);
-      box-shadow: 3px 4px 0 var(--ink);
+      background: #ffefb3;
+      transform: translate(-50%, -108%) scale(1.07);
+      box-shadow: 0 8px 18px rgba(168, 122, 42, 0.28), inset 0 -3px 0 rgba(220, 174, 64, 0.58), inset 0 2px 0 rgba(255, 255, 255, 0.92);
       z-index: 30;
     }
 
     #labels-layer.is-flat-mode .landmark-label:hover,
     #labels-layer.is-flat-mode .landmark-label.is-selected {
-      transform: translate(-50%, 4px) scale(1.05);
-      box-shadow: 2px 2px 0 var(--ink);
+      transform: translate(-50%, 4px) scale(1.06);
+      box-shadow: 0 5px 12px rgba(168, 122, 42, 0.26), inset 0 -2px 0 rgba(220, 174, 64, 0.55), inset 0 1.5px 0 rgba(255, 255, 255, 0.92);
     }
 
     .landmark-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 17px;
-      height: 17px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
       font-family: 'JetBrains Mono', monospace;
       font-size: 10px;
       font-weight: 700;
       color: var(--core);
       background: var(--marker-color, var(--accent));
-      border: 1px solid rgba(77, 51, 36, 0.45);
+      box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18), inset 0 1.5px 0 rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.65);
       flex-shrink: 0;
     }
 
@@ -256,12 +360,12 @@
       display: inline;
     }
 
-    /* 可愛漫畫圓角對話框卡片通用樣式 */
+    /* 軟綿綿 3D 黏土圓角卡片通用樣式 */
     .paper-panel {
       position: relative;
       background: var(--page);
       border: var(--comic-border);
-      border-radius: 16px;
+      border-radius: 22px;
       box-shadow: var(--comic-shadow);
       color: var(--ink);
     }
@@ -321,12 +425,12 @@
 
     .brand-toggle-btn {
       appearance: none;
-      border: 1.5px solid var(--ink);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
       background: var(--page-soft);
       color: var(--ink);
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
       font-size: 11px;
       font-weight: 900;
       display: inline-flex;
@@ -334,11 +438,13 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      transition: background 0.12s ease;
+      box-shadow: var(--comic-shadow-sm);
+      transition: background 0.12s ease, transform 0.1s ease;
     }
 
     .brand-toggle-btn:hover {
-      background: #fff3b0;
+      background: #ffefb3;
+      transform: translateY(-1px);
     }
 
     .brand-header {
@@ -353,12 +459,12 @@
     .brand-tour-btn {
       font-size: 11px;
       font-weight: 800;
-      padding: 3px 9px;
+      padding: 4px 11px 5px;
       border-radius: 999px;
-      border: 2px solid var(--ink);
-      background: #ffe066;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      background: #ffe07d;
       color: var(--ink);
-      box-shadow: 2px 2px 0 var(--ink);
+      box-shadow: 0 4px 10px rgba(180, 134, 38, 0.22), inset 0 -3px 0 rgba(214, 162, 48, 0.48), inset 0 2px 0 rgba(255, 255, 255, 0.8);
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
@@ -366,13 +472,14 @@
     }
 
     .brand-tour-btn:hover {
-      background: #ffd13b;
+      background: #ffd65c;
       transform: translateY(-1px);
     }
 
     .brand-tour-btn.is-active {
       background: var(--accent);
       color: #ffffff;
+      box-shadow: 0 4px 10px rgba(212, 82, 62, 0.28), inset 0 -3px 0 rgba(190, 62, 44, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.45);
     }
 
     .brand-header {
@@ -385,15 +492,16 @@
       flex-wrap: wrap;
     }
 
-    /* 精巧四國旗語系切換列（置於大標題同列，採向量 SVG 國旗跨 Windows/手機皆清晰顯色！） */
+    /* 精巧四國旗語系切換列（黏土膠囊） */
     .lang-switcher {
       display: inline-flex;
       align-items: center;
       gap: 3px;
-      padding: 2px 3px;
+      padding: 2px 4px;
       border-radius: 999px;
       background: var(--page-soft);
-      border: 1.5px solid var(--ink);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow: inset 0 2px 4px rgba(138, 108, 78, 0.16), 0 1px 0 rgba(255, 255, 255, 0.9);
     }
 
     .lang-btn {
@@ -414,21 +522,22 @@
     .lang-btn svg {
       width: 18px;
       height: 12px;
-      border-radius: 2px;
-      box-shadow: 0 0 0 0.8px rgba(43, 52, 69, 0.35);
+      border-radius: 3px;
+      box-shadow: 0 1px 2px rgba(77, 56, 41, 0.25);
       display: block;
     }
 
     .lang-btn:hover {
       opacity: 1;
-      background: #fff3b0;
+      background: #ffefb3;
       transform: scale(1.06);
     }
 
     .lang-btn.is-active {
       opacity: 1;
-      background: #ffe066;
-      border-color: var(--ink);
+      background: #ffe07d;
+      border-color: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 2px 5px rgba(168, 122, 38, 0.22);
       transform: scale(1.06);
     }
 
@@ -436,10 +545,11 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 1.5px 8px;
+      padding: 2px 9px 3px;
       border-radius: 999px;
-      background: #ffe066;
-      border: 1.5px solid var(--ink);
+      background: #ffe07d;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: inset 0 -2px 0 rgba(214, 162, 48, 0.45), inset 0 1.5px 0 rgba(255, 255, 255, 0.8);
       color: var(--ink);
       font-size: 9.5px;
       font-weight: 900;
@@ -518,49 +628,49 @@
 
     .btn {
       appearance: none;
-      border: 1.8px solid var(--ink);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
       background: var(--page-soft);
       color: var(--ink);
       font-family: 'Noto Sans TC', sans-serif;
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.02em;
-      padding: 4px 8px;
-      border-radius: 9px;
+      padding: 5px 10px 6px;
+      border-radius: 14px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 3px;
       white-space: nowrap;
-      box-shadow: 2px 2px 0 var(--ink);
-      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.12s ease;
+      box-shadow: var(--comic-shadow-sm);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.14s ease;
     }
 
     .btn:hover {
       transform: translateY(-1px);
-      background: #fff3b0;
+      background: #ffefb3;
     }
 
     .btn:active {
-      transform: translate(1.5px, 1.5px);
-      box-shadow: 0 0 0 var(--ink);
+      transform: translateY(1.5px) scale(0.97);
+      box-shadow: 0 1px 3px rgba(108, 76, 48, 0.16), inset 0 -1px 0 rgba(206, 178, 144, 0.45);
     }
 
     .btn.is-active {
       background: var(--accent);
       color: #ffffff;
-      box-shadow: 2px 2px 0 var(--ink);
+      box-shadow: 0 5px 12px rgba(212, 82, 62, 0.28), inset 0 -3px 0 rgba(190, 62, 44, 0.48), inset 0 2px 0 rgba(255, 255, 255, 0.48);
     }
 
     .btn-ghost {
-      padding: 4px 7px;
+      padding: 5px 9px 6px;
       font-size: 11px;
     }
 
     .btn-ghost.is-active {
       background: var(--sage);
       color: #ffffff;
-      box-shadow: 2px 2px 0 var(--ink);
+      box-shadow: 0 5px 12px rgba(48, 148, 86, 0.28), inset 0 -3px 0 rgba(36, 128, 70, 0.48), inset 0 2px 0 rgba(255, 255, 255, 0.48);
     }
 
     /* 設定頁浮動卡片（整合語系、自動導覽、標籤顯示、底部提示開關） */
@@ -870,10 +980,11 @@
       gap: 8px;
       width: 100%;
       text-align: left;
-      padding: 6px 8px;
-      border-radius: 3px;
-      border: 1px solid rgba(77, 51, 36, 0.14);
-      background: rgba(251, 246, 234, 0.5);
+      padding: 7px 9px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 245, 228, 0.78);
+      box-shadow: 0 2px 6px rgba(108, 76, 48, 0.08), inset 0 -2px 0 rgba(214, 188, 156, 0.35);
       color: var(--ink);
       font-family: inherit;
       cursor: pointer;
@@ -882,17 +993,19 @@
 
     .landmark-item:hover {
       background: var(--core);
-      border-color: rgba(164, 81, 47, 0.5);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(108, 76, 48, 0.14), inset 0 -2px 0 rgba(214, 188, 156, 0.45);
     }
 
     .landmark-item.is-selected {
-      background: rgba(164, 81, 47, 0.14);
-      border-color: var(--accent);
+      background: #ffeec2;
+      border-color: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 10px rgba(180, 134, 38, 0.2), inset 0 -2px 0 rgba(220, 174, 64, 0.48);
     }
 
     .landmark-item-num {
-      width: 20px;
-      height: 20px;
+      width: 21px;
+      height: 21px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
@@ -901,7 +1014,8 @@
       font-size: 10.5px;
       font-weight: 700;
       color: var(--core);
-      border: 1px solid rgba(77, 51, 36, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18), inset 0 1.5px 0 rgba(255, 255, 255, 0.45);
       flex-shrink: 0;
     }
 
@@ -928,11 +1042,12 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 24px;
-      height: 24px;
+      width: 25px;
+      height: 25px;
       border-radius: 999px;
-      border: 1.5px solid var(--ink);
-      background: #fff9db;
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      background: #fff3c4;
+      box-shadow: 0 2px 5px rgba(140, 102, 42, 0.16), inset 0 -2px 0 rgba(218, 178, 86, 0.42);
       color: var(--ink);
       text-decoration: none;
       font-size: 12px;
@@ -941,7 +1056,7 @@
     }
 
     .landmark-item-map:hover {
-      background: #ffe066;
+      background: #ffe07d;
       transform: scale(1.1);
     }
 
@@ -1015,19 +1130,20 @@
       gap: 3px;
       font-size: 10.5px;
       font-weight: 800;
-      padding: 2px 7px;
+      padding: 3px 9px 4px;
       border-radius: 999px;
-      background: #fff3c4;
+      background: #ffefc2;
       color: var(--ink);
-      border: 1.5px solid var(--ink);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 3px 6px rgba(154, 118, 52, 0.16), inset 0 -2px 0 rgba(218, 178, 86, 0.48), inset 0 1.5px 0 rgba(255, 255, 255, 0.85);
     }
 
-    /* 初始載入進度條過場畫面（載入完成自動淡出） */
+    /* 初始載入進度條過場畫面（奶油黏土暖棚背景，載入完成自動淡出） */
     #loading-overlay {
       position: fixed;
       inset: 0;
       z-index: 999;
-      background: linear-gradient(160deg, #bce6ff 0%, #e6f7d9 100%);
+      background: linear-gradient(155deg, #d6f0ff 0%, #fff4e0 55%, #e3f5d4 100%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1042,10 +1158,10 @@
     .loading-card {
       background: var(--page);
       border: var(--comic-border);
-      border-radius: 18px;
+      border-radius: 26px;
       box-shadow: var(--comic-shadow);
-      padding: 18px 24px;
-      width: min(300px, 86vw);
+      padding: 20px 26px;
+      width: min(310px, 86vw);
       text-align: center;
     }
 
@@ -1064,9 +1180,10 @@
 
     .loading-bar-track {
       width: 100%;
-      height: 11px;
-      background: #e2e8f0;
-      border: 2px solid var(--ink);
+      height: 13px;
+      background: #f0e6d8;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow: inset 0 2px 4px rgba(120, 92, 64, 0.18);
       border-radius: 999px;
       overflow: hidden;
     }
@@ -1074,7 +1191,8 @@
     #loading-bar-fill {
       height: 100%;
       width: 18%;
-      background: linear-gradient(90deg, #ff6b57 0%, #ffd966 55%, #3db876 100%);
+      background: linear-gradient(90deg, #ff8670 0%, #ffd966 55%, #66cc88 100%);
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55);
       border-radius: 999px;
       transition: width 0.25s ease;
     }
@@ -1087,10 +1205,11 @@
     }
 
     .detail-metric {
-      padding: 6px 8px;
-      border-radius: 8px;
-      background: rgba(251, 246, 234, 0.72);
-      border: 1.5px solid rgba(43, 52, 69, 0.18);
+      padding: 6px 9px;
+      border-radius: 14px;
+      background: #fff4e3;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow: inset 0 2px 4px rgba(138, 108, 78, 0.1);
     }
 
     .detail-metric span {
@@ -1107,20 +1226,20 @@
       justify-content: center;
       gap: 6px;
       width: 100%;
-      padding: 8px 12px;
+      padding: 9px 14px 10px;
       border-radius: 999px;
-      border: 2px solid var(--ink);
-      background: #4ade80;
-      color: var(--ink);
+      border: 1.8px solid rgba(255, 255, 255, 0.85);
+      background: #58c980;
+      color: #ffffff;
       font-size: 12.5px;
       font-weight: 900;
       text-decoration: none;
-      box-shadow: 2.5px 2.5px 0 var(--ink);
+      box-shadow: 0 6px 14px rgba(52, 152, 88, 0.28), inset 0 -4px 0 rgba(36, 132, 70, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.48);
       transition: transform 0.1s ease, background 0.12s ease;
     }
 
     .detail-gmaps-btn:hover {
-      background: #22c55e;
+      background: #45b86e;
       color: #ffffff;
       transform: translateY(-1px);
     }
@@ -1381,7 +1500,7 @@
             二水漫遊指南｜精選 62 處在地景點、美食與便利商店・點擊地標直連 Google 地圖
           </p>
           <p class="brand-credit">
-            <span id="credit-prefix">製作人 涂榮宗 · </span><a class="credit-mail" href="mailto:rog1314@gmail.com">rog1314@gmail.com</a><span id="credit-suffix"> ｜ 更新：2026-12-08 (v1.2)</span>
+            <span id="credit-prefix">製作人 涂榮宗 · </span><a class="credit-mail" href="mailto:rog1314@gmail.com">rog1314@gmail.com</a><span id="credit-suffix"> ｜ 更新：2026-12-15 (v1.3)</span>
           </p>
         </div>
       </div>
@@ -1392,7 +1511,7 @@
             <button id="btn-flat-mode" class="btn" type="button" data-mode="2d" title="切換為清爽平面地圖模式（關閉特效與動畫）">
               🗺️ 平面
             </button>
-            <button id="btn-3d-mode" class="btn is-active" type="button" data-mode="3d" title="切換為 3D 可愛漫畫立體模式（含完整動態特效）">
+            <button id="btn-3d-mode" class="btn is-active" type="button" data-mode="3d" title="切換為 3D 可愛黏土動畫立體模式（含完整動態特效）">
               🧊 立體
             </button>
             <button id="btn-focus-origin" class="btn btn-ghost" type="button" title="以二水火車站為中心">
@@ -1400,6 +1519,9 @@
             </button>
             <button id="btn-focus-yuanquan" class="btn btn-ghost" type="button" title="以源泉火車站為中心">
               🚉 源泉站
+            </button>
+            <button id="btn-time-mode" class="btn btn-ghost" type="button" title="切換日／黃昏／夜黏土棚拍光影">
+              ☀️ 白天
             </button>
             <button id="btn-settings" class="btn btn-ghost" type="button" title="開啟語系、自動導覽、標籤與顯示設定" aria-expanded="false">
               ⚙️ 設定
@@ -1428,6 +1550,14 @@
             <button id="btn-close-settings" class="detail-close" type="button" aria-label="關閉設定">✕</button>
           </div>
           <div class="settings-row">
+            <span id="settings-time-label">棚拍光影時段</span>
+            <div style="display:inline-flex;gap:4px;">
+              <button class="filter-pill time-pill is-active" type="button" data-time="day" style="padding:3px 7px;font-size:10.5px;">☀️</button>
+              <button class="filter-pill time-pill" type="button" data-time="sunset" style="padding:3px 7px;font-size:10.5px;">🌇</button>
+              <button class="filter-pill time-pill" type="button" data-time="night" style="padding:3px 7px;font-size:10.5px;">🌙</button>
+            </div>
+          </div>
+          <div class="settings-row">
             <span id="label-row-title">地圖標籤顯示</span>
             <button id="btn-toggle-labels" class="filter-pill is-active" type="button" title="切換：智慧精簡防重疊 / 全部顯示 / 隱藏標籤">
               💬 智慧精簡
@@ -1439,8 +1569,14 @@
               👁️ 顯示中
             </button>
           </div>
+          <div class="settings-row">
+            <span id="settings-github-label">GitHub 專案</span>
+            <a id="settings-github-link" class="filter-pill" href="https://github.com/rog1314/ershui-guide" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center;gap:4px;">
+              🐙 ershui-guide ↗
+            </a>
+          </div>
           <div class="settings-footer">
-            <span id="settings-credit-prefix">製作人 涂榮宗 · </span><a href="mailto:rog1314@gmail.com">rog1314@gmail.com</a><span id="settings-credit-suffix"> ｜ 更新：2026-12-08 (v1.2)</span>
+            <span id="settings-credit-prefix">製作人 涂榮宗 · </span><a href="mailto:rog1314@gmail.com">rog1314@gmail.com</a><span id="settings-credit-suffix"> ｜ 更新：2026-12-15 (v1.3)</span>
           </div>
         </div>
       </div>
@@ -1496,7 +1632,7 @@
 
     <footer class="bottom-bar">
       <div id="status-pill" class="paper-panel status-pill">
-        <span><span id="hud-mode-prefix">模式：</span><strong id="hud-view-mode">立體模式（45度漫畫視角）</strong></span>
+        <span><span id="hud-mode-prefix">模式：</span><strong id="hud-view-mode">立體模式（45度黏土動畫視角）</strong></span>
         <span>｜</span>
         <span id="hud-controls-hint">電腦：左鍵旋轉・右鍵平移・滾輪縮放 ｜ 手機：單指旋轉・雙指平移與縮放</span>
         <button id="btn-close-status" class="status-close-btn" type="button" title="隱藏底部模式提示列（可於設定重新開啟）" aria-label="隱藏底部模式提示列">✕</button>
@@ -3497,33 +3633,97 @@ const CAMERA_PRESETS = {
 const __papercraft = (() => {
 
 /**
- * 彰化縣二水鄉・3D 可愛漫畫賽璐璐風格核心引擎（Cute Comic / Anime Storybook Map）
+ * 彰化縣二水鄉・3D 可愛卡通黏土動畫風格核心引擎（Cute Cartoon Claymation Diorama）
  *
  * 核心原則：
- * 1. 明亮賽璐璐色階（3-Step Cel-Shading MeshToonMaterial）：清爽飽滿的日系旅遊漫畫光影分層
- * 2. 俐落漫畫墨線輪廓（Crisp Ink Outline #2b3445）：每個建築、列車與地形都有手繪漫畫邊線
- * 3. 蓬鬆立體 Q 版卡通樹冠（Fluffy 3D Cloud-Cluster Trees）：告別扁平紙片，改採立體圓潤棉花糖樹冠
- * 4. 柔和圓潤漫畫綠丘（Rolling Comic Hills）：明快翠綠八卦山丘與鮮亮草地
- * 5. Q 彈可愛彈跳進場（Cartoon Pop-Bounce Spring）：取代立體書摺紙翻頁，改以 Q 彈伸縮登場
+ * 1. 手捏軟陶黏土材質（MeshStandardMaterial + 程序化指紋揉捏凹凸貼圖）：溫潤霧面絲緞光澤、零冷硬黑線
+ * 2. 迷你定格動畫棚拍柔光（Studio Softbox EnvMap + 暖色邊緣逆光）：圓潤柔和陰影與立體黏土邊緣高光
+ * 3. 手捏微不規則 Q 彈黏土樹冠（Hand-Sculpted Clay Puff Trees）：渾圓飽滿、帶細微手工揉捏起伏
+ * 4. 柔和圓潤黏土八卦山丘（Molded Clay Hills）：奶油草綠漸層與細膩手抹黏土肌理
+ * 5. 定格逐格動畫韻律（12fps Claymation Cadence）：公仔與小動物俏皮搖擺彈跳，鏡頭維持 60fps 絲滑操作
  */
 
-let sharedToonGradient = null;
+let sharedClayBumpMap = null;
+let sharedClayMountainBump = null;
 
-function getToonGradientMap() {
-  if (sharedToonGradient) return sharedToonGradient;
-  // 3 階清爽漫畫賽璐璐明暗階（陰影不死黑、中調清亮、高光燦爛）
-  const data = new Uint8Array([
-    158, 158, 168, 255,
-    218, 218, 222, 255,
-    255, 255, 252, 255,
-  ]);
-  const tex = new THREE.DataTexture(data, 3, 1, THREE.RGBAFormat);
-  tex.minFilter = THREE.NearestFilter;
-  tex.magFilter = THREE.NearestFilter;
-  tex.generateMipmaps = false;
+function createProceduralClayBump(repeatX = 2, repeatY = 2) {
+  const size = 256;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  const rng = makeRng(314159);
+
+  // 中性灰黏土基底
+  ctx.fillStyle = '#808080';
+  ctx.fillRect(0, 0, size, size);
+
+  // 1. 明顯柔和的手揉壓痕與凹陷塊面（無縫平鋪，強化手作軟陶立體感）
+  for (let i = 0; i < 54; i++) {
+    const x = rng() * size;
+    const y = rng() * size;
+    const r = 14 + rng() * 32;
+    const bright = rng() > 0.48 ? 218 : 42;
+    for (let ox = -size; ox <= size; ox += size) {
+      for (let oy = -size; oy <= size; oy += size) {
+        const g = ctx.createRadialGradient(x + ox, y + oy, 1, x + ox, y + oy, r);
+        g.addColorStop(0, `rgba(${bright},${bright},${bright},0.34)`);
+        g.addColorStop(0.65, `rgba(${bright},${bright},${bright},0.12)`);
+        g.addColorStop(1, 'rgba(128,128,128,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(x + ox, y + oy, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+
+  // 2. 清晰溫潤的手工指紋弧線（讓黏土近看散發濃厚手捏溫度）
+  ctx.lineWidth = 1.8;
+  for (let p = 0; p < 18; p++) {
+    const cx = rng() * size;
+    const cy = rng() * size;
+    const startA = rng() * Math.PI * 2;
+    const sweep = 0.85 + rng() * 1.25;
+    for (let ring = 4; ring <= 25; ring += 3.4) {
+      ctx.strokeStyle = ring % 2 < 1 ? 'rgba(210,210,210,0.22)' : 'rgba(54,54,54,0.22)';
+      ctx.beginPath();
+      ctx.arc(cx, cy, ring, startA, startA + sweep);
+      ctx.stroke();
+    }
+  }
+
+  // 3. 軟陶微氣孔與手捏小顆粒
+  for (let d = 0; d < 360; d++) {
+    const dx = rng() * size;
+    const dy = rng() * size;
+    const dr = 0.8 + rng() * 1.6;
+    ctx.fillStyle = rng() > 0.5 ? 'rgba(204,204,204,0.22)' : 'rgba(58,58,58,0.22)';
+    ctx.beginPath();
+    ctx.arc(dx, dy, dr, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(repeatX, repeatY);
   tex.needsUpdate = true;
-  sharedToonGradient = tex;
   return tex;
+}
+
+function getClayBumpMap() {
+  if (!sharedClayBumpMap) {
+    sharedClayBumpMap = createProceduralClayBump(2, 2);
+  }
+  return sharedClayBumpMap;
+}
+
+function getClayMountainBumpMap() {
+  if (!sharedClayMountainBump) {
+    sharedClayMountainBump = createProceduralClayBump(20, 14);
+  }
+  return sharedClayMountainBump;
 }
 
 // 可重現偽亂數產生器（Mulberry32）
@@ -3539,23 +3739,29 @@ function makeRng(seed = 1) {
 }
 
 /**
- * 初始化可愛漫畫賽璐璐漸層貼圖（不再使用泛黃卡紙纖維與紙面凹凸）
+ * 初始化可愛卡通黏土動畫凹凸貼圖（全場景共用，零冷硬紙張雜訊）
  */
 function createPaperTextures() {
+  const clayBump = getClayBumpMap();
   return {
     grainMap: null,
-    bumpMap: null,
-    toonGradient: getToonGradientMap(),
+    bumpMap: clayBump,
+    clayBump,
   };
 }
 
 /**
- * 建立可愛漫畫賽璐璐材質（MeshToonMaterial，色彩清澈明亮無紙雕咖啡影）
+ * 建立可愛卡通軟陶黏土材質（MeshStandardMaterial，霧面絲緞光澤＋手揉指紋微凹凸）
  */
 function createPaperMaterial(
   color,
   {
     map = null,
+    bumpMap = undefined,
+    bumpScale = undefined,
+    roughness = undefined,
+    metalness = undefined,
+    clayWater = false,
     side = THREE.FrontSide,
     transparent = false,
     opacity = 1,
@@ -3563,14 +3769,27 @@ function createPaperMaterial(
     depthWrite = true,
     polygonOffset = false,
     polygonOffsetFactor = 0,
+    polygonOffsetUnits = 0,
     emissive = null,
     emissiveIntensity = 0,
   } = {}
 ) {
-  return new THREE.MeshToonMaterial({
+  const isGlazed = clayWater || (transparent && opacity < 0.88 && alphaTest === 0);
+  const resolvedBump = bumpMap === undefined ? getClayBumpMap() : bumpMap;
+  const resolvedBumpScale =
+    bumpScale !== undefined ? bumpScale : map ? 0.032 : isGlazed ? 0.018 : 0.095;
+  const resolvedRoughness =
+    roughness !== undefined ? roughness : isGlazed ? 0.18 : map ? 0.76 : 0.58;
+  const resolvedMetalness =
+    metalness !== undefined ? metalness : isGlazed ? 0.05 : 0.02;
+
+  return new THREE.MeshStandardMaterial({
     color,
     map: map || null,
-    gradientMap: getToonGradientMap(),
+    bumpMap: resolvedBump,
+    bumpScale: resolvedBumpScale,
+    roughness: resolvedRoughness,
+    metalness: resolvedMetalness,
     side,
     transparent,
     opacity,
@@ -3578,40 +3797,57 @@ function createPaperMaterial(
     depthWrite,
     polygonOffset,
     polygonOffsetFactor,
+    polygonOffsetUnits,
     emissive: emissive ? new THREE.Color(emissive) : new THREE.Color(0x000000),
     emissiveIntensity,
   });
 }
 
 /**
- * 為可愛漫畫立體模型加上俐落的深藍灰漫畫墨線輪廓
+ * 黏土動畫風格移除銳利黑色漫畫邊線，改以柔和棚拍光影與圓潤立體輪廓呈現手作質感
  */
-function addPaperEdges(mesh, thresholdAngle = 22, color = '#2b3445', opacity = 0.72) {
-  const edges = new THREE.EdgesGeometry(mesh.geometry, thresholdAngle);
-  const line = new THREE.LineSegments(
-    edges,
-    new THREE.LineBasicMaterial({ color, transparent: true, opacity })
-  );
-  mesh.add(line);
-  return line;
+function addPaperEdges() {
+  return null;
 }
 
 /**
- * 建立「蓬鬆 3D 可愛漫畫立體樹」（圓潤棉花糖球狀樹冠＋多層卡通松柏，告別十字紙片）
- * kind: 'cherry' (粉紅花旗木) | 'golden' (黃花風鈴木) | 'green' (翠綠漫畫樹) | 'pine' (可愛松柏)
+ * 替球體／圓錐加上極細微手捏黏土有機起伏（避免過度機械完美的幾何感）
+ */
+function sculptClayGeometry(geo, amp = 0.045, freq = 5.2) {
+  const pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i);
+    const y = pos.getY(i);
+    const z = pos.getZ(i);
+    const wobble =
+      1 +
+      amp *
+        (Math.sin(x * freq + y * (freq * 0.85)) * 0.55 +
+          Math.cos(z * freq - y * (freq * 0.7)) * 0.45);
+    pos.setXYZ(i, x * wobble, y * (1 + (wobble - 1) * 0.7), z * wobble);
+  }
+  geo.computeVertexNormals();
+  return geo;
+}
+
+/**
+ * 建立「手捏蓬鬆 3D 可愛黏土樹」（渾圓微不規則軟陶球樹冠＋可愛圓頂黏土松柏）
+ * kind: 'cherry' (粉紅花旗木) | 'golden' (黃花風鈴木) | 'green' (翠綠黏土樹) | 'pine' (可愛黏土松柏)
  */
 const comicTreeMatCache = new Map();
 const sharedTreeGeos = {
-  trunk: new THREE.CylinderGeometry(0.085, 0.145, 0.42, 7),
-  puff: new THREE.SphereGeometry(0.28, 10, 8),
-  pine1: new THREE.ConeGeometry(0.38, 0.46, 8),
-  pine2: new THREE.ConeGeometry(0.3, 0.42, 8),
-  pine3: new THREE.ConeGeometry(0.21, 0.36, 8),
+  trunk: sculptClayGeometry(new THREE.CylinderGeometry(0.11, 0.185, 0.43, 12), 0.05, 7.2),
+  puff: sculptClayGeometry(new THREE.SphereGeometry(0.305, 16, 12), 0.072, 6.2),
+  pine1: sculptClayGeometry(new THREE.ConeGeometry(0.42, 0.46, 14), 0.055, 6.0),
+  pine2: sculptClayGeometry(new THREE.ConeGeometry(0.34, 0.42, 14), 0.055, 6.2),
+  pine3: sculptClayGeometry(new THREE.ConeGeometry(0.24, 0.36, 14), 0.055, 6.4),
+  pineTopBead: new THREE.SphereGeometry(0.088, 10, 8),
+  blossomDot: new THREE.SphereGeometry(0.052, 8, 6),
 };
 
 function getComicTreeMat(color) {
   if (!comicTreeMatCache.has(color)) {
-    comicTreeMatCache.set(color, createPaperMaterial(color));
+    comicTreeMatCache.set(color, createPaperMaterial(color, { roughness: 0.58, bumpScale: 0.11 }));
   }
   return comicTreeMatCache.get(color);
 }
@@ -3620,9 +3856,9 @@ function createCrossPaperTree(kind, height, variant = 0) {
   const group = new THREE.Group();
   const s = height;
 
-  // 1. 可愛暖棕色小樹幹
-  const trunk = new THREE.Mesh(sharedTreeGeos.trunk, getComicTreeMat('#8f5e3e'));
-  trunk.scale.set(s * 0.78, s, s * 0.78);
+  // 1. 渾圓手捏暖可可黏土樹幹
+  const trunk = new THREE.Mesh(sharedTreeGeos.trunk, getComicTreeMat('#9e6b47'));
+  trunk.scale.set(s * 0.82, s, s * 0.82);
   trunk.position.y = s * 0.21;
   trunk.castShadow = true;
   trunk.receiveShadow = true;
@@ -3630,63 +3866,85 @@ function createCrossPaperTree(kind, height, variant = 0) {
 
   if (kind === 'pine') {
     const pinePalettes = [
-      ['#36a368', '#46b877', '#5dcf8b'],
-      ['#2e945f', '#3ea86e', '#52bf80'],
-      ['#3fa86a', '#52be7a', '#6ad48f'],
+      ['#48ab72', '#5cc283', '#74d697'],
+      ['#3e9d68', '#52b57a', '#69ca8d'],
+      ['#52b274', '#66c786', '#7fda9b'],
     ];
     const cols = pinePalettes[variant % 3];
     const c1 = new THREE.Mesh(sharedTreeGeos.pine1, getComicTreeMat(cols[0]));
     c1.scale.setScalar(s);
     c1.position.y = s * 0.48;
     c1.castShadow = true;
+    c1.receiveShadow = true;
 
     const c2 = new THREE.Mesh(sharedTreeGeos.pine2, getComicTreeMat(cols[1]));
     c2.scale.setScalar(s);
     c2.position.y = s * 0.71;
     c2.castShadow = true;
+    c2.receiveShadow = true;
 
     const c3 = new THREE.Mesh(sharedTreeGeos.pine3, getComicTreeMat(cols[2]));
     c3.scale.setScalar(s);
     c3.position.y = s * 0.91;
     c3.castShadow = true;
+    c3.receiveShadow = true;
 
-    group.add(c1, c2, c3);
+    const bead = new THREE.Mesh(sharedTreeGeos.pineTopBead, getComicTreeMat(cols[2]));
+    bead.scale.setScalar(s);
+    bead.position.y = s * 1.07;
+
+    group.add(c1, c2, c3, bead);
     return group;
   }
 
-  // 2. 蓬鬆漫畫棉花糖雲朵樹冠（花旗木粉、風鈴木金黃、清爽翠綠）
+  // 2. 手捏棉花糖軟陶黏土球樹冠（草莓奶昔粉花旗木、奶油黃風鈴木、抹茶開心果綠）
   const palettes = {
     cherry: [
-      ['#ff94b8', '#ffb3cc', '#ff7aa8', '#ffd4e3'],
-      ['#ff9ec0', '#ffc0d6', '#f77fa9', '#ffe0eb'],
-      ['#fb8cb4', '#ffacc8', '#ff99bc', '#ffd1e0'],
+      ['#ff9ebe', '#ffbad2', '#f786ae', '#ffd8e6'],
+      ['#ffa8c6', '#ffc6da', '#f28bb0', '#ffe3ed'],
+      ['#fb94b9', '#ffb3ce', '#ffa0c1', '#ffd6e4'],
     ],
     golden: [
-      ['#ffd43b', '#ffe066', '#f5b82e', '#ffec99'],
-      ['#ffcf33', '#ffe570', '#f0b429', '#fff0a6'],
-      ['#f7c936', '#ffdb5c', '#eba923', '#ffea8a'],
+      ['#ffd954', '#ffe57a', '#f5c042', '#fff0ab'],
+      ['#ffd447', '#ffe885', '#f0ba3c', '#fff3b8'],
+      ['#f7ce4a', '#ffe070', '#ebb136', '#ffefa0'],
     ],
     green: [
-      ['#5ed16c', '#7ce07f', '#47ba5c', '#98eb92'],
-      ['#52c768', '#70da7a', '#3fb058', '#8ee38c'],
-      ['#68d66e', '#86e682', '#52bd60', '#a3f099'],
+      ['#6dd478', '#8ae38b', '#55be67', '#a6ef9e'],
+      ['#60cb73', '#7ede86', '#4cb462', '#99e895'],
+      ['#75d97b', '#92e88e', '#5fc26b', '#b0f3a6'],
     ],
   };
   const cols = (palettes[kind] || palettes.green)[variant % 3];
 
   const puffSpecs = [
-    [0, 0.72, 0, 1.18, 0.96, 1.18, cols[0]],
-    [-0.17, 0.63, 0.13, 0.88, 0.78, 0.88, cols[1]],
-    [0.18, 0.62, -0.11, 0.86, 0.76, 0.86, cols[2]],
-    [0.06, 0.82, 0.11, 0.72, 0.68, 0.72, cols[3]],
+    [0, 0.72, 0, 1.2, 0.94, 1.2, cols[0]],
+    [-0.17, 0.63, 0.13, 0.9, 0.78, 0.9, cols[1]],
+    [0.18, 0.62, -0.11, 0.88, 0.76, 0.88, cols[2]],
+    [0.06, 0.82, 0.11, 0.74, 0.68, 0.74, cols[3]],
   ];
-  puffSpecs.forEach(([px, py, pz, sx, sy, sz, col]) => {
+  puffSpecs.forEach(([px, py, pz, sx, sy, sz, col], idx) => {
     const puff = new THREE.Mesh(sharedTreeGeos.puff, getComicTreeMat(col));
     puff.scale.set(s * sx, s * sy, s * sz);
     puff.position.set(px * s, py * s, pz * s);
+    puff.rotation.set(idx * 0.8, variant * 1.1 + idx, idx * 0.5);
     puff.castShadow = true;
     puff.receiveShadow = true;
     group.add(puff);
+  });
+
+  // 可愛小黏土果實／花苞圓珠點綴，增添軟陶童趣感
+  const dotCol = kind === 'cherry' ? '#fff0f6' : kind === 'golden' ? '#fff7bd' : variant % 2 === 0 ? '#ff99b6' : '#ffe066';
+  const dotMat = getComicTreeMat(dotCol);
+  [
+    [-0.18, 0.84, 0.21],
+    [0.2, 0.76, 0.14],
+    [0.02, 0.98, -0.06],
+  ].forEach(([dx, dy, dz]) => {
+    const dot = new THREE.Mesh(sharedTreeGeos.blossomDot, dotMat);
+    dot.scale.setScalar(s);
+    dot.position.set(dx * s, dy * s, dz * s);
+    group.add(dot);
   });
 
   return group;
@@ -3822,11 +4080,11 @@ function createPaperMountainRange(worldPoints) {
 
   const pos = geo.attributes.position;
   const colors = new Float32Array(pos.count * 3);
-  const cPlain = new THREE.Color('#a8e88c');  // 銜接車站後平地的柔亮草坡綠
-  const cFoot = new THREE.Color('#8be072');   // 山麓緩坡明亮春草綠
-  const cMid = new THREE.Color('#5ecd6b');    // 山腰飽和漫畫翠綠
-  const cHigh = new THREE.Color('#3ca85c');   // 高嶺濃郁森林綠
-  const cPeak = new THREE.Color('#7de07a');   // 陽光峰頂柔亮綠
+  const cPlain = new THREE.Color('#97cf6e');  // 銜接平原的濃郁抹茶草綠黏土
+  const cFoot = new THREE.Color('#7bc25c');   // 山麓緩坡溫潤草綠黏土
+  const cMid = new THREE.Color('#54aa56');    // 山腰飽和森綠黏土
+  const cHigh = new THREE.Color('#398849');   // 高嶺濃郁森林黏土綠
+  const cPeak = new THREE.Color('#73c46c');   // 陽光峰頂暖翠綠黏土
   const tmpCol = new THREE.Color();
 
   const cx = (minX + maxX) * 0.5;
@@ -3859,10 +4117,13 @@ function createPaperMountainRange(worldPoints) {
   geo.computeBoundingBox();
   geo.computeBoundingSphere();
 
-  const mat = new THREE.MeshToonMaterial({
+  const mat = new THREE.MeshStandardMaterial({
     color: '#ffffff',
     vertexColors: true,
-    gradientMap: getToonGradientMap(),
+    bumpMap: getClayMountainBumpMap(),
+    bumpScale: 0.24,
+    roughness: 0.72,
+    metalness: 0.015,
     side: THREE.DoubleSide,
   });
 
@@ -8094,7 +8355,7 @@ const UI_TEXT = {
     brandTitle: '彰化縣二水鄉觀光地圖',
     brandMeta: '二水漫遊指南｜精選 62 處在地景點、美食與便利商店・點擊地標直連 Google 地圖',
     creditPrefix: '製作人 涂榮宗 · ',
-    creditSuffix: ' ｜ 更新：2026-12-08 (v1.2)',
+    creditSuffix: ' ｜ 更新：2026-12-15 (v1.3)',
     btnFlat: '🗺️ 平面',
     btnFlatTitle: '切換為清爽平面地圖模式（關閉特效與動畫）',
     btn3d: '🧊 立體',
@@ -8103,12 +8364,16 @@ const UI_TEXT = {
     btnOriginTitle: '以二水火車站為中心',
     btnYuanquan: '🚉 源泉站',
     btnYuanquanTitle: '以源泉火車站為中心',
+    btnTimeTitle: '點擊切換：白天／黃昏／夜晚 黏土光影',
+    timeLabels: { day: '☀️ 白天', sunset: '🌇 黃昏', night: '🌙 夜晚' },
+    settingsTimeLabel: '日夜光影時段',
     btnSettings: '⚙️ 設定',
     btnSettingsTitle: '開啟語系、自動導覽、標籤與顯示設定',
     settingsTitle: '⚙️ 地圖設定',
     settingsLang: '顯示語系',
     settingsTourLabel: '自動巡禮導覽',
     settingsStatusLabel: '底部模式提示列',
+    settingsGithubLabel: 'GitHub 專案',
     statusShown: '👁️ 顯示中',
     statusHidden: '🙈 已隱藏',
     btnAutoTour: '🎬 自動導覽',
@@ -8141,7 +8406,7 @@ const UI_TEXT = {
     btnGmaps: '📍 開啟 Google 地圖地標 ↗',
     openGmapsTitle: (name) => `在 Google 地圖開啟「${name}」`,
     hudModePrefix: '模式：',
-    mode3dDefault: '立體模式（45度漫畫視角）',
+    mode3dDefault: '立體模式（45度黏土動畫視角）',
     mode3dTop: '立體模式（俯視視角）',
     mode3dFree: (deg) => `立體模式（自由視角 ${deg}°）`,
     mode2d: '平面模式（無特效動畫）',
@@ -8155,21 +8420,25 @@ const UI_TEXT = {
     brandTitle: 'Ershui Township Travel Map',
     brandMeta: '62 curated local sights, eats & stores · Tap any landmark for Google Maps',
     creditPrefix: 'Created by Tu Jung-Tsung · ',
-    creditSuffix: ' | Updated: 2026-12-08 (v1.2)',
+    creditSuffix: ' | Updated: 2026-12-15 (v1.3)',
     btnFlat: '🗺️ 2D',
     btnFlatTitle: 'Switch to clean 2D flat map (no animations)',
     btn3d: '🧊 3D',
-    btn3dTitle: 'Switch to interactive 3D comic diorama view',
+    btn3dTitle: 'Switch to interactive 3D claymation diorama view',
     btnOrigin: '🎯 Ershui',
     btnOriginTitle: 'Center on Ershui Railway Station',
     btnYuanquan: '🚉 Yuanquan',
     btnYuanquanTitle: 'Center on Yuanquan Railway Station',
+    btnTimeTitle: 'Cycle Claymation lighting: Day / Sunset / Night',
+    timeLabels: { day: '☀️ Day', sunset: '🌇 Sunset', night: '🌙 Night' },
+    settingsTimeLabel: 'Lighting Mood',
     btnSettings: '⚙️ Settings',
     btnSettingsTitle: 'Open language, tour, label & display settings',
     settingsTitle: '⚙️ Map Settings',
     settingsLang: 'Language',
     settingsTourLabel: 'Auto Tour',
     settingsStatusLabel: 'Bottom Status Bar',
+    settingsGithubLabel: 'GitHub Repo',
     statusShown: '👁️ Visible',
     statusHidden: '🙈 Hidden',
     btnAutoTour: '🎬 Auto Tour',
@@ -8202,7 +8471,7 @@ const UI_TEXT = {
     btnGmaps: '📍 Open in Google Maps ↗',
     openGmapsTitle: (name) => `Open "${name}" in Google Maps`,
     hudModePrefix: 'Mode: ',
-    mode3dDefault: '3D Mode (45° Comic View)',
+    mode3dDefault: '3D Mode (45° Claymation View)',
     mode3dTop: '3D Mode (Top-Down)',
     mode3dFree: (deg) => `3D Mode (Free Angle ${deg}°)`,
     mode2d: '2D Flat Map (Static)',
@@ -8216,21 +8485,25 @@ const UI_TEXT = {
     brandTitle: '彰化県二水郷 観光マップ',
     brandMeta: '厳選62スポット・グルメ・コンビニ｜ピンをクリックでGoogleマップ連携',
     creditPrefix: '制作：涂榮宗 · ',
-    creditSuffix: ' ｜ 更新：2026-12-08 (v1.2)',
+    creditSuffix: ' ｜ 更新：2026-12-15 (v1.3)',
     btnFlat: '🗺️ 平面',
     btnFlatTitle: 'シンプルな2D平面マップに切替（アニメーション停止）',
     btn3d: '🧊 立体',
-    btn3dTitle: '3Dコミック立体マップに切替',
+    btn3dTitle: '3Dクレイアニメ立体マップに切替',
     btnOrigin: '🎯 二水駅',
     btnOriginTitle: '二水駅を中心に表示',
     btnYuanquan: '🚉 源泉駅',
     btnYuanquanTitle: '源泉駅を中心に表示',
+    btnTimeTitle: '昼・夕方・夜のクレイ照明を切替',
+    timeLabels: { day: '☀️ 昼間', sunset: '🌇 夕方', night: '🌙 夜景' },
+    settingsTimeLabel: '時間帯ライト',
     btnSettings: '⚙️ 設定',
     btnSettingsTitle: '言語・自動ツアー・ラベル・表示設定を開く',
     settingsTitle: '⚙️ マップ設定',
     settingsLang: '表示言語',
     settingsTourLabel: '自動ガイドツアー',
     settingsStatusLabel: '下部ステータスバー',
+    settingsGithubLabel: 'GitHub プロジェクト',
     statusShown: '👁️ 表示中',
     statusHidden: '🙈 非表示',
     btnAutoTour: '🎬 自動ツアー',
@@ -8263,7 +8536,7 @@ const UI_TEXT = {
     btnGmaps: '📍 Google マップで開く ↗',
     openGmapsTitle: (name) => `Googleマップで「${name}」を開く`,
     hudModePrefix: 'モード：',
-    mode3dDefault: '立体モード（45°コミック視点）',
+    mode3dDefault: '立体モード（45°クレイアニメ視点）',
     mode3dTop: '立体モード（俯瞰視点）',
     mode3dFree: (deg) => `立体モード（自由視点 ${deg}°）`,
     mode2d: '平面モード（静止表示）',
@@ -8277,21 +8550,25 @@ const UI_TEXT = {
     brandTitle: '장화현 얼수이향 관광지도',
     brandMeta: '엄선 62곳 명소·맛집·편의점｜마커 클릭 시 Google 지도 바로 연결',
     creditPrefix: '제작: 투룽쭝(涂榮宗) · ',
-    creditSuffix: ' ｜ 업데이트: 2026-12-08 (v1.2)',
+    creditSuffix: ' ｜ 업데이트: 2026-12-15 (v1.3)',
     btnFlat: '🗺️ 평면',
     btnFlatTitle: '깔끔한 2D 평면 지도로 전환 (애니메이션 끄기)',
     btn3d: '🧊 입체',
-    btn3dTitle: '3D 카툰 입체 지도로 전환',
+    btn3dTitle: '3D 클레이 애니메이션 입체 지도로 전환',
     btnOrigin: '🎯 얼수이역',
     btnOriginTitle: '얼수이 기차역 중심으로 이동',
     btnYuanquan: '🚉 위안취안역',
     btnYuanquanTitle: '위안취안 기차역 중심으로 이동',
+    btnTimeTitle: '낮 / 노을 / 밤 클레이 조명 전환',
+    timeLabels: { day: '☀️ 낮', sunset: '🌇 노을', night: '🌙 밤' },
+    settingsTimeLabel: '조명 시간대',
     btnSettings: '⚙️ 설정',
     btnSettingsTitle: '언어, 자동 투어, 라벨 및 표시 설정 열기',
     settingsTitle: '⚙️ 지도 설정',
     settingsLang: '언어 선택',
     settingsTourLabel: '자동 가이드 투어',
     settingsStatusLabel: '하단 상태 표시줄',
+    settingsGithubLabel: 'GitHub 저장소',
     statusShown: '👁️ 표시 중',
     statusHidden: '🙈 숨김',
     btnAutoTour: '🎬 자동 투어',
@@ -8324,7 +8601,7 @@ const UI_TEXT = {
     btnGmaps: '📍 Google 지도에서 열기 ↗',
     openGmapsTitle: (name) => `Google 지도에서 "${name}" 열기`,
     hudModePrefix: '모드: ',
-    mode3dDefault: '입체 모드 (45° 카툰 시점)',
+    mode3dDefault: '입체 모드 (45° 클레이 애니 시점)',
     mode3dTop: '입체 모드 (수직 부감)',
     mode3dFree: (deg) => `입체 모드 (자유 시점 ${deg}°)`,
     mode2d: '평면 모드 (정적 지도)',
@@ -8720,16 +8997,16 @@ let currentLang = 'zh';
 const tUI = () => UI_TEXT[currentLang] || UI_TEXT.zh;
 
 // ============================================================================
-// 1. 可愛漫畫賽璐璐場景、微縮長焦相機、清爽軟陰影與晴朗日光系統
+// 1. 可愛卡通黏土動畫場景、迷你棚拍柔光系統、暖色邊緣逆光與奶油軟陰影
 // ============================================================================
 const container = document.getElementById('canvas-container');
 const labelsLayer = document.getElementById('labels-layer');
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color('#bce6ff');
-scene.fog = new THREE.Fog('#d8f2ff', 210, 490);
+scene.background = new THREE.Color('#9ad0f5');
+scene.fog = new THREE.Fog('#cbe8fc', 220, 520);
 
-// 參考 xikhar/papercraft 微縮鏡頭（較窄 FOV 36° 減少透視變形，強化桌上微縮紙模型質感）
+// 參考定格動畫微縮攝影棚鏡頭（較窄 FOV 36° 減少透視變形，強化桌上微縮黏土世界質感）
 const camera = new THREE.PerspectiveCamera(
   36,
   window.innerWidth / window.innerHeight,
@@ -8751,10 +9028,43 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 0.94;
+renderer.toneMappingExposure = 0.82;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.domElement.style.touchAction = 'none';
 container.appendChild(renderer.domElement);
+
+// 建立虛擬迷你攝影棚柔光箱環境貼圖（PMREM），讓每一顆圓潤黏土模型自然映出溫潤絲緞光！
+(function initClayStudioEnvironment() {
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const envScene = new THREE.Scene();
+  envScene.background = new THREE.Color('#dceeff');
+
+  const panelGeo = new THREE.PlaneGeometry(18, 18);
+  const topBox = new THREE.Mesh(panelGeo, new THREE.MeshBasicMaterial({ color: '#fff3de', side: THREE.DoubleSide }));
+  topBox.position.set(0, 12, 0);
+  topBox.rotation.x = Math.PI / 2;
+
+  const sideWarm = new THREE.Mesh(panelGeo, new THREE.MeshBasicMaterial({ color: '#ffd9b5', side: THREE.DoubleSide }));
+  sideWarm.position.set(-14, 5, -6);
+  sideWarm.lookAt(0, 0, 0);
+
+  const sideCool = new THREE.Mesh(panelGeo, new THREE.MeshBasicMaterial({ color: '#b8dfff', side: THREE.DoubleSide }));
+  sideCool.position.set(14, 5, 10);
+  sideCool.lookAt(0, 0, 0);
+
+  const floorBounce = new THREE.Mesh(
+    new THREE.PlaneGeometry(32, 32),
+    new THREE.MeshBasicMaterial({ color: '#8cc26d', side: THREE.DoubleSide })
+  );
+  floorBounce.position.set(0, -10, 0);
+  floorBounce.rotation.x = -Math.PI / 2;
+
+  envScene.add(topBox, sideWarm, sideCool, floorBounce);
+  const envRT = pmrem.fromScene(envScene, 0.04);
+  scene.environment = envRT.texture;
+  if ('environmentIntensity' in scene) scene.environmentIntensity = 0.34;
+  pmrem.dispose();
+})();
 
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
@@ -8781,8 +9091,8 @@ controls.target.set(
 );
 controls.update();
 
-// 晴朗可愛漫畫日光（清爽亮白陽光＋天空藍／春草綠環境補光，告別泛黃紙雕影）
-const keyLight = new THREE.DirectionalLight('#fff8e6', 2.05);
+// 迷你定格動畫攝影棚柔光（均衡不曝光、立體層次分明＋支援白天／黃昏／夜晚三段切換！）
+const keyLight = new THREE.DirectionalLight('#ffe8c4', 1.55);
 keyLight.position.set(-105, 112, -12);
 keyLight.target.position.set(16, 0, 8);
 keyLight.castShadow = true;
@@ -8794,16 +9104,225 @@ keyLight.shadow.camera.bottom = -115;
 keyLight.shadow.camera.near = 20;
 keyLight.shadow.camera.far = 360;
 keyLight.shadow.bias = -0.00045;
-keyLight.shadow.normalBias = 0.04;
-keyLight.shadow.radius = 2.2;
+keyLight.shadow.normalBias = 0.045;
+keyLight.shadow.radius = 3.6;
 scene.add(keyLight, keyLight.target);
 
-const fillLight = new THREE.DirectionalLight('#dcf2ff', 0.72);
+const fillLight = new THREE.DirectionalLight('#b5ddff', 0.42);
 fillLight.position.set(-55, 65, 118);
 scene.add(fillLight);
 
-const hemiLight = new THREE.HemisphereLight('#e6f6ff', '#8cd98e', 0.92);
+// 黏土公仔經典暖色邊緣逆光（Rim Light），讓圓潤屋頂與樹冠邊緣浮現手作軟陶輪廓光
+const rimLight = new THREE.DirectionalLight('#ffcfa0', 0.52);
+rimLight.position.set(110, 56, 78);
+scene.add(rimLight);
+
+const hemiLight = new THREE.HemisphereLight('#e6f4ff', '#76a85c', 0.5);
 scene.add(hemiLight);
+
+// 黃昏／夜晚溫馨微光特效層（暖黃聚落小燈、飄浮螢火蟲光球、軟陶彎月與圓圓星珠）
+const nightAtmosphereGroup = new THREE.Group();
+nightAtmosphereGroup.visible = false;
+scene.add(nightAtmosphereGroup);
+
+const nightVillageLights = [];
+const nightFireflies = [];
+const nightSkyStars = [];
+let clayMoonGroup = null;
+
+(function buildNightClayAtmosphere() {
+  // 1. 四處核心聚落暖橘燈火點光源（二水車站老街、安德宮市場、源泉林先生廟、松柏嶺受天宮）
+  const warmAnchors = [
+    { lat: 23.8124, lng: 120.6176, y: 6.5, dist: 38, color: '#ffbd66' },
+    { lat: 23.8098, lng: 120.6156, y: 6.0, dist: 34, color: '#ffb559' },
+    { lat: 23.7995, lng: 120.6458, y: 6.5, dist: 36, color: '#ffbe6e' },
+    { lat: 23.8316, lng: 120.6295, y: 18.5, dist: 42, color: '#ffbe70' },
+  ];
+  warmAnchors.forEach((a) => {
+    const p = latLngToWorld(a.lat, a.lng);
+    const pl = new THREE.PointLight(a.color, 0, a.dist, 1.35);
+    pl.position.set(p.x, a.y, p.z);
+    nightAtmosphereGroup.add(pl);
+    nightVillageLights.push(pl);
+  });
+
+  // 2. 散落老街、田野、八堡圳與花旗木步道的可愛微光螢火蟲／小燈籠黏土球
+  const rng = makeRng(20261215);
+  const orbGeo = new THREE.SphereGeometry(0.16, 10, 8);
+  const orbMatWarm = new THREE.MeshBasicMaterial({ color: '#ffe58f' });
+  const orbMatPeach = new THREE.MeshBasicMaterial({ color: '#ffbe7a' });
+  const fireflyZones = [
+    [23.8125, 120.6172, 10, 0.0028], // 車站老街
+    [23.8095, 120.6225, 8, 0.0026],  // 水之心公園
+    [23.7997, 120.6460, 12, 0.0045], // 源泉八堡圳
+    [23.7997, 120.6525, 10, 0.0035], // 花旗木步道
+    [23.8185, 120.6122, 6, 0.0028],  // 董坐石硯周邊
+  ];
+  fireflyZones.forEach(([lat0, lng0, count, spread], zi) => {
+    for (let i = 0; i < count; i++) {
+      const wp = latLngToWorld(lat0 + (rng() - 0.5) * spread, lng0 + (rng() - 0.5) * spread);
+      const mesh = new THREE.Mesh(orbGeo, (i + zi) % 3 === 0 ? orbMatPeach : orbMatWarm);
+      const baseY = 0.7 + rng() * 1.9;
+      mesh.scale.setScalar(0.65 + rng() * 0.75);
+      mesh.position.set(wp.x, baseY, wp.z);
+      nightAtmosphereGroup.add(mesh);
+      nightFireflies.push({
+        mesh,
+        x0: wp.x,
+        y0: baseY,
+        z0: wp.z,
+        phase: rng() * Math.PI * 2,
+        amp: 0.25 + rng() * 0.45,
+      });
+    }
+  });
+
+  // 3. 可愛胖胖奶油黏土彎月＋一閃一閃軟陶圓圓星珠（高掛八卦山夜空）
+  clayMoonGroup = new THREE.Group();
+  clayMoonGroup.position.set(52, 46, -68);
+  const moonMat = createPaperMaterial('#ffe999', {
+    emissive: '#ffd257',
+    emissiveIntensity: 0.65,
+    roughness: 0.55,
+    bumpScale: 0.08,
+  });
+  const moonSphere = new THREE.Mesh(new THREE.SphereGeometry(3.8, 18, 14), moonMat);
+  clayMoonGroup.add(moonSphere);
+  // 可愛月亮臉頰腮紅＋微笑小圓眼
+  const cheekMat = new THREE.MeshBasicMaterial({ color: '#ff9fa8' });
+  const eyeMat = new THREE.MeshBasicMaterial({ color: '#4d3524' });
+  [-1.05, 1.05].forEach((ex) => {
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.32, 8, 8), eyeMat);
+    eye.position.set(ex, 0.35, 3.55);
+    const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.45, 8, 8), cheekMat);
+    cheek.scale.set(1.2, 0.75, 0.5);
+    cheek.position.set(ex * 1.45, -0.35, 3.35);
+    clayMoonGroup.add(eye, cheek);
+  });
+  clayMoonGroup.rotation.y = -Math.PI * 0.22;
+  nightAtmosphereGroup.add(clayMoonGroup);
+
+  const starGeo = new THREE.SphereGeometry(0.42, 8, 6);
+  const starMat = new THREE.MeshBasicMaterial({ color: '#fff3b8' });
+  for (let s = 0; s < 26; s++) {
+    const st = new THREE.Mesh(starGeo, starMat);
+    st.position.set(-40 + rng() * 170, 34 + rng() * 24, -75 - rng() * 18);
+    const sc = 0.5 + rng() * 0.9;
+    st.scale.setScalar(sc);
+    nightAtmosphereGroup.add(st);
+    nightSkyStars.push({ mesh: st, baseScale: sc, phase: rng() * Math.PI * 2 });
+  }
+})();
+
+let currentTimeOfDay = 'day';
+const TIME_OF_DAY_ORDER = ['day', 'sunset', 'night'];
+const TIME_OF_DAY_PRESETS = {
+  day: {
+    sky: '#9ad0f5',
+    fog: '#cbe8fc',
+    exposure: 0.82,
+    envIntensity: 0.34,
+    keyColor: '#ffe8c4',
+    keyIntensity: 1.55,
+    keyPos: [-105, 112, -12],
+    fillColor: '#b5ddff',
+    fillIntensity: 0.42,
+    rimColor: '#ffcfa0',
+    rimIntensity: 0.52,
+    hemiSky: '#e6f4ff',
+    hemiGround: '#76a85c',
+    hemiIntensity: 0.5,
+    villageLightIntensity: 0,
+    showMoon: false,
+    showFireflies: false,
+  },
+  sunset: {
+    sky: '#f2a885',
+    fog: '#fcc6a4',
+    exposure: 0.84,
+    envIntensity: 0.3,
+    keyColor: '#ffa35c',
+    keyIntensity: 1.7,
+    keyPos: [-125, 58, 22],
+    fillColor: '#9b88c9',
+    fillIntensity: 0.42,
+    rimColor: '#ff8e47',
+    rimIntensity: 0.72,
+    hemiSky: '#ffd4a8',
+    hemiGround: '#735a4b',
+    hemiIntensity: 0.48,
+    villageLightIntensity: 18,
+    showMoon: false,
+    showFireflies: true,
+  },
+  night: {
+    sky: '#192440',
+    fog: '#233154',
+    exposure: 0.9,
+    envIntensity: 0.22,
+    keyColor: '#8fb8ff',
+    keyIntensity: 0.82,
+    keyPos: [65, 95, -55],
+    fillColor: '#4c5e99',
+    fillIntensity: 0.38,
+    rimColor: '#80b5ff',
+    rimIntensity: 0.55,
+    hemiSky: '#4e679e',
+    hemiGround: '#1e2b3d',
+    hemiIntensity: 0.38,
+    villageLightIntensity: 48,
+    showMoon: true,
+    showFireflies: true,
+  },
+};
+
+function setTimeOfDay(mode) {
+  currentTimeOfDay = TIME_OF_DAY_PRESETS[mode] ? mode : 'day';
+  const p = TIME_OF_DAY_PRESETS[currentTimeOfDay];
+
+  scene.background.set(p.sky);
+  scene.fog.color.set(p.fog);
+  document.body.style.background = p.sky;
+  renderer.toneMappingExposure = p.exposure;
+  if ('environmentIntensity' in scene) scene.environmentIntensity = p.envIntensity;
+
+  keyLight.color.set(p.keyColor);
+  keyLight.intensity = p.keyIntensity;
+  keyLight.position.set(p.keyPos[0], p.keyPos[1], p.keyPos[2]);
+
+  fillLight.color.set(p.fillColor);
+  fillLight.intensity = p.fillIntensity;
+
+  rimLight.color.set(p.rimColor);
+  rimLight.intensity = p.rimIntensity;
+
+  hemiLight.color.set(p.hemiSky);
+  hemiLight.groundColor.set(p.hemiGround);
+  hemiLight.intensity = p.hemiIntensity;
+
+  nightAtmosphereGroup.visible = p.showFireflies || p.showMoon;
+  if (clayMoonGroup) clayMoonGroup.visible = p.showMoon;
+  nightSkyStars.forEach((st) => {
+    st.mesh.visible = p.showMoon;
+  });
+  nightVillageLights.forEach((pl) => {
+    pl.intensity = p.villageLightIntensity;
+  });
+
+  document.body.classList.remove('theme-day', 'theme-sunset', 'theme-night');
+  document.body.classList.add(`theme-${currentTimeOfDay}`);
+
+  const ui = tUI();
+  const btnTime = document.getElementById('btn-time-mode');
+  if (btnTime) {
+    btnTime.textContent = (ui.timeLabels && ui.timeLabels[currentTimeOfDay]) || '☀️ 白天';
+    btnTime.title = ui.btnTimeTitle || '';
+    btnTime.classList.toggle('is-active', currentTimeOfDay !== 'day');
+  }
+  document.querySelectorAll('.time-pill[data-time]').forEach((el) => {
+    el.classList.toggle('is-active', el.dataset.time === currentTimeOfDay);
+  });
+}
 
 // 程序化美術紙紋理（全場景共享）
 const paperTex = createPaperTextures(renderer);
@@ -8875,7 +9394,8 @@ function createFlatRibbon(
   opacity = 0.98,
   divisions = 120,
   usePaper = true,
-  followCurveY = false
+  followCurveY = false,
+  matExtras = null
 ) {
   const points = curve.getSpacedPoints(divisions);
   const positions = [];
@@ -8915,7 +9435,7 @@ function createFlatRibbon(
     ? createPaperMaterial(color, {
         map: paperTex.grainMap,
         bumpMap: paperTex.bumpMap,
-        bumpScale: 0.018,
+        bumpScale: 0.022,
         side: THREE.DoubleSide,
         transparent: opacity < 1,
         opacity,
@@ -8923,6 +9443,7 @@ function createFlatRibbon(
         polygonOffset: true,
         polygonOffsetFactor: -1,
         polygonOffsetUnits: -1,
+        ...(matExtras || {}),
       })
     : new THREE.MeshBasicMaterial({
         color,
@@ -9402,17 +9923,17 @@ function buildPrintedPaperGround() {
   const ctx = canvas.getContext('2d');
   const rng = makeRng(88412);
 
-  // 基底：清爽明亮的可愛漫畫春日草地（告別泛黃紙張底色）
-  ctx.fillStyle = '#c4eb9b';
+  // 基底：濃郁溫潤的抹茶草綠黏土底色（降低過曝、讓建築、道路與公仔更跳脫！）
+  ctx.fillStyle = '#a4d678';
   ctx.fillRect(0, 0, cw, ch);
 
-  // 可愛柔和的粉彩田野拼布色塊（嫩綠、晴空草綠、淡奶油黃）
+  // 可愛柔和的粉彩田野拼布色塊（抹茶綠、開心果綠、暖奶油麥田）
   const fieldColors = [
-    'rgba(164, 224, 126, 0.5)',
-    'rgba(214, 242, 160, 0.52)',
-    'rgba(148, 214, 120, 0.44)',
-    'rgba(247, 240, 180, 0.48)',
-    'rgba(176, 232, 146, 0.45)',
+    'rgba(138, 198, 102, 0.52)',
+    'rgba(184, 218, 132, 0.5)',
+    'rgba(124, 188, 98, 0.46)',
+    'rgba(232, 218, 154, 0.48)',
+    'rgba(150, 206, 118, 0.46)',
   ];
 
   for (let i = 0; i < 72; i++) {
@@ -9555,17 +10076,29 @@ function buildPrintedPaperGround() {
 
   const groundGeo = new THREE.PlaneGeometry(270, 216);
   groundGeo.rotateX(-Math.PI / 2);
-  const groundMat = createPaperMaterial('#ffffff', { map: groundTex });
+  const groundMat = createPaperMaterial('#ffffff', {
+    map: groundTex,
+    roughness: 0.78,
+    bumpScale: 0.075,
+  });
   const groundMesh = new THREE.Mesh(groundGeo, groundMat);
   groundMesh.position.set(24, -0.02, 10);
   groundMesh.receiveShadow = true;
   scene.add(groundMesh);
 
-  // 精簡俐落的微縮地圖外框底面（大幅縮減不必要的外圍大空間邊界！）
-  const outerGeo = new THREE.PlaneGeometry(310, 250);
-  outerGeo.rotateX(-Math.PI / 2);
-  const outerMesh = new THREE.Mesh(outerGeo, createPaperMaterial('#b9e696'));
-  outerMesh.position.set(24, -0.14, 10);
+  // 厚實黏土微縮場景底座板（搭配暖陶木色厚邊，宛如擺在攝影棚桌上的手工黏土模型盤！）
+  const outerGeo = new THREE.BoxGeometry(310, 3.6, 250);
+  const clayTopMat = createPaperMaterial('#9fd174', { roughness: 0.78, bumpScale: 0.085 });
+  const claySideMat = createPaperMaterial('#c79b6f', { roughness: 0.76, bumpScale: 0.1 });
+  const outerMesh = new THREE.Mesh(outerGeo, [
+    claySideMat,
+    claySideMat,
+    clayTopMat,
+    claySideMat,
+    claySideMat,
+    claySideMat,
+  ]);
+  outerMesh.position.set(24, -1.94, 10);
   outerMesh.receiveShadow = true;
   scene.add(outerMesh);
 }
@@ -12724,20 +13257,23 @@ function buildGeographicFeatures() {
   };
 
   const roadCurveMap = new Map();
-  const roadShoulderCapMat = createPaperMaterial('#46546b', {
+  const roadShoulderCapMat = createPaperMaterial('#806c5c', {
     polygonOffset: true,
     polygonOffsetFactor: -1,
     polygonOffsetUnits: -1,
+    roughness: 0.72,
   });
-  const roadAsphaltCapMatMain = createPaperMaterial('#d5dde8', {
+  const roadAsphaltCapMatMain = createPaperMaterial('#d4c7b4', {
     polygonOffset: true,
     polygonOffsetFactor: -1,
     polygonOffsetUnits: -1,
+    roughness: 0.7,
   });
-  const roadAsphaltCapMatSide = createPaperMaterial('#e5ebf2', {
+  const roadAsphaltCapMatSide = createPaperMaterial('#e2d6c4', {
     polygonOffset: true,
     polygonOffsetFactor: -1,
     polygonOffsetUnits: -1,
+    roughness: 0.7,
   });
 
   GEO_ROADS.forEach((road, roadIdx) => {
@@ -12773,7 +13309,7 @@ function buildGeographicFeatures() {
       roadCurve,
       road.width + 0.16,
       shoulderY,
-      '#46546b',
+      '#806c5c',
       followY ? 0.99 : 0.92,
       segs,
       true,
@@ -12781,7 +13317,7 @@ function buildGeographicFeatures() {
     );
     shoulder.renderOrder = road.hasOverpass ? 6 : 2;
 
-    const asphaltColor = isHighway ? '#d5dde8' : '#e5ebf2';
+    const asphaltColor = isHighway ? '#d4c7b4' : '#e2d6c4';
     const asphalt = createFlatRibbon(
       roadCurve,
       road.width,
@@ -13031,13 +13567,13 @@ function buildGeographicFeatures() {
     targetGroup: layers.bikeway,
   });
 
-  // --- E. 南側水文：濁水溪可愛漫畫蔚藍河道 ---
+  // --- E. 南側水文：濁水溪光澤滴膠黏土蔚藍河道 ---
   const river = GEO_ROUTES.zhuoshuiRiver;
   const riverPts = coordsToVectors(river.points, 0.12);
   const riverCurve = new THREE.CatmullRomCurve3(riverPts, false, 'centripetal');
   const riverBank = createFlatRibbon(riverCurve, river.ribbonWidth * 1.24, 0.04, '#f3dfa8', 0.96, 120);
-  const riverOuter = createFlatRibbon(riverCurve, river.ribbonWidth * 1.02, 0.065, '#7ad8f7', 0.98, 120);
-  const riverInner = createFlatRibbon(riverCurve, river.ribbonWidth * 0.64, 0.09, '#48b8eb', 0.98, 120);
+  const riverOuter = createFlatRibbon(riverCurve, river.ribbonWidth * 1.02, 0.065, '#78d8f5', 0.98, 120, true, false, { clayWater: true });
+  const riverInner = createFlatRibbon(riverCurve, river.ribbonWidth * 0.64, 0.09, '#4db9ea', 0.98, 120, true, false, { clayWater: true });
   layers.zhuoshui.add(riverBank, riverOuter, riverInner);
 
   createFlowIndicators(riverCurve, {
@@ -13066,7 +13602,7 @@ function buildGeographicFeatures() {
     const w = canalData.width * widthFactor;
 
     const bank = createFlatRibbon(curve, w + 0.18, 0.052, '#f0dea6', 0.94, segs);
-    const water = createFlatRibbon(curve, w, 0.068, waterColor, 0.98, segs);
+    const water = createFlatRibbon(curve, w, 0.068, waterColor, 0.98, segs, true, false, { clayWater: true });
     bank.renderOrder = 1;
     water.renderOrder = 1;
     layers.babao.add(bank, water);
@@ -14176,6 +14712,17 @@ if (btnFocusYuanquan) {
   btnFocusYuanquan.addEventListener('click', () => selectLandmark(5, true));
 }
 
+const btnTimeMode = document.getElementById('btn-time-mode');
+if (btnTimeMode) {
+  btnTimeMode.addEventListener('click', () => {
+    const nextIdx = (TIME_OF_DAY_ORDER.indexOf(currentTimeOfDay) + 1) % TIME_OF_DAY_ORDER.length;
+    setTimeOfDay(TIME_OF_DAY_ORDER[nextIdx]);
+  });
+}
+document.querySelectorAll('.time-pill[data-time]').forEach((pill) => {
+  pill.addEventListener('click', () => setTimeOfDay(pill.dataset.time));
+});
+
 // 標題卡單列收合／展開切換（手機窄螢幕特別省空間！）
 function setBrandCollapsed(collapsed) {
   if (!brandCardEl || !btnToggleBrand) return;
@@ -14556,8 +15103,10 @@ function setLanguage(lang) {
   setText('settings-credit-prefix', ui.creditPrefix);
   setText('settings-credit-suffix', ui.creditSuffix);
   setText('settings-title', ui.settingsTitle);
+  setText('settings-time-label', ui.settingsTimeLabel);
   setText('settings-tour-label', ui.settingsTourLabel);
   setText('settings-status-label', ui.settingsStatusLabel);
+  setText('settings-github-label', ui.settingsGithubLabel);
   setText('side-panel-title', ui.sideTitle);
   setText('label-row-title', ui.labelRowTitle);
   setText('metric-dist-label', ui.metricDistLabel);
@@ -14573,6 +15122,11 @@ function setLanguage(lang) {
   if (btnFocusYuanquan) {
     btnFocusYuanquan.textContent = ui.btnYuanquan;
     btnFocusYuanquan.title = ui.btnYuanquanTitle;
+  }
+  const btnTimeEl = document.getElementById('btn-time-mode');
+  if (btnTimeEl && ui.timeLabels) {
+    btnTimeEl.textContent = ui.timeLabels[currentTimeOfDay] || ui.timeLabels.day;
+    btnTimeEl.title = ui.btnTimeTitle || '';
   }
   if (btnSettings) {
     btnSettings.textContent = ui.btnSettings;
@@ -15052,19 +15606,22 @@ function animate() {
   const azimuth = controls.getAzimuthalAngle();
   compassDial.style.transform = `rotate(${THREE.MathUtils.radToDeg(azimuth)}deg)`;
 
-  // 平面模式：完全不執行額外特效或動畫（純淨靜態地圖）；立體模式才執行完整動態生態與彈跳動畫
+  // 平面模式：完全不執行額外特效或動畫（純淨靜態地圖）；立體模式才執行完整黏土逐格動態生態與彈跳動畫
   if (mapMode === '3d') {
-    // 更新所有立體書彈簧轉軸（山巒、紙雕樹、摺紙地標）
+    // 定格黏土動畫韻律（12fps "on twos" 俏皮逐格節奏，鏡頭旋轉縮放仍維持 60fps 絲滑流暢！）
+    const clayElapsed = Math.floor(elapsed * 12) / 12;
+
+    // 更新所有彈簧轉軸（山巒、黏土樹、地標）
     for (let i = 0; i < popUpHinges.length; i++) {
       popUpHinges[i].update(delta, elapsed);
     }
 
-    // 八堡圳取水口木造紙水車緩緩轉動
+    // 八堡圳取水口木造水車緩緩轉動
     if (waterWheelRef) {
       waterWheelRef.rotation.z -= delta * 1.15;
     }
 
-  // 濁水溪與八堡圳可愛小魚、小鴨、大白鵝順流漂遊動畫
+  // 濁水溪與八堡圳可愛黏土小魚、小鴨、大白鵝順流漂遊動畫
   const upWater = new THREE.Vector3(0, 1, 0);
   for (let i = 0; i < flowParticles.length; i++) {
     const fp = flowParticles[i];
@@ -15073,16 +15630,16 @@ function animate() {
     const nextPos = fp.curve.getPointAt(Math.min(fp.t + 0.015, 0.999));
     const tan = new THREE.Vector3().subVectors(nextPos, pos).normalize();
     const side = new THREE.Vector3().crossVectors(tan, upWater).normalize();
-    const sway = fp.swayOffset + Math.sin(elapsed * 1.4 + fp.phase) * 0.14;
-    const bob = Math.sin(elapsed * 4.2 + fp.phase) * 0.025;
+    const sway = fp.swayOffset + Math.sin(clayElapsed * 1.6 + fp.phase) * 0.14;
+    const bob = Math.sin(clayElapsed * 4.5 + fp.phase) * 0.03;
     const px = pos.x + side.x * sway;
     const pz = pos.z + side.z * sway;
     fp.mesh.position.set(px, fp.y + bob, pz);
     fp.mesh.lookAt(px + tan.x, fp.y + bob, pz + tan.z);
     if (fp.kind === 'fish' && fp.mesh.userData.tail) {
-      fp.mesh.userData.tail.rotation.y = Math.sin(elapsed * 14 + fp.phase) * 0.45;
+      fp.mesh.userData.tail.rotation.y = Math.sin(clayElapsed * 14 + fp.phase) * 0.5;
     } else {
-      fp.mesh.rotation.z += Math.sin(elapsed * 3.5 + fp.phase) * 0.08;
+      fp.mesh.rotation.z += Math.sin(clayElapsed * 4.2 + fp.phase) * 0.11;
     }
   }
 
@@ -15124,8 +15681,9 @@ function animate() {
         const aheadT = THREE.MathUtils.clamp(carT + tr.direction * 0.01, 0.001, 0.999);
         const ahead = tr.curve.getPointAt(aheadT);
 
-        tr.cars[c].position.set(pos.x, tr.y, pos.z);
-        tr.cars[c].lookAt(ahead.x, tr.y, ahead.z);
+        const trainBob = Math.abs(Math.sin(clayElapsed * 7.5 + c * 0.9)) * 0.014;
+        tr.cars[c].position.set(pos.x, tr.y + trainBob, pos.z);
+        tr.cars[c].lookAt(ahead.x, tr.y + trainBob, ahead.z);
       }
     }
   }
@@ -15160,12 +15718,12 @@ function animate() {
       const tz = b.cz + Math.sin(b.angle + 0.05) * b.rz;
       b.bird.position.set(nx, b.cy + Math.sin(elapsed * 1.4 + b.flapPhase) * 0.6, nz);
       b.bird.lookAt(tx, b.bird.position.y, tz);
-      const flap = Math.sin(elapsed * 6.5 + b.flapPhase) * 0.45;
+      const flap = Math.sin(clayElapsed * 7.2 + b.flapPhase) * 0.52;
       b.wingR.rotation.z = flap;
       b.wingL.rotation.z = -flap;
     }
 
-    // 道路移動小汽車與藍色小貨車（自動沿立體路橋爬升與下橋！）
+    // 道路移動黏土小汽車與藍色小貨車（帶俏皮天竺鼠車車式微彈搖擺，自動沿立體路橋爬升與下橋！）
     const upVec = new THREE.Vector3(0, 1, 0);
     for (let i = 0; i < animatedVehicles.length; i++) {
       const v = animatedVehicles[i];
@@ -15177,13 +15735,15 @@ function animate() {
       const hTan = new THREE.Vector3(tan.x, 0, tan.z).normalize();
       const side = new THREE.Vector3().crossVectors(hTan, upVec).normalize();
       const px = p.x + side.x * v.laneOffset;
-      const py = Math.max(v.y, p.y + 0.03);
+      const vBob = Math.abs(Math.sin(clayElapsed * 9.5 + i * 1.3)) * 0.022;
+      const py = Math.max(v.y, p.y + 0.03) + vBob;
       const pz = p.z + side.z * v.laneOffset;
       v.mesh.position.set(px, py, pz);
       v.mesh.lookAt(px + tan.x * v.dir, py + tan.y * v.dir, pz + tan.z * v.dir);
+      v.mesh.rotation.z += Math.sin(clayElapsed * 9.5 + i * 1.3) * 0.045;
     }
 
-    // 街區與自行車道散步紙雕行人（帶輕快步伐微彈，自動貼合立體路橋高度）
+    // 街區與自行車道散步黏土小公仔（12fps 逐格輕快步伐彈跳與左右可愛搖擺）
     for (let i = 0; i < animatedPedestrians.length; i++) {
       const ped = animatedPedestrians[i];
       const pedMinT = ped.minT ?? 0.04;
@@ -15200,12 +15760,13 @@ function animate() {
       const tan = ped.curve.getTangentAt(ped.t).normalize();
       const hTan = new THREE.Vector3(tan.x, 0, tan.z).normalize();
       const side = new THREE.Vector3().crossVectors(hTan, upVec).normalize();
-      const bob = Math.abs(Math.sin(elapsed * 7.5 + ped.phase)) * 0.06;
+      const bob = Math.abs(Math.sin(clayElapsed * 8.0 + ped.phase)) * 0.075;
       const px = p.x + side.x * ped.sideOffset;
       const py = Math.max(ped.y, p.y + 0.03) + bob;
       const pz = p.z + side.z * ped.sideOffset;
       ped.mesh.position.set(px, py, pz);
       ped.mesh.lookAt(px + tan.x * ped.dir, py + tan.y * ped.dir, pz + tan.z * ped.dir);
+      ped.mesh.rotation.z += Math.sin(clayElapsed * 8.0 + ped.phase) * 0.09;
     }
 
     // 公園與二水國小操場奔跑嬉戲的小朋友（支援圓圈嬉戲與橢圓跑道慢跑！）
@@ -15247,34 +15808,36 @@ function animate() {
         k.u = (k.u + delta * k.speed) % 1;
         const pos = evalOvalTrack(k, k.u);
         const nxt = evalOvalTrack(k, k.u + 0.015);
-        const hop = Math.abs(Math.sin(elapsed * 11.0 + k.hopPhase)) * 0.085;
+        const hop = Math.abs(Math.sin(clayElapsed * 11.0 + k.hopPhase)) * 0.095;
         k.mesh.position.set(pos.x, k.yBase + hop, pos.z);
         k.mesh.lookAt(nxt.x, k.yBase + hop, nxt.z);
+        k.mesh.rotation.z += Math.sin(clayElapsed * 11.0 + k.hopPhase) * 0.1;
       } else {
         k.angle += delta * k.speed;
         const nx = k.cx + Math.cos(k.angle) * k.rx;
         const nz = k.cz + Math.sin(k.angle) * k.rz;
         const tx = k.cx + Math.cos(k.angle + (k.speed >= 0 ? 0.08 : -0.08)) * k.rx;
         const tz = k.cz + Math.sin(k.angle + (k.speed >= 0 ? 0.08 : -0.08)) * k.rz;
-        const hop = Math.abs(Math.sin(elapsed * 9.5 + k.hopPhase)) * 0.09;
+        const hop = Math.abs(Math.sin(clayElapsed * 9.5 + k.hopPhase)) * 0.1;
         k.mesh.position.set(nx, k.yBase + hop, nz);
         k.mesh.lookAt(tx, k.yBase + hop, tz);
+        k.mesh.rotation.z += Math.sin(clayElapsed * 9.5 + k.hopPhase) * 0.1;
       }
     }
 
-    // 灰色泥巴田拔河拉鋸動態（紅橘隊與藍綠隊左右拉鋸、身體後仰使勁與裁判加油！）
+    // 灰色泥巴田拔河拉鋸動態（12fps 定格黏土拉鋸使勁！）
     if (animatedTugOfWar) {
-      const pull = Math.sin(elapsed * 2.8) * 0.065 + Math.sin(elapsed * 7.2) * 0.018;
+      const pull = Math.sin(clayElapsed * 2.8) * 0.065 + Math.sin(clayElapsed * 7.2) * 0.018;
       animatedTugOfWar.tugRig.position.z = pull;
-      const strain = Math.sin(elapsed * 7.2) * 0.09;
+      const strain = Math.sin(clayElapsed * 7.2) * 0.1;
       for (let i = 0; i < animatedTugOfWar.teamA.length; i++) {
         animatedTugOfWar.teamA[i].rotation.x = -0.22 - strain;
         animatedTugOfWar.teamB[i].rotation.x = 0.22 - strain;
       }
-      animatedTugOfWar.ref.rotation.z = Math.sin(elapsed * 6.5) * 0.12;
+      animatedTugOfWar.ref.rotation.z = Math.sin(clayElapsed * 6.5) * 0.14;
     }
 
-    // 二水跑水節河道奔跑民眾＋腳下水花波紋動態（沿 S 型河道順流歡樂奔跑！）
+    // 二水跑水節河道奔跑黏土公仔＋腳下水花波紋動態
     for (let i = 0; i < animatedWaterRunners.length; i++) {
       const wr = animatedWaterRunners[i];
       wr.t += delta * wr.speedT;
@@ -15285,36 +15848,36 @@ function animate() {
       const nz = -tan.x;
       const px = p.x + nx * wr.laneOffset;
       const pz = p.z + nz * wr.laneOffset;
-      const hop = Math.abs(Math.sin(elapsed * 10.5 + wr.phase)) * 0.075;
+      const hop = Math.abs(Math.sin(clayElapsed * 10.5 + wr.phase)) * 0.085;
       wr.mesh.position.set(px, 0.085, pz);
       wr.person.position.y = hop;
-      wr.person.rotation.z = Math.sin(elapsed * 10.5 + wr.phase) * 0.12;
+      wr.person.rotation.z = Math.sin(clayElapsed * 10.5 + wr.phase) * 0.15;
       wr.mesh.lookAt(px + tan.x, 0.085, pz + tan.z);
-      const splashScale = 0.72 + ((elapsed * 2.4 + wr.phase) % 1) * 0.78;
+      const splashScale = 0.72 + ((clayElapsed * 2.4 + wr.phase) % 1) * 0.78;
       wr.splash.scale.setScalar(splashScale);
     }
 
-    // 花旗木鐵道秘境親子遊客賞花看火車活潑動態（小朋友雀躍跳跳、大人左右觀賞拍照）
+    // 花旗木鐵道秘境親子遊客賞花看火車活潑動態
     for (let i = 0; i < animatedCassiaVisitors.length; i++) {
       const v = animatedCassiaVisitors[i];
       if (v.isKid) {
-        v.mesh.position.y = v.baseY + Math.abs(Math.sin(elapsed * 6.8 + v.phase)) * 0.08;
-        v.mesh.rotation.y = v.baseRotY + Math.sin(elapsed * 2.6 + v.phase) * 0.35;
+        v.mesh.position.y = v.baseY + Math.abs(Math.sin(clayElapsed * 6.8 + v.phase)) * 0.09;
+        v.mesh.rotation.y = v.baseRotY + Math.sin(clayElapsed * 2.6 + v.phase) * 0.35;
       } else {
-        v.mesh.position.y = v.baseY + Math.abs(Math.sin(elapsed * 2.4 + v.phase)) * 0.018;
-        v.mesh.rotation.y = v.baseRotY + Math.sin(elapsed * 1.3 + v.phase) * 0.25;
+        v.mesh.position.y = v.baseY + Math.abs(Math.sin(clayElapsed * 2.4 + v.phase)) * 0.022;
+        v.mesh.rotation.y = v.baseRotY + Math.sin(clayElapsed * 1.3 + v.phase) * 0.25;
       }
     }
 
-    // 廟會舞獅活潑跳動搖擺（僅於立體模式展現，平面模式自動靜止）
+    // 廟會舞獅定格黏土跳動搖擺
     for (let i = 0; i < animatedLionDances.length; i++) {
       const ld = animatedLionDances[i];
-      ld.mesh.position.y = ld.baseY + Math.abs(Math.sin(elapsed * 6.4)) * 0.085;
-      ld.mesh.rotation.y = ld.baseRotY + Math.sin(elapsed * 3.2) * 0.24;
-      ld.mesh.rotation.z = Math.sin(elapsed * 6.4) * 0.09;
+      ld.mesh.position.y = ld.baseY + Math.abs(Math.sin(clayElapsed * 6.4)) * 0.095;
+      ld.mesh.rotation.y = ld.baseRotY + Math.sin(clayElapsed * 3.2) * 0.26;
+      ld.mesh.rotation.z = Math.sin(clayElapsed * 6.4) * 0.11;
     }
 
-    // 八卦山坡與山脊活潑攀爬跳躍的 24 隻台灣小獼猴（自動貼合 3D 實體山勢高度！）
+    // 八卦山坡與山脊活潑攀爬跳躍的 24 隻黏土台灣小獼猴
     for (let i = 0; i < animatedMonkeys.length; i++) {
       const mk = animatedMonkeys[i];
       mk.angle += delta * mk.speed;
@@ -15324,7 +15887,7 @@ function animate() {
       const tz = mk.cz + Math.sin(mk.angle + (mk.speed >= 0 ? 0.1 : -0.1)) * mk.rz;
       const groundY = getBaguaMountainHeight(nx, nz);
       const targetGroundY = getBaguaMountainHeight(tx, tz);
-      const hop = Math.pow(Math.abs(Math.sin(elapsed * 6.0 + mk.hopPhase)), 1.6) * 0.24;
+      const hop = Math.pow(Math.abs(Math.sin(clayElapsed * 6.0 + mk.hopPhase)), 1.6) * 0.26;
       mk.mesh.position.set(nx, groundY + mk.yBase + hop, nz);
       mk.mesh.lookAt(tx, targetGroundY + mk.yBase + hop, tz);
     }
@@ -15377,7 +15940,7 @@ function animate() {
       }
     }
 
-    // 山際與外圍緩緩飄動的剪紙白雲
+    // 山際與外圍緩緩飄動的軟陶白雲
     for (let i = 0; i < floatingClouds.length; i++) {
       const cl = floatingClouds[i];
       cl.mesh.position.set(
@@ -15385,6 +15948,26 @@ function animate() {
         cl.y0 + Math.cos(elapsed * cl.speed * 1.3 + cl.phase) * 0.4,
         cl.z0 + Math.cos(elapsed * cl.speed + cl.phase) * (cl.amp * 0.4)
       );
+    }
+
+    // 黃昏／夜晚螢火蟲微光球與軟陶星星 12fps 可愛閃爍動畫
+    if (nightAtmosphereGroup.visible) {
+      for (let i = 0; i < nightFireflies.length; i++) {
+        const ff = nightFireflies[i];
+        ff.mesh.position.set(
+          ff.x0 + Math.sin(clayElapsed * 1.5 + ff.phase) * ff.amp,
+          ff.y0 + Math.cos(clayElapsed * 2.1 + ff.phase) * 0.22,
+          ff.z0 + Math.cos(clayElapsed * 1.3 + ff.phase) * ff.amp
+        );
+      }
+      if (clayMoonGroup && clayMoonGroup.visible) {
+        clayMoonGroup.position.y = 46 + Math.sin(clayElapsed * 0.9) * 0.45;
+        for (let i = 0; i < nightSkyStars.length; i++) {
+          const st = nightSkyStars[i];
+          const tw = 0.72 + Math.abs(Math.sin(clayElapsed * 2.4 + st.phase)) * 0.55;
+          st.mesh.scale.setScalar(st.baseScale * tw);
+        }
+      }
     }
   }
   } // end if (mapMode === '3d')
@@ -15409,6 +15992,7 @@ window.__ERSHUI_GEO__ = {
   latLngToWorld,
   worldToLatLng,
   setMapMode,
+  setTimeOfDay,
   toggleAutoTour: () => btnAutoTour.click(),
 };
 
