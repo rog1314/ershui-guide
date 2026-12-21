@@ -181,10 +181,13 @@
       overflow: hidden;
     }
 
-    /* 3D 懸浮地標胖胖軟陶黏土氣泡標籤（溫潤立體圓角、緊貼景點不漂高、嚴格防重疊） */
+    /* 3D 懸浮地標胖胖軟陶黏土氣泡標籤（純 GPU translate3d 合成不觸發重排、嚴格防重疊） */
     .landmark-label {
       position: absolute;
-      transform: translate(-50%, -100%);
+      left: 0;
+      top: 0;
+      transform: translate3d(var(--lx, -9999px), var(--ly, -9999px), 0) translate(-50%, -100%);
+      will-change: transform;
       pointer-events: auto;
       cursor: pointer;
       display: flex;
@@ -200,7 +203,7 @@
       white-space: nowrap;
       border: 1.8px solid rgba(255, 255, 255, 0.94);
       box-shadow: 0 5px 12px rgba(108, 76, 48, 0.2), inset 0 -3px 0 rgba(208, 184, 152, 0.55), inset 0 2px 0 rgba(255, 255, 255, 0.95);
-      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+      transition: box-shadow 0.14s ease, background 0.14s ease;
     }
 
     .landmark-label.is-food {
@@ -217,7 +220,7 @@
 
     /* 平面模式：所有景點標籤統一置於圖示正下方，緊貼精巧不跑位！ */
     #labels-layer.is-flat-mode .landmark-label {
-      transform: translate(-50%, 4px);
+      transform: translate3d(var(--lx, -9999px), var(--ly, -9999px), 0) translate(-50%, 4px);
       font-size: 10px;
       padding: 2.5px 8px 3.5px 4px;
       border-width: 1.5px;
@@ -316,14 +319,14 @@
     .landmark-label:hover,
     .landmark-label.is-selected {
       background: #ffefb3;
-      transform: translate(-50%, -108%) scale(1.07);
+      transform: translate3d(var(--lx, -9999px), var(--ly, -9999px), 0) translate(-50%, -108%) scale(1.07);
       box-shadow: 0 8px 18px rgba(168, 122, 42, 0.28), inset 0 -3px 0 rgba(220, 174, 64, 0.58), inset 0 2px 0 rgba(255, 255, 255, 0.92);
       z-index: 30;
     }
 
     #labels-layer.is-flat-mode .landmark-label:hover,
     #labels-layer.is-flat-mode .landmark-label.is-selected {
-      transform: translate(-50%, 4px) scale(1.06);
+      transform: translate3d(var(--lx, -9999px), var(--ly, -9999px), 0) translate(-50%, 4px) scale(1.06);
       box-shadow: 0 5px 12px rgba(168, 122, 42, 0.26), inset 0 -2px 0 rgba(220, 174, 64, 0.55), inset 0 1.5px 0 rgba(255, 255, 255, 0.92);
     }
 
@@ -1500,7 +1503,7 @@
             二水漫遊指南｜精選 62 處在地景點、美食與便利商店・點擊地標直連 Google 地圖
           </p>
           <p class="brand-credit">
-            <span id="credit-prefix">製作人 涂榮宗 · </span><a class="credit-mail" href="mailto:rog1314@gmail.com">rog1314@gmail.com</a><span id="credit-suffix"> ｜ 更新：2026-12-15 (v1.3)</span>
+            <span id="credit-prefix">製作人 涂榮宗 · </span><a class="credit-mail" href="mailto:rog1314@gmail.com">rog1314@gmail.com</a><span id="credit-suffix"> ｜ 更新：2026-12-21 (v1.4)</span>
           </p>
         </div>
       </div>
@@ -1564,6 +1567,12 @@
             </button>
           </div>
           <div class="settings-row">
+            <span id="settings-quality-label">畫質與效能</span>
+            <button id="btn-toggle-quality" class="filter-pill is-active" type="button">
+              ✨ 精緻高畫質
+            </button>
+          </div>
+          <div class="settings-row">
             <span id="settings-status-label">底部模式提示列</span>
             <button id="btn-toggle-status" class="filter-pill is-active" type="button">
               👁️ 顯示中
@@ -1576,7 +1585,7 @@
             </a>
           </div>
           <div class="settings-footer">
-            <span id="settings-credit-prefix">製作人 涂榮宗 · </span><a href="mailto:rog1314@gmail.com">rog1314@gmail.com</a><span id="settings-credit-suffix"> ｜ 更新：2026-12-15 (v1.3)</span>
+            <span id="settings-credit-prefix">製作人 涂榮宗 · </span><a href="mailto:rog1314@gmail.com">rog1314@gmail.com</a><span id="settings-credit-suffix"> ｜ 更新：2026-12-21 (v1.4)</span>
           </div>
         </div>
       </div>
@@ -3750,8 +3759,12 @@ function createPaperTextures() {
   };
 }
 
+const sharedClayMaterialCache = new Map();
+const _cacheTmpColor = new THREE.Color();
+
 /**
  * 建立可愛卡通軟陶黏土材質（MeshStandardMaterial，霧面絲緞光澤＋手揉指紋微凹凸）
+ * 內建共用材質快取池：相同參數的純色黏土自動重用同一 GPU Material，大幅降低 Shader 編譯與記憶體佔用！
  */
 function createPaperMaterial(
   color,
@@ -3775,7 +3788,8 @@ function createPaperMaterial(
   } = {}
 ) {
   const isGlazed = clayWater || (transparent && opacity < 0.88 && alphaTest === 0);
-  const resolvedBump = bumpMap === undefined ? getClayBumpMap() : bumpMap;
+  const defaultBump = getClayBumpMap();
+  const resolvedBump = bumpMap === undefined ? defaultBump : bumpMap;
   const resolvedBumpScale =
     bumpScale !== undefined ? bumpScale : map ? 0.032 : isGlazed ? 0.018 : 0.095;
   const resolvedRoughness =
@@ -3783,7 +3797,17 @@ function createPaperMaterial(
   const resolvedMetalness =
     metalness !== undefined ? metalness : isGlazed ? 0.05 : 0.02;
 
-  return new THREE.MeshStandardMaterial({
+  const canCache = !map && (resolvedBump === null || resolvedBump === defaultBump);
+  let cacheKey = '';
+  if (canCache) {
+    const colHex = _cacheTmpColor.set(color).getHexString();
+    const emHex = emissive ? _cacheTmpColor.set(emissive).getHexString() : '0';
+    cacheKey = `${colHex}|${resolvedRoughness}|${resolvedMetalness}|${resolvedBumpScale}|${resolvedBump ? 1 : 0}|${side}|${transparent ? 1 : 0}|${opacity}|${alphaTest}|${depthWrite ? 1 : 0}|${polygonOffset ? 1 : 0}|${polygonOffsetFactor}|${polygonOffsetUnits}|${emHex}|${emissiveIntensity}`;
+    const cached = sharedClayMaterialCache.get(cacheKey);
+    if (cached) return cached;
+  }
+
+  const mat = new THREE.MeshStandardMaterial({
     color,
     map: map || null,
     bumpMap: resolvedBump,
@@ -3801,6 +3825,8 @@ function createPaperMaterial(
     emissive: emissive ? new THREE.Color(emissive) : new THREE.Color(0x000000),
     emissiveIntensity,
   });
+  if (canCache) sharedClayMaterialCache.set(cacheKey, mat);
+  return mat;
 }
 
 /**
@@ -3951,7 +3977,187 @@ function createCrossPaperTree(kind, height, variant = 0) {
 }
 
 /**
- * 計算八卦山實體 3D 可愛漫畫山丘在任意世界座標 (x, z) 的地形高度
+ * 高效能 GPU 批次黏土樹產生器（InstancedMesh）：
+ * 將全地圖數百棵山林／花旗木／風鈴木／山麓小樹從 3,600+ 個獨立 Mesh 合併為僅 7 個 InstancedMesh Draw Calls！
+ * specs: Array<{ kind: 'cherry'|'golden'|'green'|'pine', x, y, z, height, variant, rotY }>
+ */
+function createInstancedTreeBatches(specs) {
+  const group = new THREE.Group();
+  if (!specs || specs.length === 0) return group;
+
+  const puffTrees = [];
+  const pineTrees = [];
+  for (let i = 0; i < specs.length; i++) {
+    if (specs[i].kind === 'pine') pineTrees.push(specs[i]);
+    else puffTrees.push(specs[i]);
+  }
+
+  const clayWhiteMat = createPaperMaterial('#ffffff', { roughness: 0.58, bumpScale: 0.11 });
+  const trunkMat = getComicTreeMat('#9e6b47');
+  const dummy = new THREE.Object3D();
+  const childDummy = new THREE.Object3D();
+  const parentMat = new THREE.Matrix4();
+  const finalMat = new THREE.Matrix4();
+  const col = new THREE.Color();
+
+  // 1. 所有樹木共用單一樹幹 InstancedMesh
+  const trunkInst = new THREE.InstancedMesh(sharedTreeGeos.trunk, trunkMat, specs.length);
+  trunkInst.castShadow = true;
+  trunkInst.receiveShadow = true;
+  for (let i = 0; i < specs.length; i++) {
+    const t = specs[i];
+    const s = t.height;
+    dummy.position.set(t.x, t.y + s * 0.21, t.z);
+    dummy.rotation.set(0, t.rotY, 0);
+    dummy.scale.set(s * 0.82, s, s * 0.82);
+    dummy.updateMatrix();
+    trunkInst.setMatrixAt(i, dummy.matrix);
+  }
+  trunkInst.instanceMatrix.needsUpdate = true;
+  group.add(trunkInst);
+
+  // 2. 所有圓球樹冠樹（花旗木／風鈴木／翠綠樹）→ 僅 2 個 InstancedMesh（球冠＋花苞珠）
+  if (puffTrees.length > 0) {
+    const palettes = {
+      cherry: [
+        ['#ff9ebe', '#ffbad2', '#f786ae', '#ffd8e6'],
+        ['#ffa8c6', '#ffc6da', '#f28bb0', '#ffe3ed'],
+        ['#fb94b9', '#ffb3ce', '#ffa0c1', '#ffd6e4'],
+      ],
+      golden: [
+        ['#ffd954', '#ffe57a', '#f5c042', '#fff0ab'],
+        ['#ffd447', '#ffe885', '#f0ba3c', '#fff3b8'],
+        ['#f7ce4a', '#ffe070', '#ebb136', '#ffefa0'],
+      ],
+      green: [
+        ['#6dd478', '#8ae38b', '#55be67', '#a6ef9e'],
+        ['#60cb73', '#7ede86', '#4cb462', '#99e895'],
+        ['#75d97b', '#92e88e', '#5fc26b', '#b0f3a6'],
+      ],
+    };
+    const puffOffsets = [
+      [0, 0.72, 0, 1.2, 0.94, 1.2],
+      [-0.17, 0.63, 0.13, 0.9, 0.78, 0.9],
+      [0.18, 0.62, -0.11, 0.88, 0.76, 0.88],
+      [0.06, 0.82, 0.11, 0.74, 0.68, 0.74],
+    ];
+    const dotOffsets = [
+      [-0.18, 0.84, 0.21],
+      [0.2, 0.76, 0.14],
+      [0.02, 0.98, -0.06],
+    ];
+
+    const puffInst = new THREE.InstancedMesh(sharedTreeGeos.puff, clayWhiteMat, puffTrees.length * 4);
+    puffInst.castShadow = true;
+    puffInst.receiveShadow = true;
+    const dotInst = new THREE.InstancedMesh(sharedTreeGeos.blossomDot, clayWhiteMat, puffTrees.length * 3);
+
+    let pIdx = 0;
+    let dIdx = 0;
+    for (let i = 0; i < puffTrees.length; i++) {
+      const t = puffTrees[i];
+      const s = t.height;
+      const cols = (palettes[t.kind] || palettes.green)[t.variant % 3];
+      dummy.position.set(t.x, t.y, t.z);
+      dummy.rotation.set(0, t.rotY, 0);
+      dummy.scale.set(1, 1, 1);
+      dummy.updateMatrix();
+      parentMat.copy(dummy.matrix);
+
+      for (let k = 0; k < 4; k++) {
+        const [px, py, pz, sx, sy, sz] = puffOffsets[k];
+        childDummy.position.set(px * s, py * s, pz * s);
+        childDummy.rotation.set(k * 0.8, t.variant * 1.1 + k, k * 0.5);
+        childDummy.scale.set(s * sx, s * sy, s * sz);
+        childDummy.updateMatrix();
+        finalMat.multiplyMatrices(parentMat, childDummy.matrix);
+        puffInst.setMatrixAt(pIdx, finalMat);
+        puffInst.setColorAt(pIdx, col.set(cols[k]));
+        pIdx++;
+      }
+
+      const dotHex =
+        t.kind === 'cherry'
+          ? '#fff0f6'
+          : t.kind === 'golden'
+          ? '#fff7bd'
+          : t.variant % 2 === 0
+          ? '#ff99b6'
+          : '#ffe066';
+      col.set(dotHex);
+      for (let k = 0; k < 3; k++) {
+        const [dx, dy, dz] = dotOffsets[k];
+        childDummy.position.set(dx * s, dy * s, dz * s);
+        childDummy.rotation.set(0, 0, 0);
+        childDummy.scale.set(s, s, s);
+        childDummy.updateMatrix();
+        finalMat.multiplyMatrices(parentMat, childDummy.matrix);
+        dotInst.setMatrixAt(dIdx, finalMat);
+        dotInst.setColorAt(dIdx, col);
+        dIdx++;
+      }
+    }
+    puffInst.instanceMatrix.needsUpdate = true;
+    if (puffInst.instanceColor) puffInst.instanceColor.needsUpdate = true;
+    dotInst.instanceMatrix.needsUpdate = true;
+    if (dotInst.instanceColor) dotInst.instanceColor.needsUpdate = true;
+    group.add(puffInst, dotInst);
+  }
+
+  // 3. 所有松柏樹 → 僅 4 個 InstancedMesh（三層松柏＋頂珠）
+  if (pineTrees.length > 0) {
+    const pinePalettes = [
+      ['#48ab72', '#5cc283', '#74d697'],
+      ['#3e9d68', '#52b57a', '#69ca8d'],
+      ['#52b274', '#66c786', '#7fda9b'],
+    ];
+    const p1Inst = new THREE.InstancedMesh(sharedTreeGeos.pine1, clayWhiteMat, pineTrees.length);
+    const p2Inst = new THREE.InstancedMesh(sharedTreeGeos.pine2, clayWhiteMat, pineTrees.length);
+    const p3Inst = new THREE.InstancedMesh(sharedTreeGeos.pine3, clayWhiteMat, pineTrees.length);
+    const beadInst = new THREE.InstancedMesh(sharedTreeGeos.pineTopBead, clayWhiteMat, pineTrees.length);
+    p1Inst.castShadow = p2Inst.castShadow = p3Inst.castShadow = true;
+    p1Inst.receiveShadow = p2Inst.receiveShadow = p3Inst.receiveShadow = true;
+
+    for (let i = 0; i < pineTrees.length; i++) {
+      const t = pineTrees[i];
+      const s = t.height;
+      const cols = pinePalettes[t.variant % 3];
+
+      dummy.rotation.set(0, t.rotY, 0);
+      dummy.scale.set(s, s, s);
+
+      dummy.position.set(t.x, t.y + s * 0.48, t.z);
+      dummy.updateMatrix();
+      p1Inst.setMatrixAt(i, dummy.matrix);
+      p1Inst.setColorAt(i, col.set(cols[0]));
+
+      dummy.position.set(t.x, t.y + s * 0.71, t.z);
+      dummy.updateMatrix();
+      p2Inst.setMatrixAt(i, dummy.matrix);
+      p2Inst.setColorAt(i, col.set(cols[1]));
+
+      dummy.position.set(t.x, t.y + s * 0.91, t.z);
+      dummy.updateMatrix();
+      p3Inst.setMatrixAt(i, dummy.matrix);
+      p3Inst.setColorAt(i, col.set(cols[2]));
+
+      dummy.position.set(t.x, t.y + s * 1.07, t.z);
+      dummy.updateMatrix();
+      beadInst.setMatrixAt(i, dummy.matrix);
+      beadInst.setColorAt(i, col.set(cols[2]));
+    }
+    [p1Inst, p2Inst, p3Inst, beadInst].forEach((im) => {
+      im.instanceMatrix.needsUpdate = true;
+      if (im.instanceColor) im.instanceColor.needsUpdate = true;
+      group.add(im);
+    });
+  }
+
+  return group;
+}
+
+/**
+ * 計算八卦山實體 3D 黏土山丘在任意世界座標 (x, z) 的地形高度
  * - 山腳線南側 (平原區) 平順歸零 (= 0)，絕不覆蓋道路與聚落
  * - 山腳線北側自然隆起為圓潤起伏的 3D 漫畫丘陵山脈
  * - 在 #21 松柏嶺受天宮 (+26.05, -41.27) 與 #24 松嶺之星 (+15.39, -39.08) 處自然形成平坦山頂台地
@@ -8324,8 +8530,10 @@ function createFoldHinge(child, { delay = 0, speed = 7.2, damping = 0.68 } = {})
     makeRng,
     createPaperTextures,
     createPaperMaterial,
+    getMaterialCacheSize: () => sharedClayMaterialCache.size,
     addPaperEdges,
     createCrossPaperTree,
+    createInstancedTreeBatches,
     initBaguaTerrain,
     getBaguaMountainHeight,
     createPaperMountainRange,
@@ -8355,7 +8563,7 @@ const UI_TEXT = {
     brandTitle: '彰化縣二水鄉觀光地圖',
     brandMeta: '二水漫遊指南｜精選 62 處在地景點、美食與便利商店・點擊地標直連 Google 地圖',
     creditPrefix: '製作人 涂榮宗 · ',
-    creditSuffix: ' ｜ 更新：2026-12-15 (v1.3)',
+    creditSuffix: ' ｜ 更新：2026-12-21 (v1.4)',
     btnFlat: '🗺️ 平面',
     btnFlatTitle: '切換為清爽平面地圖模式（關閉特效與動畫）',
     btn3d: '🧊 立體',
@@ -8373,6 +8581,9 @@ const UI_TEXT = {
     settingsLang: '顯示語系',
     settingsTourLabel: '自動巡禮導覽',
     settingsStatusLabel: '底部模式提示列',
+    settingsQualityLabel: '畫質與效能',
+    qualityHigh: '✨ 精緻高畫質',
+    qualityEco: '⚡ 流暢省電',
     settingsGithubLabel: 'GitHub 專案',
     statusShown: '👁️ 顯示中',
     statusHidden: '🙈 已隱藏',
@@ -8420,7 +8631,7 @@ const UI_TEXT = {
     brandTitle: 'Ershui Township Travel Map',
     brandMeta: '62 curated local sights, eats & stores · Tap any landmark for Google Maps',
     creditPrefix: 'Created by Tu Jung-Tsung · ',
-    creditSuffix: ' | Updated: 2026-12-15 (v1.3)',
+    creditSuffix: ' | Updated: 2026-12-21 (v1.4)',
     btnFlat: '🗺️ 2D',
     btnFlatTitle: 'Switch to clean 2D flat map (no animations)',
     btn3d: '🧊 3D',
@@ -8438,6 +8649,9 @@ const UI_TEXT = {
     settingsLang: 'Language',
     settingsTourLabel: 'Auto Tour',
     settingsStatusLabel: 'Bottom Status Bar',
+    settingsQualityLabel: 'Graphics Quality',
+    qualityHigh: '✨ High Quality',
+    qualityEco: '⚡ Battery Saver',
     settingsGithubLabel: 'GitHub Repo',
     statusShown: '👁️ Visible',
     statusHidden: '🙈 Hidden',
@@ -8485,7 +8699,7 @@ const UI_TEXT = {
     brandTitle: '彰化県二水郷 観光マップ',
     brandMeta: '厳選62スポット・グルメ・コンビニ｜ピンをクリックでGoogleマップ連携',
     creditPrefix: '制作：涂榮宗 · ',
-    creditSuffix: ' ｜ 更新：2026-12-15 (v1.3)',
+    creditSuffix: ' ｜ 更新：2026-12-21 (v1.4)',
     btnFlat: '🗺️ 平面',
     btnFlatTitle: 'シンプルな2D平面マップに切替（アニメーション停止）',
     btn3d: '🧊 立体',
@@ -8503,6 +8717,9 @@ const UI_TEXT = {
     settingsLang: '表示言語',
     settingsTourLabel: '自動ガイドツアー',
     settingsStatusLabel: '下部ステータスバー',
+    settingsQualityLabel: '画質・パフォーマンス',
+    qualityHigh: '✨ 高画質',
+    qualityEco: '⚡ 軽量省電力',
     settingsGithubLabel: 'GitHub プロジェクト',
     statusShown: '👁️ 表示中',
     statusHidden: '🙈 非表示',
@@ -8550,7 +8767,7 @@ const UI_TEXT = {
     brandTitle: '장화현 얼수이향 관광지도',
     brandMeta: '엄선 62곳 명소·맛집·편의점｜마커 클릭 시 Google 지도 바로 연결',
     creditPrefix: '제작: 투룽쭝(涂榮宗) · ',
-    creditSuffix: ' ｜ 업데이트: 2026-12-15 (v1.3)',
+    creditSuffix: ' ｜ 업데이트: 2026-12-21 (v1.4)',
     btnFlat: '🗺️ 평면',
     btnFlatTitle: '깔끔한 2D 평면 지도로 전환 (애니메이션 끄기)',
     btn3d: '🧊 입체',
@@ -8568,6 +8785,9 @@ const UI_TEXT = {
     settingsLang: '언어 선택',
     settingsTourLabel: '자동 가이드 투어',
     settingsStatusLabel: '하단 상태 표시줄',
+    settingsQualityLabel: '화질 및 성능',
+    qualityHigh: '✨ 고화질',
+    qualityEco: '⚡ 절전 부드러움',
     settingsGithubLabel: 'GitHub 저장소',
     statusShown: '👁️ 표시 중',
     statusHidden: '🙈 숨김',
@@ -8977,8 +9197,10 @@ const {
   makeRng,
   createPaperTextures,
   createPaperMaterial,
+  getMaterialCacheSize,
   addPaperEdges,
   createCrossPaperTree,
+  createInstancedTreeBatches,
   createPaperMountainRange,
   getBaguaMountainHeight,
   createMountainHikingTrails,
@@ -9019,12 +9241,24 @@ camera.position.set(
   CAMERA_PRESETS.birdEye45.position.z
 );
 
+const isMobileDevice =
+  window.innerWidth <= 900 || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+let qualityMode = (() => {
+  try {
+    const saved = localStorage.getItem('ershui_map_quality');
+    if (saved === 'high' || saved === 'eco') return saved;
+  } catch (_) {}
+  return isMobileDevice ? 'eco' : 'high';
+})();
+
 const renderer = new THREE.WebGLRenderer({
-  antialias: true,
+  antialias: !isMobileDevice || qualityMode === 'high',
   powerPreference: 'high-performance',
 });
 renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setPixelRatio(
+  Math.min(window.devicePixelRatio || 1, qualityMode === 'eco' ? 1.25 : isMobileDevice ? 1.5 : 2)
+);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -9091,12 +9325,24 @@ controls.target.set(
 );
 controls.update();
 
+// 按需渲染與 GPU 標籤髒標記（2D 平面靜止時 0% GPU 消耗；鏡頭靜止時跳過 62 處標籤重算！）
+let needsRender = true;
+let labelsDirty = true;
+let lastLabelPoseSig = '';
+let lastAzimuthDegStr = '';
+function markSceneDirty() {
+  needsRender = true;
+  labelsDirty = true;
+}
+controls.addEventListener('change', markSceneDirty);
+
 // 迷你定格動畫攝影棚柔光（均衡不曝光、立體層次分明＋支援白天／黃昏／夜晚三段切換！）
 const keyLight = new THREE.DirectionalLight('#ffe8c4', 1.55);
 keyLight.position.set(-105, 112, -12);
 keyLight.target.position.set(16, 0, 8);
 keyLight.castShadow = true;
-keyLight.shadow.mapSize.set(4096, 4096);
+const initialShadowSize = qualityMode === 'eco' ? 1024 : isMobileDevice ? 2048 : 4096;
+keyLight.shadow.mapSize.set(initialShadowSize, initialShadowSize);
 keyLight.shadow.camera.left = -130;
 keyLight.shadow.camera.right = 130;
 keyLight.shadow.camera.top = 115;
@@ -9105,7 +9351,7 @@ keyLight.shadow.camera.near = 20;
 keyLight.shadow.camera.far = 360;
 keyLight.shadow.bias = -0.00045;
 keyLight.shadow.normalBias = 0.045;
-keyLight.shadow.radius = 3.6;
+keyLight.shadow.radius = qualityMode === 'eco' ? 2.0 : 3.6;
 scene.add(keyLight, keyLight.target);
 
 const fillLight = new THREE.DirectionalLight('#b5ddff', 0.42);
@@ -9322,6 +9568,7 @@ function setTimeOfDay(mode) {
   document.querySelectorAll('.time-pill[data-time]').forEach((el) => {
     el.classList.toggle('is-active', el.dataset.time === currentTimeOfDay);
   });
+  markSceneDirty();
 }
 
 // 程序化美術紙紋理（全場景共享）
@@ -12818,18 +13065,14 @@ function buildMonochromeMiniHouses(roadCurveMap, extraAvoidCurves, campusZones =
     return { x: p.x, z: p.z, r: lm.isOrigin || lm.id === 29 ? 2.85 : 1.75 };
   });
 
-  // 無色彩半透明磨砂建築材質庫（純白／淺冷灰半透明，絕無彩色！）
-  const wallMats = [
-    createPaperMaterial('#ffffff', { transparent: true, opacity: 0.42 }),
-    createPaperMaterial('#f3f5f8', { transparent: true, opacity: 0.44 }),
-    createPaperMaterial('#e8edf3', { transparent: true, opacity: 0.42 }),
-  ];
-  const roofMats = [
-    createPaperMaterial('#dbe2eb', { transparent: true, opacity: 0.48 }),
-    createPaperMaterial('#cfd8e3', { transparent: true, opacity: 0.48 }),
-    createPaperMaterial('#e4eaf1', { transparent: true, opacity: 0.46 }),
-  ];
-  const winMat = createPaperMaterial('#9aa6b8', { transparent: true, opacity: 0.36 });
+  // 無色彩半透明磨砂建築色票（改採 InstancedMesh 批次繪製，從千餘個獨立 Mesh 縮減為 5 個 Draw Calls！）
+  const wallColors = ['#ffffff', '#f3f5f8', '#e8edf3'];
+  const roofColors = ['#dbe2eb', '#cfd8e3', '#e4eaf1'];
+  const wallBoxList = [];
+  const flatRoofBoxList = [];
+  const gableList = [];
+  const winBoxList = [];
+  const courtList = [];
 
   const placedHouses = [];
   const zoneList = Array.isArray(campusZones) ? campusZones : campusZones ? [campusZones] : [];
@@ -12863,111 +13106,63 @@ function buildMonochromeMiniHouses(roadCurveMap, extraAvoidCurves, campusZones =
     return true;
   };
 
-  // 共用斜頂單元建立器（透明平房與三合院專用）
-  const addTranslucentGable = (parent, w, h, d, ux, uz, wMat, rMat) => {
-    const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wMat);
-    body.position.set(ux, h * 0.5, uz);
-    addPaperEdges(body, 26, '#7c8aa0', 0.32);
-    parent.add(body);
-
-    const roofShape = new THREE.Shape();
-    roofShape.moveTo(-w * 0.54, 0);
-    roofShape.lineTo(w * 0.54, 0);
-    roofShape.lineTo(0, Math.min(0.16, h * 0.52));
-    roofShape.closePath();
-    const roofGeo = new THREE.ExtrudeGeometry(roofShape, { depth: d * 1.06, bevelEnabled: false });
-    roofGeo.translate(0, 0, -d * 0.53);
-    const roof = new THREE.Mesh(roofGeo, rMat);
-    roof.position.set(ux, h, uz);
-    addPaperEdges(roof, 26, '#7c8aa0', 0.32);
-    parent.add(roof);
+  // 共用斜頂單元記錄器（批次蒐集三合院與平房幾何）
+  const pushGable = (px, pz, rotY, w, h, d, ux, uz, wCol, rCol) => {
+    wallBoxList.push({ px, pz, rotY, lx: ux, ly: h * 0.5, lz: uz, sx: w, sy: h, sz: d, col: wCol });
+    gableList.push({
+      px,
+      pz,
+      rotY,
+      lx: ux,
+      ly: h,
+      lz: uz,
+      sx: w * 1.08,
+      sy: Math.min(0.16, h * 0.52),
+      sz: d * 1.06,
+      col: rCol,
+    });
   };
 
   // 類型 1：透明傳統三合院（正身＋左右護龍圍合稻埕）
   const spawnTranslucentSanheyuan = (x, z, rotY) => {
-    const g = new THREE.Group();
-    const wMat = wallMats[Math.floor(rng() * wallMats.length)];
-    const rMat = roofMats[Math.floor(rng() * roofMats.length)];
+    const wCol = wallColors[Math.floor(rng() * wallColors.length)];
+    const rCol = roofColors[Math.floor(rng() * roofColors.length)];
     const s = 0.85 + rng() * 0.32;
-    // 正身（後方主屋）
-    addTranslucentGable(g, 0.72 * s, 0.24 * s, 0.26 * s, 0, -0.22 * s, wMat, rMat);
-    // 左、右護龍（兩側伸手廂房）
-    addTranslucentGable(g, 0.22 * s, 0.18 * s, 0.46 * s, -0.32 * s, 0.08 * s, wMat, rMat);
-    addTranslucentGable(g, 0.22 * s, 0.18 * s, 0.46 * s, 0.32 * s, 0.08 * s, wMat, rMat);
-    // 半透明淡灰前埕底線
-    const court = new THREE.Mesh(
-      new THREE.PlaneGeometry(0.46 * s, 0.42 * s),
-      createPaperMaterial('#eef2f6', { transparent: true, opacity: 0.24 })
-    );
-    court.rotation.x = -Math.PI / 2;
-    court.position.set(0, 0.015, 0.1 * s);
-    g.add(court);
-
-    g.position.set(x, 0.02, z);
-    g.rotation.y = rotY;
-    miniHousesGroup.add(g);
+    pushGable(x, z, rotY, 0.72 * s, 0.24 * s, 0.26 * s, 0, -0.22 * s, wCol, rCol);
+    pushGable(x, z, rotY, 0.22 * s, 0.18 * s, 0.46 * s, -0.32 * s, 0.08 * s, wCol, rCol);
+    pushGable(x, z, rotY, 0.22 * s, 0.18 * s, 0.46 * s, 0.32 * s, 0.08 * s, wCol, rCol);
+    courtList.push({ px: x, pz: z, rotY, lx: 0, ly: 0.015, lz: 0.1 * s, sx: 0.46 * s, sy: 1, sz: 0.42 * s });
     placedHouses.push({ x, z, r: 0.95 });
   };
 
   // 類型 2：透明低矮平房（單層斜頂小屋）
   const spawnTranslucentBungalow = (x, z, rotY) => {
-    const g = new THREE.Group();
-    const wMat = wallMats[Math.floor(rng() * wallMats.length)];
-    const rMat = roofMats[Math.floor(rng() * roofMats.length)];
+    const wCol = wallColors[Math.floor(rng() * wallColors.length)];
+    const rCol = roofColors[Math.floor(rng() * roofColors.length)];
     const w = 0.34 + rng() * 0.16;
     const d = 0.24 + rng() * 0.11;
     const h = 0.16 + rng() * 0.08;
-    addTranslucentGable(g, w, h, d, 0, 0, wMat, rMat);
-
-    const winA = new THREE.Mesh(new THREE.BoxGeometry(w * 0.16, 0.045, 0.012), winMat);
-    winA.position.set(-w * 0.2, h * 0.56, d * 0.5 + 0.004);
-    const winB = winA.clone();
-    winB.position.x = w * 0.2;
-    g.add(winA, winB);
-
-    g.position.set(x, 0.02, z);
-    g.rotation.y = rotY;
-    miniHousesGroup.add(g);
+    pushGable(x, z, rotY, w, h, d, 0, 0, wCol, rCol);
+    winBoxList.push({ px: x, pz: z, rotY, lx: -w * 0.2, ly: h * 0.56, lz: d * 0.5 + 0.004, sx: w * 0.16, sy: 0.045, sz: 0.012 });
+    winBoxList.push({ px: x, pz: z, rotY, lx: w * 0.2, ly: h * 0.56, lz: d * 0.5 + 0.004, sx: w * 0.16, sy: 0.045, sz: 0.012 });
     placedHouses.push({ x, z, r: 0.62 });
   };
 
   // 類型 3：透明 2～3 層樓房／透天厝（平頂女兒牆＋小樓梯間＋多層窗帶）
   const spawnTranslucentTownhouse = (x, z, rotY) => {
-    const g = new THREE.Group();
-    const wMat = wallMats[Math.floor(rng() * wallMats.length)];
-    const rMat = roofMats[Math.floor(rng() * roofMats.length)];
+    const wCol = wallColors[Math.floor(rng() * wallColors.length)];
+    const rCol = roofColors[Math.floor(rng() * roofColors.length)];
     const floors = rng() > 0.45 ? 3 : 2;
     const w = 0.28 + rng() * 0.14;
     const d = 0.24 + rng() * 0.12;
     const h = floors * 0.155 + rng() * 0.05;
 
-    const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wMat);
-    body.position.y = h * 0.5;
-    addPaperEdges(body, 26, '#7c8aa0', 0.34);
-    g.add(body);
-
-    const parapet = new THREE.Mesh(new THREE.BoxGeometry(w + 0.025, 0.036, d + 0.025), rMat);
-    parapet.position.y = h + 0.018;
-    addPaperEdges(parapet, 26, '#7c8aa0', 0.32);
-    g.add(parapet);
-
-    // 頂樓小水塔／樓梯間凸起
-    const stairBox = new THREE.Mesh(new THREE.BoxGeometry(w * 0.38, 0.075, d * 0.38), rMat);
-    stairBox.position.set(-w * 0.16, h + 0.055, -d * 0.14);
-    addPaperEdges(stairBox, 26, '#7c8aa0', 0.3);
-    g.add(stairBox);
-
-    // 各層淡灰窗帶
+    wallBoxList.push({ px: x, pz: z, rotY, lx: 0, ly: h * 0.5, lz: 0, sx: w, sy: h, sz: d, col: wCol });
+    flatRoofBoxList.push({ px: x, pz: z, rotY, lx: 0, ly: h + 0.018, lz: 0, sx: w + 0.025, sy: 0.036, sz: d + 0.025, col: rCol });
+    flatRoofBoxList.push({ px: x, pz: z, rotY, lx: -w * 0.16, ly: h + 0.055, lz: -d * 0.14, sx: w * 0.38, sy: 0.075, sz: d * 0.38, col: rCol });
     for (let fl = 0; fl < floors; fl++) {
-      const wy = 0.09 + fl * 0.145;
-      const winBand = new THREE.Mesh(new THREE.BoxGeometry(w * 0.66, 0.042, 0.012), winMat);
-      winBand.position.set(0, wy, d * 0.5 + 0.004);
-      g.add(winBand);
+      winBoxList.push({ px: x, pz: z, rotY, lx: 0, ly: 0.09 + fl * 0.145, lz: d * 0.5 + 0.004, sx: w * 0.66, sy: 0.042, sz: 0.012 });
     }
-
-    g.position.set(x, 0.02, z);
-    g.rotation.y = rotY;
-    miniHousesGroup.add(g);
     placedHouses.push({ x, z, r: 0.66 });
   };
 
@@ -13051,6 +13246,50 @@ function buildMonochromeMiniHouses(roadCurveMap, extraAvoidCurves, campusZones =
       }
     }
   }
+
+  // 將所有蒐集到的透明裝飾房屋一次性合成 5 個 InstancedMesh（大幅節省 GPU Draw Calls！）
+  const unitBoxGeo = new THREE.BoxGeometry(1, 1, 1);
+  const unitRoofShape = new THREE.Shape();
+  unitRoofShape.moveTo(-0.5, 0);
+  unitRoofShape.lineTo(0.5, 0);
+  unitRoofShape.lineTo(0, 1);
+  unitRoofShape.closePath();
+  const unitGableGeo = new THREE.ExtrudeGeometry(unitRoofShape, { depth: 1, bevelEnabled: false });
+  unitGableGeo.translate(0, 0, -0.5);
+  const unitCourtGeo = new THREE.PlaneGeometry(1, 1);
+  unitCourtGeo.rotateX(-Math.PI / 2);
+
+  const buildHouseBatch = (list, geo, mat, usePerColor) => {
+    if (!list.length) return;
+    const inst = new THREE.InstancedMesh(geo, mat, list.length);
+    const parentObj = new THREE.Object3D();
+    const localObj = new THREE.Object3D();
+    const finalM = new THREE.Matrix4();
+    const c = new THREE.Color();
+    for (let i = 0; i < list.length; i++) {
+      const it = list[i];
+      parentObj.position.set(it.px, 0.02, it.pz);
+      parentObj.rotation.set(0, it.rotY, 0);
+      parentObj.scale.set(1, 1, 1);
+      parentObj.updateMatrix();
+      localObj.position.set(it.lx, it.ly, it.lz);
+      localObj.rotation.set(0, 0, 0);
+      localObj.scale.set(it.sx, it.sy, it.sz);
+      localObj.updateMatrix();
+      finalM.multiplyMatrices(parentObj.matrix, localObj.matrix);
+      inst.setMatrixAt(i, finalM);
+      if (usePerColor && it.col) inst.setColorAt(i, c.set(it.col));
+    }
+    inst.instanceMatrix.needsUpdate = true;
+    if (inst.instanceColor) inst.instanceColor.needsUpdate = true;
+    miniHousesGroup.add(inst);
+  };
+
+  buildHouseBatch(wallBoxList, unitBoxGeo, createPaperMaterial('#ffffff', { transparent: true, opacity: 0.43 }), true);
+  buildHouseBatch(flatRoofBoxList, unitBoxGeo, createPaperMaterial('#ffffff', { transparent: true, opacity: 0.47 }), true);
+  buildHouseBatch(gableList, unitGableGeo, createPaperMaterial('#ffffff', { transparent: true, opacity: 0.47 }), true);
+  buildHouseBatch(winBoxList, unitBoxGeo, createPaperMaterial('#9aa6b8', { transparent: true, opacity: 0.36 }), false);
+  buildHouseBatch(courtList, unitCourtGeo, createPaperMaterial('#eef2f6', { transparent: true, opacity: 0.24 }), false);
 }
 
 function buildGeographicFeatures() {
@@ -13668,7 +13907,16 @@ function buildGeographicFeatures() {
     extraAvoidCurves,
     allCampusZones
   );
-  buildMonochromeMiniHouses(roadCurveMap, extraAvoidCurves, allCampusZones, placedFarmZones);
+  // 延遲至首幀畫面繪製後於空閒時補上背景半透明裝飾屋，讓開頁更快進入可互動狀態！
+  const deferMiniHouses = () => {
+    buildMonochromeMiniHouses(roadCurveMap, extraAvoidCurves, allCampusZones, placedFarmZones);
+    markSceneDirty();
+  };
+  if (typeof requestIdleCallback === 'function') {
+    requestIdleCallback(deferMiniHouses, { timeout: 350 });
+  } else {
+    setTimeout(deferMiniHouses, 60);
+  }
 }
 
 /**
@@ -13926,20 +14174,23 @@ function buildWaterRunningFestival(babaoMainCurve) {
   animatedTugOfWar = { tugRig, teamA, teamB, ref };
 }
 
-/** 建立十字插片紙雕樹群（花旗木鐵道秘境粉紅花海 + 車站後方山麓小樹木 + 八卦山麓綠林 + 河岸樹叢） */
+/** 建立高效率 GPU InstancedMesh 黏土樹群（花旗木鐵道秘境粉紅花海 + 車站後方山麓小樹木 + 八卦山麓綠林 + 河岸樹叢） */
 function buildPapercraftFoliage(jijiCurve, mountainWorldPts, roadCurveMap) {
   const rng = makeRng(202604);
+  const instancedTreeSpecs = [];
 
-  const placePaperTree = (kind, x, z, height, variant, delay) => {
-    const tree = createCrossPaperTree(kind, height, variant, paperTex);
-    tree.rotation.y = rng() * Math.PI;
+  const placePaperTree = (kind, x, z, height, variant) => {
     const terrainY = getBaguaMountainHeight(x, z);
     const baseY = terrainY > 0.15 ? terrainY - 0.15 : 0.04;
-    const h = createFoldHinge(tree, { delay, speed: 7.4, damping: 0.72 });
-    h.pivot.position.set(x, baseY, z);
-    h.state.swayAmp = 0.022;
-    layers.foliage.add(h.pivot);
-    popUpHinges.push(h);
+    instancedTreeSpecs.push({
+      kind,
+      x,
+      y: baseY,
+      z,
+      height,
+      variant,
+      rotY: rng() * Math.PI,
+    });
   };
 
   // 1. 花旗木鐵道秘境（僅配置於林先生廟以東之實景花旗木秘境 → 八堡圳取水口段，嚴格避開員集路一段、水森路、水圳與取水口絕不壓馬路！）
@@ -14082,10 +14333,15 @@ function buildPapercraftFoliage(jijiCurve, mountainWorldPts, roadCurveMap) {
     const z = p.z - (18.0 + rng() * 34.0);
     if (blocksSummitSightline(x, z)) continue;
     const ty = getBaguaMountainHeight(x, z);
-    const tree = createCrossPaperTree(kind, 2.6 + rng() * 2.4, i % 3, paperTex);
-    tree.position.set(x, ty > 0.15 ? ty - 0.18 : 0.05, z);
-    tree.rotation.y = rng() * Math.PI;
-    layers.foliage.add(tree);
+    instancedTreeSpecs.push({
+      kind,
+      x,
+      y: ty > 0.15 ? ty - 0.18 : 0.05,
+      z,
+      height: 2.6 + rng() * 2.4,
+      variant: i % 3,
+      rotY: rng() * Math.PI,
+    });
   }
 
   // 2b. 坑內坑黃花風鈴木花道（合和村坑內路兩側點綴金黃色風鈴木花海！）
@@ -14149,40 +14405,43 @@ function buildPapercraftFoliage(jijiCurve, mountainWorldPts, roadCurveMap) {
 
     placedFoothillTrees.push({ x: fx, z: fz });
     const kind = foothillPlaced % 3 === 0 ? 'pine' : 'green';
-    const smallTree = createCrossPaperTree(kind, 1.05 + rng() * 0.8, foothillPlaced % 3, paperTex);
-    smallTree.position.set(fx, Math.max(0.04, fh - 0.12), fz);
-    smallTree.rotation.y = rng() * Math.PI;
-    layers.foliage.add(smallTree);
+    instancedTreeSpecs.push({
+      kind,
+      x: fx,
+      y: Math.max(0.04, fh - 0.12),
+      z: fz,
+      height: 1.05 + rng() * 0.8,
+      variant: foothillPlaced % 3,
+      rotY: rng() * Math.PI,
+    });
     foothillPlaced++;
   }
 
-  // 3. 濁水溪北岸防風林、鄉鎮外圍綠樹與外圍田野「低調不起眼小樹木」（柔和鼠尾草淡綠，不干擾主視覺）
+  // 一次性以 GPU InstancedMesh 批次建置全部山林、花旗木、風鈴木與山麓小樹（3,400+ Mesh → 僅 7 Draw Calls！）
+  layers.foliage.add(createInstancedTreeBatches(instancedTreeSpecs));
+
+  // 3. 濁水溪北岸防風林、鄉鎮外圍綠樹與外圍田野「低調不起眼小樹木」（同樣採 InstancedMesh 批次繪製，僅 2 Draw Calls！）
   const plainClusters = [
     [-52, 2], [-46, -12], [-34, -18], [-54, 24], [-38, 34],
     [-12, 16], [-18, 22], [14, 24], [28, 36], [56, 42], [74, 40],
     [84, 24], [90, 12], [68, 12], [-22, -6], [34, -8], [46, 2],
   ];
   const subtleTrunkMat = createPaperMaterial('#9e9589', { transparent: true, opacity: 0.65 });
-  const subtleCanopyMats = [
-    createPaperMaterial('#9dc994', { transparent: true, opacity: 0.72 }),
-    createPaperMaterial('#a9d29f', { transparent: true, opacity: 0.68 }),
-    createPaperMaterial('#92be8a', { transparent: true, opacity: 0.72 }),
-  ];
+  const subtleCanopyMat = createPaperMaterial('#ffffff', { transparent: true, opacity: 0.72 });
+  const subtleCanopyCols = ['#9dc994', '#a9d29f', '#92be8a'];
   const subtleTrunkGeo = new THREE.CylinderGeometry(0.045, 0.068, 0.42, 6);
   const subtleCrownGeo = new THREE.SphereGeometry(0.32, 8, 7);
+  const subtleSpecs = [];
 
   const addSubtleOuterTree = (tx, tz, scale, matIdx) => {
-    const tg = new THREE.Group();
-    const trunk = new THREE.Mesh(subtleTrunkGeo, subtleTrunkMat);
-    trunk.position.y = 0.21;
-    const crown = new THREE.Mesh(subtleCrownGeo, subtleCanopyMats[matIdx % subtleCanopyMats.length]);
-    crown.scale.set(1.08, 0.88, 1.08);
-    crown.position.y = 0.56;
-    tg.add(trunk, crown);
-    tg.scale.setScalar(scale);
     const th = getBaguaMountainHeight(tx, tz);
-    tg.position.set(tx, th > 0.05 ? th - 0.04 : 0.02, tz);
-    layers.foliage.add(tg);
+    subtleSpecs.push({
+      x: tx,
+      y: th > 0.05 ? th - 0.04 : 0.02,
+      z: tz,
+      scale,
+      col: subtleCanopyCols[matIdx % subtleCanopyCols.length],
+    });
   };
 
   plainClusters.forEach(([cx, cz], idx) => {
@@ -14199,7 +14458,6 @@ function buildPapercraftFoliage(jijiCurve, mountainWorldPts, roadCurveMap) {
   for (let attempt = 0; attempt < 340 && subtlePlaced < 60; attempt++) {
     const tx = -72 + rng() * 168;
     const tz = -42 + rng() * 90;
-    // 僅配置於外圍區域（避開核心市區）
     if (Math.abs(tx - 2) < 20 && Math.abs(tz - 3) < 16) continue;
     if (getBaguaMountainHeight(tx, tz) > 0.65) continue;
     if (isNearSurroundingTownship(tx, tz, 13.5)) continue;
@@ -14214,6 +14472,31 @@ function buildPapercraftFoliage(jijiCurve, mountainWorldPts, roadCurveMap) {
     if (blocked) continue;
     addSubtleOuterTree(tx, tz, 0.72 + rng() * 0.58, subtlePlaced);
     subtlePlaced++;
+  }
+
+  if (subtleSpecs.length > 0) {
+    const sTrunkInst = new THREE.InstancedMesh(subtleTrunkGeo, subtleTrunkMat, subtleSpecs.length);
+    const sCrownInst = new THREE.InstancedMesh(subtleCrownGeo, subtleCanopyMat, subtleSpecs.length);
+    const sd = new THREE.Object3D();
+    const sc = new THREE.Color();
+    for (let i = 0; i < subtleSpecs.length; i++) {
+      const st = subtleSpecs[i];
+      sd.rotation.set(0, 0, 0);
+      sd.position.set(st.x, st.y + 0.21 * st.scale, st.z);
+      sd.scale.setScalar(st.scale);
+      sd.updateMatrix();
+      sTrunkInst.setMatrixAt(i, sd.matrix);
+
+      sd.position.set(st.x, st.y + 0.56 * st.scale, st.z);
+      sd.scale.set(1.08 * st.scale, 0.88 * st.scale, 1.08 * st.scale);
+      sd.updateMatrix();
+      sCrownInst.setMatrixAt(i, sd.matrix);
+      sCrownInst.setColorAt(i, sc.set(st.col));
+    }
+    sTrunkInst.instanceMatrix.needsUpdate = true;
+    sCrownInst.instanceMatrix.needsUpdate = true;
+    if (sCrownInst.instanceColor) sCrownInst.instanceColor.needsUpdate = true;
+    layers.foliage.add(sTrunkInst, sCrownInst);
   }
 }
 
@@ -14412,18 +14695,31 @@ function pickVisibleLandmarkHit() {
   return null;
 }
 
+let lastHoverCheckTs = 0;
 renderer.domElement.addEventListener('pointermove', (event) => {
+  if (event.buttons > 0) return; // 拖曳旋轉／平移期間免執行滑鼠懸停射線檢測，大幅流暢化！
+  const now = performance.now();
+  if (now - lastHoverCheckTs < 45) return;
+  lastHoverCheckTs = now;
+
   const rect = renderer.domElement.getBoundingClientRect();
   pointerNDC.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
   pointerNDC.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
 
   raycaster.setFromCamera(pointerNDC, camera);
-  hoveredLandmarkId = pickVisibleLandmarkHit();
+  const nextHover = pickVisibleLandmarkHit();
+  if (nextHover !== hoveredLandmarkId) {
+    hoveredLandmarkId = nextHover;
+    markSceneDirty();
+  }
   renderer.domElement.style.cursor = hoveredLandmarkId ? 'pointer' : mapMode === '2d' ? 'grab' : 'crosshair';
 });
 
 renderer.domElement.addEventListener('pointerleave', () => {
-  hoveredLandmarkId = null;
+  if (hoveredLandmarkId !== null) {
+    hoveredLandmarkId = null;
+    markSceneDirty();
+  }
 });
 
 let pointerDownPos = { x: 0, y: 0 };
@@ -14564,6 +14860,7 @@ function setMapMode(mode) {
   btnFlatMode.classList.toggle('is-active', isFlat);
   btn3dMode.classList.toggle('is-active', !isFlat);
   labelsLayer.classList.toggle('is-flat-mode', isFlat);
+  markSceneDirty();
 
   // 平面模式：關閉所有動態特效、漂浮雲朵、列車、水流生物、花瓣、裝飾小房子與小物件，直接定格為清爽靜態平面地圖
   layers.life.visible = !isFlat;
@@ -14791,6 +15088,43 @@ if (btnToggleStatus) {
   btnToggleStatus.addEventListener('click', () => setStatusBarVisible(!isStatusBarVisible));
 }
 
+// 裝置自適應畫質／省電模式切換（動態調整 pixelRatio 與陰影貼圖解析度，即時有感降耗！）
+function setQualityMode(mode) {
+  qualityMode = mode === 'eco' ? 'eco' : 'high';
+  try {
+    localStorage.setItem('ershui_map_quality', qualityMode);
+  } catch (_) {}
+  const maxDpr = qualityMode === 'eco' ? 1.25 : isMobileDevice ? 1.5 : 2;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+
+  const nextShadowSize = qualityMode === 'eco' ? 1024 : isMobileDevice ? 2048 : 4096;
+  if (keyLight.shadow.mapSize.x !== nextShadowSize) {
+    if (keyLight.shadow.map) {
+      keyLight.shadow.map.dispose();
+      keyLight.shadow.map = null;
+    }
+    keyLight.shadow.mapSize.set(nextShadowSize, nextShadowSize);
+    keyLight.shadow.needsUpdate = true;
+  }
+  keyLight.shadow.radius = qualityMode === 'eco' ? 2.0 : 3.6;
+
+  const btnQ = document.getElementById('btn-toggle-quality');
+  if (btnQ) {
+    const ui = tUI();
+    btnQ.textContent = qualityMode === 'eco' ? ui.qualityEco : ui.qualityHigh;
+    btnQ.classList.toggle('is-active', qualityMode === 'high');
+  }
+  markSceneDirty();
+}
+
+const btnToggleQuality = document.getElementById('btn-toggle-quality');
+if (btnToggleQuality) {
+  btnToggleQuality.addEventListener('click', () => {
+    setQualityMode(qualityMode === 'high' ? 'eco' : 'high');
+  });
+}
+
 // 點擊指北針：回正至「左轉 45°」預設方向（平面模式直接定格回正，立體模式平順轉正）
 compassResetBtn.addEventListener('click', () => {
   stopAutoTour();
@@ -14962,6 +15296,7 @@ function selectLandmark(id, flyTo = false, { fromAutoTour = false } = {}) {
 
   // 讓左側清單中對應項目捲動至可見區
   const visibleBtn = targetObj.listBtns.find((b) => b.offsetParent !== null);
+  markSceneDirty();
   if (visibleBtn) {
     visibleBtn.scrollIntoView({ block: 'nearest', behavior: mapMode === '2d' ? 'auto' : 'smooth' });
   }
@@ -15030,6 +15365,7 @@ function updateLabelButtonUI() {
   btnToggleLabels.textContent = labelsMap[labelMode];
   btnToggleLabels.classList.toggle('is-active', labelMode !== 'off');
   labelsLayer.style.display = labelMode === 'off' ? 'none' : 'block';
+  markSceneDirty();
 }
 updateLabelButtonUI();
 
@@ -15059,6 +15395,7 @@ function setCategoryFilter(filterKey) {
   if (isAutoTour) {
     startAutoTour();
   }
+  markSceneDirty();
 }
 
 document.querySelectorAll('.filter-pill[data-filter]').forEach((btn) => {
@@ -15106,6 +15443,7 @@ function setLanguage(lang) {
   setText('settings-time-label', ui.settingsTimeLabel);
   setText('settings-tour-label', ui.settingsTourLabel);
   setText('settings-status-label', ui.settingsStatusLabel);
+  setText('settings-quality-label', ui.settingsQualityLabel);
   setText('settings-github-label', ui.settingsGithubLabel);
   setText('side-panel-title', ui.sideTitle);
   setText('label-row-title', ui.labelRowTitle);
@@ -15142,6 +15480,11 @@ function setLanguage(lang) {
   if (btnToggleStatus) {
     btnToggleStatus.textContent = isStatusBarVisible ? ui.statusShown : ui.statusHidden;
   }
+  const btnQualityLang = document.getElementById('btn-toggle-quality');
+  if (btnQualityLang) {
+    btnQualityLang.textContent = qualityMode === 'eco' ? ui.qualityEco : ui.qualityHigh;
+    btnQualityLang.classList.toggle('is-active', qualityMode === 'high');
+  }
   btnAutoTour.title = ui.btnAutoTourTitle;
   compassResetBtn.title = ui.compassTitle;
 
@@ -15155,6 +15498,7 @@ function setLanguage(lang) {
     hudViewMode.textContent = mapMode === '2d' ? ui.mode2d : ui.mode3dDefault;
   }
   hudControlsHint.textContent = mapMode === '2d' ? ui.hint2d : ui.hint3d;
+  markSceneDirty();
 
   const isCollapsed = sidePanel.classList.contains('is-collapsed');
   btnCollapsePanel.textContent = isCollapsed ? ui.btnExpand : ui.btnCollapse;
@@ -15267,11 +15611,56 @@ function updateZoomLOD() {
   }
 }
 
-function updateFloatingLabels() {
+let landmarkObjById = null;
+let floatingLabelById = null;
+
+function setLabelPosGPU(item, x, y) {
+  const rx = Math.round(x * 2) * 0.5;
+  const ry = Math.round(y * 2) * 0.5;
+  if (item._lastDisplay !== 'flex') {
+    item.el.style.display = 'flex';
+    item._lastDisplay = 'flex';
+  }
+  if (item._lastX !== rx) {
+    item.el.style.setProperty('--lx', `${rx}px`);
+    item._lastX = rx;
+  }
+  if (item._lastY !== ry) {
+    item.el.style.setProperty('--ly', `${ry}px`);
+    item._lastY = ry;
+  }
+}
+
+function hideLabelGPU(item) {
+  if (item._lastDisplay !== 'none') {
+    item.el.style.display = 'none';
+    item._lastDisplay = 'none';
+  }
+}
+
+function updateFloatingLabels(force = false) {
   if (labelMode === 'off') return;
 
   const width = window.innerWidth;
   const height = window.innerHeight;
+  const poseSig = `${camera.position.x.toFixed(2)},${camera.position.y.toFixed(2)},${camera.position.z.toFixed(2)}|${controls.target.x.toFixed(2)},${controls.target.z.toFixed(2)}|${width}x${height}|${mapMode}|${labelMode}|${activeCategoryFilter}|${selectedLandmarkId}|${hoveredLandmarkId}|${currentLang}`;
+  if (!force && !labelsDirty && poseSig === lastLabelPoseSig) return;
+  lastLabelPoseSig = poseSig;
+  labelsDirty = false;
+
+  if (!landmarkObjById || landmarkObjById.size !== landmarkObjects.length) {
+    landmarkObjById = new Map();
+    for (let i = 0; i < landmarkObjects.length; i++) {
+      landmarkObjById.set(landmarkObjects[i].data.id, landmarkObjects[i]);
+    }
+  }
+  if (!floatingLabelById || floatingLabelById.size !== floatingLabels.length) {
+    floatingLabelById = new Map();
+    for (let i = 0; i < floatingLabels.length; i++) {
+      floatingLabelById.set(floatingLabels[i].landmarkId, floatingLabels[i]);
+    }
+  }
+
   const camDist = camera.position.distanceTo(controls.target);
   const isFlat = mapMode === '2d';
   const candidates = [];
@@ -15331,9 +15720,9 @@ function updateFloatingLabels() {
 
   for (let i = 0; i < floatingLabels.length; i++) {
     const item = floatingLabels[i];
-    const lmObj = landmarkObjects.find((o) => o.data.id === item.landmarkId);
+    const lmObj = landmarkObjById.get(item.landmarkId);
     if (!matchesCategoryFilter(item.landmarkData, activeCategoryFilter) || (lmObj && !lmObj.hinge.pivot.visible)) {
-      item.el.style.display = 'none';
+      hideLabelGPU(item);
       continue;
     }
 
@@ -15349,7 +15738,7 @@ function updateFloatingLabels() {
       camDist > 76 &&
       item.priority >= 4
     ) {
-      item.el.style.display = 'none';
+      hideLabelGPU(item);
       continue;
     }
 
@@ -15359,7 +15748,7 @@ function updateFloatingLabels() {
       // 平面模式：直接取用建築本體底緣同高程 (baseX, baseY, baseZ) 投影，零透視視差、絕不跑位，統一置於圖示正下方！
       // 同建築多景點共用完全相同的投影基準點，隨後以固定螢幕像素緊密垂直排列在一起！
       const parentObj = item.landmarkData.sharedModelOf
-        ? landmarkObjects.find((o) => o.data.id === item.landmarkData.sharedModelOf)
+        ? landmarkObjById.get(item.landmarkData.sharedModelOf)
         : lmObj;
       const refObj = parentObj || lmObj;
       const baseX = refObj.hinge.pivot.position.x + (refObj.modelGroup ? refObj.modelGroup.position.x : 0);
@@ -15373,21 +15762,21 @@ function updateFloatingLabels() {
     } else {
       // 立體模式：同建築多景點亦對齊主建築標籤基準點，緊密垂直堆疊顯示不分散！
       const parentLabel = item.landmarkData.sharedModelOf
-        ? floatingLabels.find((fl) => fl.landmarkId === item.landmarkData.sharedModelOf)
+        ? floatingLabelById.get(item.landmarkData.sharedModelOf)
         : null;
       tempVec.copy(parentLabel ? parentLabel.position : item.position);
     }
 
     tempVec.project(camera);
     if (tempVec.z > 1 || tempVec.z < -1) {
-      item.el.style.display = 'none';
+      hideLabelGPU(item);
       continue;
     }
 
     const screenX = (tempVec.x * 0.5 + 0.5) * width;
     const screenY = (-tempVec.y * 0.5 + 0.5) * height;
     if (screenX < -90 || screenX > width + 90 || screenY < -50 || screenY > height + 50) {
-      item.el.style.display = 'none';
+      hideLabelGPU(item);
       continue;
     }
 
@@ -15486,12 +15875,10 @@ function updateFloatingLabels() {
         }
       }
       if (overlaps) {
-        c.item.el.style.display = 'none';
+        hideLabelGPU(c.item);
       } else {
         placed.push(c);
-        c.item.el.style.display = 'flex';
-        c.item.el.style.left = `${c.x}px`;
-        c.item.el.style.top = `${c.y}px`;
+        setLabelPosGPU(c.item, c.x, c.y);
       }
     }
   } else {
@@ -15517,9 +15904,7 @@ function updateFloatingLabels() {
     }
     for (let i = 0; i < candidates.length; i++) {
       const c = candidates[i];
-      c.item.el.style.display = 'flex';
-      c.item.el.style.left = `${c.x}px`;
-      c.item.el.style.top = `${c.y}px`;
+      setLabelPosGPU(c.item, c.x, c.y);
     }
   }
 }
@@ -15549,9 +15934,23 @@ requestAnimationFrame(() => {
 });
 
 const clock = new THREE.Clock();
+let rafId = null;
+
+// 零 GC 共用暫存向量（迴圈內完全不再 new THREE.Vector3()，消除每幀垃圾回收微卡頓！）
+const _animUp = new THREE.Vector3(0, 1, 0);
+const _animOffset = new THREE.Vector3();
+const _animPos = new THREE.Vector3();
+const _animNextPos = new THREE.Vector3();
+const _animTan = new THREE.Vector3();
+const _animHTan = new THREE.Vector3();
+const _animSide = new THREE.Vector3();
 
 function animate() {
-  requestAnimationFrame(animate);
+  if (document.hidden) {
+    rafId = null;
+    return;
+  }
+  rafId = requestAnimationFrame(animate);
 
   const delta = Math.min(clock.getDelta(), 0.05);
   const elapsed = clock.elapsedTime;
@@ -15569,24 +15968,30 @@ function animate() {
 
     camera.position.lerpVectors(cameraTransition.fromPos, cameraTransition.toPos, eased);
     controls.target.lerpVectors(cameraTransition.fromTarget, cameraTransition.toTarget, eased);
+    needsRender = true;
+    labelsDirty = true;
     if (progress >= 1) cameraTransition = null;
   } else if (isAutoTour && mapMode === '3d') {
     // 立體自動導覽停留期間：於山脈前方 180° 範圍內左右柔和擺動觀賞（絕不繞至山後）
-    const offset = camera.position.clone().sub(controls.target);
-    const curAz = Math.atan2(offset.x, offset.z);
+    _animOffset.copy(camera.position).sub(controls.target);
+    const curAz = Math.atan2(_animOffset.x, _animOffset.z);
     const minAz = -Math.PI * 0.65;
     const maxAz = Math.PI * 0.15;
     const stepAz = Math.sin(elapsed * 0.45) * delta * 0.24;
     const nextAz = THREE.MathUtils.clamp(curAz + stepAz, minAz, maxAz);
-    const horizDist = Math.hypot(offset.x, offset.z);
+    const horizDist = Math.hypot(_animOffset.x, _animOffset.z);
     camera.position.set(
       controls.target.x + Math.sin(nextAz) * horizDist,
-      controls.target.y + offset.y,
+      controls.target.y + _animOffset.y,
       controls.target.z + Math.cos(nextAz) * horizDist
     );
   }
 
-  controls.update();
+  const controlsMoved = controls.update();
+  if (controlsMoved) {
+    needsRender = true;
+    labelsDirty = true;
+  }
 
   // 緊湊限制地圖平移邊界，去除多餘外圍空白區域
   if (!cameraTransition) {
@@ -15599,19 +16004,29 @@ function animate() {
       controls.target.z = clampedZ;
       camera.position.x += dx;
       camera.position.z += dz;
+      needsRender = true;
+      labelsDirty = true;
     }
   }
 
-  // 更新動態指北針
-  const azimuth = controls.getAzimuthalAngle();
-  compassDial.style.transform = `rotate(${THREE.MathUtils.radToDeg(azimuth)}deg)`;
+  // 2D 平面模式按需渲染：畫面靜止無操作時直接略過 GPU 繪製與標籤重算（大幅降溫省電！）
+  if (mapMode === '2d' && !needsRender && !cameraTransition) {
+    return;
+  }
+
+  // 更新動態指北針（角度變化時才寫 DOM）
+  const azDegStr = THREE.MathUtils.radToDeg(controls.getAzimuthalAngle()).toFixed(1);
+  if (azDegStr !== lastAzimuthDegStr) {
+    compassDial.style.transform = `rotate(${azDegStr}deg)`;
+    lastAzimuthDegStr = azDegStr;
+  }
 
   // 平面模式：完全不執行額外特效或動畫（純淨靜態地圖）；立體模式才執行完整黏土逐格動態生態與彈跳動畫
   if (mapMode === '3d') {
     // 定格黏土動畫韻律（12fps "on twos" 俏皮逐格節奏，鏡頭旋轉縮放仍維持 60fps 絲滑流暢！）
     const clayElapsed = Math.floor(elapsed * 12) / 12;
 
-    // 更新所有彈簧轉軸（山巒、黏土樹、地標）
+    // 更新所有彈簧轉軸（山巒、地標）
     for (let i = 0; i < popUpHinges.length; i++) {
       popUpHinges[i].update(delta, elapsed);
     }
@@ -15622,20 +16037,19 @@ function animate() {
     }
 
   // 濁水溪與八堡圳可愛黏土小魚、小鴨、大白鵝順流漂遊動畫
-  const upWater = new THREE.Vector3(0, 1, 0);
   for (let i = 0; i < flowParticles.length; i++) {
     const fp = flowParticles[i];
     fp.t = (fp.t + delta * fp.speed) % 1;
-    const pos = fp.curve.getPointAt(fp.t);
-    const nextPos = fp.curve.getPointAt(Math.min(fp.t + 0.015, 0.999));
-    const tan = new THREE.Vector3().subVectors(nextPos, pos).normalize();
-    const side = new THREE.Vector3().crossVectors(tan, upWater).normalize();
+    fp.curve.getPointAt(fp.t, _animPos);
+    fp.curve.getPointAt(Math.min(fp.t + 0.015, 0.999), _animNextPos);
+    _animTan.subVectors(_animNextPos, _animPos).normalize();
+    _animSide.crossVectors(_animTan, _animUp).normalize();
     const sway = fp.swayOffset + Math.sin(clayElapsed * 1.6 + fp.phase) * 0.14;
     const bob = Math.sin(clayElapsed * 4.5 + fp.phase) * 0.03;
-    const px = pos.x + side.x * sway;
-    const pz = pos.z + side.z * sway;
+    const px = _animPos.x + _animSide.x * sway;
+    const pz = _animPos.z + _animSide.z * sway;
     fp.mesh.position.set(px, fp.y + bob, pz);
-    fp.mesh.lookAt(px + tan.x, fp.y + bob, pz + tan.z);
+    fp.mesh.lookAt(px + _animTan.x, fp.y + bob, pz + _animTan.z);
     if (fp.kind === 'fish' && fp.mesh.userData.tail) {
       fp.mesh.userData.tail.rotation.y = Math.sin(clayElapsed * 14 + fp.phase) * 0.5;
     } else {
@@ -15677,13 +16091,13 @@ function animate() {
           0.002,
           0.998
         );
-        const pos = tr.curve.getPointAt(carT);
+        tr.curve.getPointAt(carT, _animPos);
         const aheadT = THREE.MathUtils.clamp(carT + tr.direction * 0.01, 0.001, 0.999);
-        const ahead = tr.curve.getPointAt(aheadT);
+        tr.curve.getPointAt(aheadT, _animNextPos);
 
         const trainBob = Math.abs(Math.sin(clayElapsed * 7.5 + c * 0.9)) * 0.014;
-        tr.cars[c].position.set(pos.x, tr.y + trainBob, pos.z);
-        tr.cars[c].lookAt(ahead.x, tr.y + trainBob, ahead.z);
+        tr.cars[c].position.set(_animPos.x, tr.y + trainBob, _animPos.z);
+        tr.cars[c].lookAt(_animNextPos.x, tr.y + trainBob, _animNextPos.z);
       }
     }
   }
@@ -15723,23 +16137,22 @@ function animate() {
       b.wingL.rotation.z = -flap;
     }
 
-    // 道路移動黏土小汽車與藍色小貨車（帶俏皮天竺鼠車車式微彈搖擺，自動沿立體路橋爬升與下橋！）
-    const upVec = new THREE.Vector3(0, 1, 0);
+    // 道路移動黏土小汽車與藍色小貨車（零 GC 暫存向量＋帶俏皮天竺鼠車車式微彈搖擺！）
     for (let i = 0; i < animatedVehicles.length; i++) {
       const v = animatedVehicles[i];
       v.t += delta * v.speedT * v.dir;
       if (v.t > 0.99) v.t = 0.01;
       else if (v.t < 0.01) v.t = 0.99;
-      const p = v.curve.getPointAt(v.t);
-      const tan = v.curve.getTangentAt(v.t).normalize();
-      const hTan = new THREE.Vector3(tan.x, 0, tan.z).normalize();
-      const side = new THREE.Vector3().crossVectors(hTan, upVec).normalize();
-      const px = p.x + side.x * v.laneOffset;
+      v.curve.getPointAt(v.t, _animPos);
+      v.curve.getTangentAt(v.t, _animTan).normalize();
+      _animHTan.set(_animTan.x, 0, _animTan.z).normalize();
+      _animSide.crossVectors(_animHTan, _animUp).normalize();
+      const px = _animPos.x + _animSide.x * v.laneOffset;
       const vBob = Math.abs(Math.sin(clayElapsed * 9.5 + i * 1.3)) * 0.022;
-      const py = Math.max(v.y, p.y + 0.03) + vBob;
-      const pz = p.z + side.z * v.laneOffset;
+      const py = Math.max(v.y, _animPos.y + 0.03) + vBob;
+      const pz = _animPos.z + _animSide.z * v.laneOffset;
       v.mesh.position.set(px, py, pz);
-      v.mesh.lookAt(px + tan.x * v.dir, py + tan.y * v.dir, pz + tan.z * v.dir);
+      v.mesh.lookAt(px + _animTan.x * v.dir, py + _animTan.y * v.dir, pz + _animTan.z * v.dir);
       v.mesh.rotation.z += Math.sin(clayElapsed * 9.5 + i * 1.3) * 0.045;
     }
 
@@ -15756,16 +16169,16 @@ function animate() {
         ped.t = pedMinT;
         ped.dir = 1;
       }
-      const p = ped.curve.getPointAt(ped.t);
-      const tan = ped.curve.getTangentAt(ped.t).normalize();
-      const hTan = new THREE.Vector3(tan.x, 0, tan.z).normalize();
-      const side = new THREE.Vector3().crossVectors(hTan, upVec).normalize();
+      ped.curve.getPointAt(ped.t, _animPos);
+      ped.curve.getTangentAt(ped.t, _animTan).normalize();
+      _animHTan.set(_animTan.x, 0, _animTan.z).normalize();
+      _animSide.crossVectors(_animHTan, _animUp).normalize();
       const bob = Math.abs(Math.sin(clayElapsed * 8.0 + ped.phase)) * 0.075;
-      const px = p.x + side.x * ped.sideOffset;
-      const py = Math.max(ped.y, p.y + 0.03) + bob;
-      const pz = p.z + side.z * ped.sideOffset;
+      const px = _animPos.x + _animSide.x * ped.sideOffset;
+      const py = Math.max(ped.y, _animPos.y + 0.03) + bob;
+      const pz = _animPos.z + _animSide.z * ped.sideOffset;
       ped.mesh.position.set(px, py, pz);
-      ped.mesh.lookAt(px + tan.x * ped.dir, py + tan.y * ped.dir, pz + tan.z * ped.dir);
+      ped.mesh.lookAt(px + _animTan.x * ped.dir, py + _animTan.y * ped.dir, pz + _animTan.z * ped.dir);
       ped.mesh.rotation.z += Math.sin(clayElapsed * 8.0 + ped.phase) * 0.09;
     }
 
@@ -15842,17 +16255,17 @@ function animate() {
       const wr = animatedWaterRunners[i];
       wr.t += delta * wr.speedT;
       if (wr.t > wr.tEnd) wr.t = wr.tStart + (wr.t - wr.tEnd);
-      const p = wr.curve.getPointAt(wr.t);
-      const tan = wr.curve.getTangentAt(wr.t).normalize();
-      const nx = tan.z;
-      const nz = -tan.x;
-      const px = p.x + nx * wr.laneOffset;
-      const pz = p.z + nz * wr.laneOffset;
+      wr.curve.getPointAt(wr.t, _animPos);
+      wr.curve.getTangentAt(wr.t, _animTan).normalize();
+      const nx = _animTan.z;
+      const nz = -_animTan.x;
+      const px = _animPos.x + nx * wr.laneOffset;
+      const pz = _animPos.z + nz * wr.laneOffset;
       const hop = Math.abs(Math.sin(clayElapsed * 10.5 + wr.phase)) * 0.085;
       wr.mesh.position.set(px, 0.085, pz);
       wr.person.position.y = hop;
       wr.person.rotation.z = Math.sin(clayElapsed * 10.5 + wr.phase) * 0.15;
-      wr.mesh.lookAt(px + tan.x, 0.085, pz + tan.z);
+      wr.mesh.lookAt(px + _animTan.x, 0.085, pz + _animTan.z);
       const splashScale = 0.72 + ((clayElapsed * 2.4 + wr.phase) % 1) * 0.78;
       wr.splash.scale.setScalar(splashScale);
     }
@@ -15910,16 +16323,16 @@ function animate() {
         if (cyc.t > 0.98) cyc.t = 0.02;
         else if (cyc.t < 0.02) cyc.t = 0.98;
       }
-      const p = cyc.curve.getPointAt(cyc.t);
-      const tan = cyc.curve.getTangentAt(cyc.t).normalize();
-      const hTan = new THREE.Vector3(tan.x, 0, tan.z).normalize();
-      const side = new THREE.Vector3().crossVectors(hTan, upVec).normalize();
-      const px = p.x + side.x * cyc.laneOffset;
-      const py = Math.max(cyc.y, p.y + 0.03);
-      const pz = p.z + side.z * cyc.laneOffset;
+      cyc.curve.getPointAt(cyc.t, _animPos);
+      cyc.curve.getTangentAt(cyc.t, _animTan).normalize();
+      _animHTan.set(_animTan.x, 0, _animTan.z).normalize();
+      _animSide.crossVectors(_animHTan, _animUp).normalize();
+      const px = _animPos.x + _animSide.x * cyc.laneOffset;
+      const py = Math.max(cyc.y, _animPos.y + 0.03);
+      const pz = _animPos.z + _animSide.z * cyc.laneOffset;
       cyc.mesh.position.set(px, py, pz);
-      cyc.mesh.lookAt(px + tan.x * cyc.dir, py + tan.y * cyc.dir, pz + tan.z * cyc.dir);
-      cyc.mesh.rotation.z += Math.sin(elapsed * 8.0 + cyc.phase) * 0.06;
+      cyc.mesh.lookAt(px + _animTan.x * cyc.dir, py + _animTan.y * cyc.dir, pz + _animTan.z * cyc.dir);
+      cyc.mesh.rotation.z += Math.sin(clayElapsed * 8.0 + cyc.phase) * 0.06;
     }
 
     // 東彰路與南通路南側農田裡耕作／巡田水的斗笠農夫
@@ -15975,14 +16388,27 @@ function animate() {
   updateZoomLOD();
   renderer.render(scene, camera);
   updateFloatingLabels();
+  needsRender = false;
 }
 
+// 分頁隱藏時自動暫停動畫與渲染，回前景時無縫續播（大幅降低背景耗電！）
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && rafId === null) {
+    clock.getDelta();
+    markSceneDirty();
+    animate();
+  }
+});
+
+// 啟動時同步畫質按鈕文字狀態
+setQualityMode(qualityMode);
 animate();
 
 window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
+  markSceneDirty();
 });
 
 window.__ERSHUI_GEO__ = {
@@ -15993,6 +16419,18 @@ window.__ERSHUI_GEO__ = {
   worldToLatLng,
   setMapMode,
   setTimeOfDay,
+  setQualityMode,
+  getPerfStats: () => ({
+    qualityMode,
+    pixelRatio: renderer.getPixelRatio(),
+    shadowMapSize: keyLight.shadow.mapSize.x,
+    drawCalls: renderer.info.render.calls,
+    triangles: renderer.info.render.triangles,
+    geometries: renderer.info.memory.geometries,
+    textures: renderer.info.memory.textures,
+    cachedMaterials: getMaterialCacheSize(),
+    popUpHinges: popUpHinges.length,
+  }),
   toggleAutoTour: () => btnAutoTour.click(),
 };
 
