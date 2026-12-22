@@ -1247,6 +1247,241 @@
       transform: translateY(-1px);
     }
 
+    /* 🧙‍♂️ 林先生智慧小幫手：可愛軟陶浮動語錄氣泡（純 GPU translate3d 跟隨，點擊可聽二水小知識！） */
+    #master-lin-bubble {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 16;
+      max-width: 245px;
+      padding: 7px 12px 8px;
+      border-radius: 18px;
+      background: #fff9e6;
+      color: #4d3524;
+      border: 2px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 8px 20px rgba(108, 76, 48, 0.24), inset 0 -4px 0 rgba(226, 190, 120, 0.52), inset 0 2px 0 rgba(255, 255, 255, 0.95);
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1.45;
+      pointer-events: auto;
+      cursor: pointer;
+      transform: translate3d(var(--lx, -9999px), var(--ly, -9999px), 0) translate(-50%, -100%);
+      will-change: transform, opacity;
+      opacity: 0;
+      display: none;
+      transition: opacity 0.22s ease;
+    }
+
+    #master-lin-bubble.is-visible {
+      display: block;
+      opacity: 1;
+    }
+
+    #master-lin-bubble::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -8px;
+      width: 14px;
+      height: 14px;
+      background: #fff9e6;
+      border-right: 2px solid rgba(226, 190, 120, 0.55);
+      border-bottom: 2px solid rgba(226, 190, 120, 0.55);
+      transform: translateX(-50%) rotate(45deg);
+      border-radius: 2px;
+    }
+
+    .lin-bubble-head {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 900;
+      color: #b46924;
+      margin-bottom: 2px;
+    }
+
+    body.theme-night #master-lin-bubble {
+      background: #304166;
+      color: #fff3d6;
+      border-color: rgba(255, 224, 140, 0.5);
+      box-shadow: 0 10px 24px rgba(6, 10, 24, 0.55), inset 0 -4px 0 rgba(16, 24, 44, 0.65);
+    }
+
+    body.theme-night #master-lin-bubble::after {
+      background: #304166;
+      border-color: rgba(255, 224, 140, 0.4);
+    }
+
+    body.theme-night .lin-bubble-head {
+      color: #ffd975;
+    }
+
+    /* 🧙‍♂️ 林先生二水人文美食小講堂知識卡（軟陶卡片） */
+    .lin-card {
+      pointer-events: auto;
+      width: 304px;
+      padding: 14px 16px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lin-card.is-visible {
+      display: flex;
+    }
+
+    .lin-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .lin-avatar-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .lin-avatar-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #fff3c4, #ffd166);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 10px rgba(168, 122, 38, 0.28), inset 0 -3px 0 rgba(214, 156, 38, 0.45);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .lin-card-speaker {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .lin-card-sub {
+      font-size: 10px;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    .lin-topic-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .lin-topic-btn {
+      appearance: none;
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      background: var(--page-soft);
+      color: var(--ink);
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 8px 4px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: var(--comic-shadow-sm);
+      transition: transform 0.1s ease, background 0.12s ease;
+    }
+
+    .lin-topic-btn.is-active {
+      background: #ffe07d;
+      color: #4d3524;
+    }
+
+    .lin-fact-box {
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: var(--page-soft);
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      box-shadow: inset 0 2px 5px rgba(138, 108, 78, 0.12);
+    }
+
+    .lin-fact-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .lin-fact-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--ink);
+      margin-bottom: 5px;
+      line-height: 1.35;
+    }
+
+    .lin-fact-body {
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.62;
+    }
+
+    .lin-card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-top: 2px;
+    }
+
+    .lin-action-btn {
+      appearance: none;
+      border: 1.6px solid rgba(255, 255, 255, 0.9);
+      border-radius: 999px;
+      padding: 7px 10px 8px;
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 11.5px;
+      font-weight: 900;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.1s ease, background 0.12s ease;
+    }
+
+    .lin-action-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .lin-action-next {
+      background: #ffe07d;
+      color: #4d3524;
+      box-shadow: 0 5px 11px rgba(180, 134, 38, 0.22), inset 0 -3px 0 rgba(214, 162, 48, 0.48), inset 0 2px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .lin-action-go {
+      background: #57bce8;
+      color: #ffffff;
+      box-shadow: 0 5px 11px rgba(56, 152, 204, 0.25), inset 0 -3px 0 rgba(36, 128, 178, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    @media (max-width: 768px) {
+      .lin-card {
+        position: fixed;
+        left: 9px;
+        right: 9px;
+        bottom: 9px;
+        width: auto;
+        z-index: 36;
+      }
+      #master-lin-bubble {
+        max-width: 195px;
+        font-size: 10.5px;
+      }
+    }
+
     /* 底部狀態列（純顯示目前模式與操作提示） */
     .bottom-bar {
       display: flex;
@@ -1503,7 +1738,7 @@
             二水漫遊指南｜精選 62 處在地景點、美食與便利商店・點擊地標直連 Google 地圖
           </p>
           <p class="brand-credit">
-            <span id="credit-prefix">製作人 涂榮宗 · </span><a class="credit-mail" href="mailto:rog1314@gmail.com">rog1314@gmail.com</a><span id="credit-suffix"> ｜ 更新：2026-12-21 (v1.4)</span>
+            <span id="credit-prefix">製作人 涂榮宗 · </span><a class="credit-mail" href="mailto:rog1314@gmail.com">rog1314@gmail.com</a><span id="credit-suffix"> ｜ 更新：2026-12-22 (v1.5)</span>
           </p>
         </div>
       </div>
@@ -1573,6 +1808,12 @@
             </button>
           </div>
           <div class="settings-row">
+            <span id="settings-lin-label">林先生智慧小幫手</span>
+            <button id="btn-toggle-lin" class="filter-pill is-active" type="button">
+              🧙‍♂️ 啟用中
+            </button>
+          </div>
+          <div class="settings-row">
             <span id="settings-status-label">底部模式提示列</span>
             <button id="btn-toggle-status" class="filter-pill is-active" type="button">
               👁️ 顯示中
@@ -1585,7 +1826,7 @@
             </a>
           </div>
           <div class="settings-footer">
-            <span id="settings-credit-prefix">製作人 涂榮宗 · </span><a href="mailto:rog1314@gmail.com">rog1314@gmail.com</a><span id="settings-credit-suffix"> ｜ 更新：2026-12-21 (v1.4)</span>
+            <span id="settings-credit-prefix">製作人 涂榮宗 · </span><a href="mailto:rog1314@gmail.com">rog1314@gmail.com</a><span id="settings-credit-suffix"> ｜ 更新：2026-12-22 (v1.5)</span>
           </div>
         </div>
       </div>
@@ -1637,7 +1878,45 @@
           📍 開啟 Google 地圖地標 ↗
         </a>
       </section>
+
+      <!-- 🧙‍♂️ 林先生智慧小幫手：點擊林先生開啟二水人文歷史與美食小講堂 -->
+      <section id="lin-knowledge-card" class="paper-panel lin-card" aria-live="polite">
+        <div class="lin-card-top">
+          <div class="lin-avatar-row">
+            <span class="lin-avatar-badge" aria-hidden="true">🧙‍♂️</span>
+            <div>
+              <div id="lin-card-speaker" class="lin-card-speaker">林先生智慧小幫手</div>
+              <div id="lin-card-sub" class="lin-card-sub">二水人文歷史・美食小講堂</div>
+            </div>
+          </div>
+          <button id="lin-card-close" class="detail-close" type="button" aria-label="關閉林先生小講堂">✕</button>
+        </div>
+        <div class="lin-topic-tabs" role="tablist" aria-label="小知識主題分類">
+          <button class="lin-topic-btn is-active" type="button" data-lin-topic="all">✨ 全部</button>
+          <button class="lin-topic-btn" type="button" data-lin-topic="history">🏛️ 歷史</button>
+          <button class="lin-topic-btn" type="button" data-lin-topic="food">🍜 美食</button>
+          <button class="lin-topic-btn" type="button" data-lin-topic="nature">🌿 生態節慶</button>
+        </div>
+        <div class="lin-fact-box">
+          <div class="lin-fact-meta">
+            <span id="lin-fact-cat">🏛️ 人文歷史</span>
+            <span id="lin-fact-counter">1 / 30</span>
+          </div>
+          <h3 id="lin-fact-title" class="lin-fact-title">八堡圳與無名先賢林先生</h3>
+          <p id="lin-fact-body" class="lin-fact-body"></p>
+        </div>
+        <div class="lin-card-actions">
+          <button id="lin-btn-next" class="lin-action-btn lin-action-next" type="button">🎲 再聽一則</button>
+          <button id="lin-btn-goto" class="lin-action-btn lin-action-go" type="button">📍 帶我去看看</button>
+        </div>
+      </section>
     </main>
+
+    <!-- 林先生街道漫步時彈出的可愛幽默語錄氣泡 -->
+    <div id="master-lin-bubble" role="button" tabindex="0" title="點擊林先生聽二水小知識！">
+      <div class="lin-bubble-head"><span>🧙‍♂️</span><span id="lin-bubble-name">林先生</span></div>
+      <div id="lin-bubble-text"></div>
+    </div>
 
     <footer class="bottom-bar">
       <div id="status-pill" class="paper-panel status-pill">
@@ -8563,7 +8842,7 @@ const UI_TEXT = {
     brandTitle: '彰化縣二水鄉觀光地圖',
     brandMeta: '二水漫遊指南｜精選 62 處在地景點、美食與便利商店・點擊地標直連 Google 地圖',
     creditPrefix: '製作人 涂榮宗 · ',
-    creditSuffix: ' ｜ 更新：2026-12-21 (v1.4)',
+    creditSuffix: ' ｜ 更新：2026-12-22 (v1.5)',
     btnFlat: '🗺️ 平面',
     btnFlatTitle: '切換為清爽平面地圖模式（關閉特效與動畫）',
     btn3d: '🧊 立體',
@@ -8584,6 +8863,15 @@ const UI_TEXT = {
     settingsQualityLabel: '畫質與效能',
     qualityHigh: '✨ 精緻高畫質',
     qualityEco: '⚡ 流暢省電',
+    settingsLinLabel: '林先生智慧小幫手',
+    linEnabled: '🧙‍♂️ 啟用中',
+    linDisabled: '💤 已關閉',
+    linSpeaker: '林先生智慧小幫手',
+    linBubbleName: '林先生',
+    linSub: '二水人文歷史・美食小講堂',
+    linNext: '🎲 再聽一則',
+    linGoto: '📍 帶我去看看',
+    linTopics: { all: '✨ 全部', history: '🏛️ 歷史', food: '🍜 美食', nature: '🌿 生態節慶' },
     settingsGithubLabel: 'GitHub 專案',
     statusShown: '👁️ 顯示中',
     statusHidden: '🙈 已隱藏',
@@ -8631,7 +8919,7 @@ const UI_TEXT = {
     brandTitle: 'Ershui Township Travel Map',
     brandMeta: '62 curated local sights, eats & stores · Tap any landmark for Google Maps',
     creditPrefix: 'Created by Tu Jung-Tsung · ',
-    creditSuffix: ' | Updated: 2026-12-21 (v1.4)',
+    creditSuffix: ' | Updated: 2026-12-22 (v1.5)',
     btnFlat: '🗺️ 2D',
     btnFlatTitle: 'Switch to clean 2D flat map (no animations)',
     btn3d: '🧊 3D',
@@ -8652,6 +8940,15 @@ const UI_TEXT = {
     settingsQualityLabel: 'Graphics Quality',
     qualityHigh: '✨ High Quality',
     qualityEco: '⚡ Battery Saver',
+    settingsLinLabel: 'Master Lin Guide',
+    linEnabled: '🧙‍♂️ On',
+    linDisabled: '💤 Off',
+    linSpeaker: 'Master Lin Smart Guide',
+    linBubbleName: 'Master Lin',
+    linSub: 'Ershui Heritage, Culture & Food Trivia',
+    linNext: '🎲 Next Story',
+    linGoto: '📍 Visit Spot',
+    linTopics: { all: '✨ All', history: '🏛️ History', food: '🍜 Food', nature: '🌿 Nature' },
     settingsGithubLabel: 'GitHub Repo',
     statusShown: '👁️ Visible',
     statusHidden: '🙈 Hidden',
@@ -8699,7 +8996,7 @@ const UI_TEXT = {
     brandTitle: '彰化県二水郷 観光マップ',
     brandMeta: '厳選62スポット・グルメ・コンビニ｜ピンをクリックでGoogleマップ連携',
     creditPrefix: '制作：涂榮宗 · ',
-    creditSuffix: ' ｜ 更新：2026-12-21 (v1.4)',
+    creditSuffix: ' ｜ 更新：2026-12-22 (v1.5)',
     btnFlat: '🗺️ 平面',
     btnFlatTitle: 'シンプルな2D平面マップに切替（アニメーション停止）',
     btn3d: '🧊 立体',
@@ -8720,6 +9017,15 @@ const UI_TEXT = {
     settingsQualityLabel: '画質・パフォーマンス',
     qualityHigh: '✨ 高画質',
     qualityEco: '⚡ 軽量省電力',
+    settingsLinLabel: '林先生スマートガイド',
+    linEnabled: '🧙‍♂️ オン',
+    linDisabled: '💤 オフ',
+    linSpeaker: '林先生スマートガイド',
+    linBubbleName: '林先生',
+    linSub: '二水の歴史・文化・グルメ豆知識',
+    linNext: '🎲 次の豆知識',
+    linGoto: '📍 現地を見る',
+    linTopics: { all: '✨ すべて', history: '🏛️ 歴史', food: '🍜 グルメ', nature: '🌿 自然・祭' },
     settingsGithubLabel: 'GitHub プロジェクト',
     statusShown: '👁️ 表示中',
     statusHidden: '🙈 非表示',
@@ -8767,7 +9073,7 @@ const UI_TEXT = {
     brandTitle: '장화현 얼수이향 관광지도',
     brandMeta: '엄선 62곳 명소·맛집·편의점｜마커 클릭 시 Google 지도 바로 연결',
     creditPrefix: '제작: 투룽쭝(涂榮宗) · ',
-    creditSuffix: ' ｜ 업데이트: 2026-12-21 (v1.4)',
+    creditSuffix: ' ｜ 업데이트: 2026-12-22 (v1.5)',
     btnFlat: '🗺️ 평면',
     btnFlatTitle: '깔끔한 2D 평면 지도로 전환 (애니메이션 끄기)',
     btn3d: '🧊 입체',
@@ -8788,6 +9094,15 @@ const UI_TEXT = {
     settingsQualityLabel: '화질 및 성능',
     qualityHigh: '✨ 고화질',
     qualityEco: '⚡ 절전 부드러움',
+    settingsLinLabel: '린선생 스마트 가이드',
+    linEnabled: '🧙‍♂️ 켜짐',
+    linDisabled: '💤 꺼짐',
+    linSpeaker: '린선생 스마트 가이드',
+    linBubbleName: '린선생',
+    linSub: '얼수이 역사·문화·미식 이야기',
+    linNext: '🎲 다음 이야기',
+    linGoto: '📍 명소로 이동',
+    linTopics: { all: '✨ 전체', history: '🏛️ 역사', food: '🍜 미식', nature: '🌿 자연·축제' },
     settingsGithubLabel: 'GitHub 저장소',
     statusShown: '👁️ 표시 중',
     statusHidden: '🙈 숨김',
@@ -14676,6 +14991,27 @@ const pointerNDC = new THREE.Vector2();
 const hudViewMode = document.getElementById('hud-view-mode');
 const hudControlsHint = document.getElementById('hud-controls-hint');
 
+let masterLinHitMeshes = [];
+let masterLinState = null;
+let masterLinEnabled = (() => {
+  try {
+    const saved = localStorage.getItem('ershui_map_master_lin');
+    if (saved === 'false') return false;
+  } catch (_) {}
+  return true;
+})();
+const masterLinBubbleEl = document.getElementById('master-lin-bubble');
+const linBubbleTextEl = document.getElementById('lin-bubble-text');
+const linKnowledgeCard = document.getElementById('lin-knowledge-card');
+
+function pickMasterLinHit() {
+  if (!masterLinEnabled || !masterLinState || !masterLinState.root.visible || masterLinHitMeshes.length === 0) {
+    return false;
+  }
+  const hits = raycaster.intersectObjects(masterLinHitMeshes, false);
+  return hits.length > 0;
+}
+
 function pickVisibleLandmarkHit() {
   const hits = raycaster.intersectObjects(interactiveMeshes, false);
   for (let i = 0; i < hits.length; i++) {
@@ -14707,12 +15043,14 @@ renderer.domElement.addEventListener('pointermove', (event) => {
   pointerNDC.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
 
   raycaster.setFromCamera(pointerNDC, camera);
-  const nextHover = pickVisibleLandmarkHit();
+  const hitLin = pickMasterLinHit();
+  const nextHover = hitLin ? null : pickVisibleLandmarkHit();
   if (nextHover !== hoveredLandmarkId) {
     hoveredLandmarkId = nextHover;
     markSceneDirty();
   }
-  renderer.domElement.style.cursor = hoveredLandmarkId ? 'pointer' : mapMode === '2d' ? 'grab' : 'crosshair';
+  renderer.domElement.style.cursor =
+    hitLin || hoveredLandmarkId ? 'pointer' : mapMode === '2d' ? 'grab' : 'crosshair';
 });
 
 renderer.domElement.addEventListener('pointerleave', () => {
@@ -14735,6 +15073,10 @@ renderer.domElement.addEventListener('pointerup', (e) => {
   pointerNDC.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
   pointerNDC.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
   raycaster.setFromCamera(pointerNDC, camera);
+  if (pickMasterLinHit()) {
+    openMasterLinKnowledge(true);
+    return;
+  }
   const id = pickVisibleLandmarkHit();
   if (id) selectLandmark(id, true);
 });
@@ -14747,7 +15089,7 @@ renderer.domElement.addEventListener('dblclick', (e) => {
   pointerNDC.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
   pointerNDC.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
   raycaster.setFromCamera(pointerNDC, camera);
-  if (pickVisibleLandmarkHit()) return;
+  if (pickMasterLinHit() || pickVisibleLandmarkHit()) return;
   if (!raycaster.ray.intersectPlane(groundClickPlane, groundHitPoint)) return;
 
   stopAutoTour();
@@ -15305,6 +15647,9 @@ function selectLandmark(id, flyTo = false, { fromAutoTour = false } = {}) {
   const { x, z } = targetObj.worldPos;
   renderDetailCardForLandmark(targetObj);
   detailCard.classList.add('is-visible');
+  if (typeof linKnowledgeCard !== 'undefined' && linKnowledgeCard) {
+    linKnowledgeCard.classList.remove('is-visible');
+  }
 
   if (flyTo) {
     const terrainH = getBaguaMountainHeight(x, z);
@@ -15444,7 +15789,25 @@ function setLanguage(lang) {
   setText('settings-tour-label', ui.settingsTourLabel);
   setText('settings-status-label', ui.settingsStatusLabel);
   setText('settings-quality-label', ui.settingsQualityLabel);
+  setText('settings-lin-label', ui.settingsLinLabel);
   setText('settings-github-label', ui.settingsGithubLabel);
+  setText('lin-card-speaker', ui.linSpeaker);
+  setText('lin-card-sub', ui.linSub);
+  setText('lin-bubble-name', ui.linBubbleName);
+  setText('lin-btn-next', ui.linNext);
+  setText('lin-btn-goto', ui.linGoto);
+  document.querySelectorAll('.lin-topic-btn[data-lin-topic]').forEach((btn) => {
+    const tk = btn.dataset.linTopic;
+    if (ui.linTopics && ui.linTopics[tk]) btn.textContent = ui.linTopics[tk];
+  });
+  const btnLinLang = document.getElementById('btn-toggle-lin');
+  if (btnLinLang) {
+    btnLinLang.textContent = masterLinEnabled ? ui.linEnabled : ui.linDisabled;
+    btnLinLang.classList.toggle('is-active', masterLinEnabled);
+  }
+  if (linKnowledgeCard && linKnowledgeCard.classList.contains('is-visible')) {
+    renderMasterLinFact();
+  }
   setText('side-panel-title', ui.sideTitle);
   setText('label-row-title', ui.labelRowTitle);
   setText('metric-dist-label', ui.metricDistLabel);
@@ -15925,6 +16288,931 @@ setLoadProgress(65, '正在建置道路、鐵道與八堡圳水系…');
 buildGeographicFeatures();
 setLoadProgress(92, '正在擺放 62 處二水特色地標…');
 buildLandmarkAnchors();
+
+// ============================================================================
+// 10b. 🧙‍♂️ 林先生智慧小幫手（加強精緻細節超可愛黏土仙人、街道漫步、幽默語錄與 20 則二水人文美食小講堂）
+// ============================================================================
+const linCardCloseBtn = document.getElementById('lin-card-close');
+const linFactCatEl = document.getElementById('lin-fact-cat');
+const linFactCounterEl = document.getElementById('lin-fact-counter');
+const linFactTitleEl = document.getElementById('lin-fact-title');
+const linFactBodyEl = document.getElementById('lin-fact-body');
+const linBtnNext = document.getElementById('lin-btn-next');
+const linBtnGoto = document.getElementById('lin-btn-goto');
+const btnToggleLin = document.getElementById('btn-toggle-lin');
+
+const MASTER_LIN_QUIPS = {
+  zh: [
+    '哎呀，老夫走累了，先來份手心蔥油餅配碗粿！',
+    '籠仔篙是老夫教的，但炒麵淋東泉辣椒醬是二水人自己發明的！',
+    '集集小火車來囉！快拿手機，別像老夫只帶毛筆！',
+    '豐柏步道的台灣獼猴比老夫還會搶點心，千萬別餵食喔！',
+    '跑水節別跑太快，小心草鞋被八堡圳沖去鹿港！',
+    '光文路三大紅磚老洋樓，當年可是二水的時尚大道呢！',
+    '源泉三百年芒果樹長在兩棟屋夾縫，老夫也看傻眼啦！',
+    '點點老夫，送你一則連在地人都不一定知道的二水冷知識！',
+    '松嶺之星還在籌備中，老夫先用仙眼幫大家遠眺八卦山！',
+    '二水白柚配濁水溪螺溪石硯，文雅又多汁～',
+    '走過路過別錯過！點我聽聽二水老街的百年故事～',
+    '剛聞到益興製油的柴火花生油香，老夫肚子都叫啦！',
+    '老夫這把白鬍子飄啊飄，是不是比火車煙還帥？',
+    '三義泉百年大甕蔭油香噴噴，記得假日來或先電話預約！',
+    '旁邊這顆小水靈是八堡圳跟出來散步的，別嚇到牠喔～',
+    '民生路散步好舒服，順便去全聯補瓶涼茶再逛安德宮！',
+    '聽說二水古早麵只有五六日開，老夫算過日子今天別撲空！',
+    '想吃下午茶？光文路水煎包配大腸麵線，再來顆陳記小籠包！',
+    '義香珍的古早味戶口餅好香，老夫藏了兩塊在袖子裡～',
+    '夏天來碗建源水果行的二水豐仁冰，連仙人都透心涼！',
+    '逛完安德宮別急著走，轉進光文路看看百年紅磚洋樓！',
+    '二水火車站前租台單車，騎去源泉看花旗木最愜意啦！',
+    '坑內坑三月黃金風鈴木盛開時，整條路比老夫的腰帶還閃亮！',
+    '庄外花園用在地稻米烤的手作麵包，中午出爐香噴噴！',
+    '張老嚶宅裡頭藏著彰農米糧和草香芭樂，老屋逛起來超有味道！',
+    '小聲告訴你：點一下老夫就能解鎖 30 則二水私房小知識喔！',
+  ],
+  en: [
+    'Phew, walking makes me hungry—time for a crispy Shouxin scallion pancake!',
+    'I taught the bamboo weir craft, but Ershui locals invented pairing noodles with chili sauce!',
+    'Here comes the Jiji train! Grab your phone—I only brought a calligraphy brush!',
+    'Watch your snacks on Fengbai Trail—the wild macaques are faster than this old sage!',
+    'Tap me for 30 fun stories about Ershui’s 300-year history and secret eats!',
+    'Guangwen Road’s three red-brick mansions were Ershui’s roaring 1920s luxury strip!',
+    'Can you smell the wood-fired peanut oil from Yixing Oil Mill? My tummy is rumbling!',
+    'Don’t run too fast at the Water Running Festival or your straw sandals will float away!',
+    'This little water sprite tagged along from Babao Canal—say hi!',
+    'Strolling Minsheng Road is so peaceful—just steps away from Ande Temple and PX Mart!',
+    'Ershui Old-Style Noodles only opens Fri–Sun—good thing this sage checks the calendar!',
+    'White pomelo dried fruit at Sweego and fresh rice bread at Zhuangwai Garden—yum!',
+    'In March, Kengneikeng’s golden trumpet trees shine brighter than my golden sash!',
+    'Tap me anytime to unlock hidden tales of Ershui’s temples, trains & street eats!',
+  ],
+  ja: [
+    'ふぅ、歩き疲れたのう…手心蔥油餅でも食べようかの！',
+    '籠仔篙の知恵はわしが教えたが、焼きそばとチリソースは二水っ子の発明じゃ！',
+    '集集線のかわいい列車が来たぞ！スマホの準備はいいかの？',
+    '豊柏歩道のタイワンザルは素早いぞ、おやつは絶対に与えぬようにな！',
+    'わしをクリックすると、全30話の二水歴史・グルメ豆知識を授けよう！',
+    '光文路の赤レンガ三大洋館は、かつて二水で一番ハイカラな通りじゃった！',
+    '益興製油の薪火ごま油の香り…わしのお腹が鳴ってしまったわい！',
+    '肩のそばでぷかぷか浮くのは八堡圳の水の精じゃ、仲良くしてやっての！',
+    '民生路のお散歩は気持ちいいのう、安德宮や市場もすぐそこじゃ！',
+    '二水古早麵は金・土・日だけの営業じゃぞ、曜日を間違えぬようにな！',
+    '義香珍の昔ながらの戸口餅、わしの袖にこっそり忍ばせておるぞい！',
+    '3月の坑内坑イペー並木は、わしの金の帯よりまぶしく輝くのじゃ！',
+  ],
+  ko: [
+    '허허, 걷다 보니 출출하구나… 서우신 파전병 하나 먹어야겠네!',
+    '바바오 수로는 내가 도왔지만, 볶음면에 칠리소스는 얼수이 주민들 발명이라네!',
+    '지지선 꼬마기차가 오고 있어! 얼른 카메라를 들게나!',
+    '펑바이 등산로 원숭이들은 간식에 빠르니 절대 먹이를 주면 안 된다네!',
+    '나를 클릭하면 30가지 얼수이 역사와 숨은 맛집 이야기를 들려주지!',
+    '광원루의 적벽돌 3대 양옥은 옛날 얼수이 최고의 번화가였다네!',
+    '이싱 방앗간 장작 참기름 냄새가 솔솔… 배에서 꼬르륵 소리가 나는구나!',
+    '어깨 옆에 둥실 떠다니는 꼬마 물정령은 바바오 수로에서 따라왔다네!',
+    '민성루 산책길이 참 평화롭구먼, 안더궁과 시장도 바로 옆이라네!',
+    '얼수이 옛날국수는 금~일요일만 여니 요일을 꼭 확인하게나!',
+    '3월 컹네이컹 황금풍령목 꽃길은 내 황금 허리띠보다 더 눈부시다네!',
+    '언제든 나를 톡 눌러 얼수이 숨은 이야기를 들어보게나!',
+  ],
+};
+
+const MASTER_LIN_NIGHT_QUIPS = {
+  zh: [
+    '天色暗囉！還好老夫杖頭的小燈籠暖呼呼的～',
+    '夜晚的二水好安靜，看看山頭上那顆會臉紅的黏土月亮！',
+    '傍晚去二水車站對面喝碗熱呼呼四神湯最暖胃啦！',
+    '晚上逛民生路，來金歐爸喝碗熱騰騰人蔘雞湯剛剛好！',
+    '看哪！八堡圳旁的小螢火蟲都出來陪老夫散步囉～',
+    '夜風吹拂老白鬍，這正是二水最迷人的慢活夜色！',
+  ],
+  en: [
+    'Night has fallen—good thing my staff lantern keeps the street cozy!',
+    'Look up above Bagua Mountain—even the clay moon is blushing tonight!',
+    'Evening is the best time for a steaming bowl of Station Sishen Soup!',
+    'Fireflies are dancing along Babao Canal tonight—how magical!',
+    'Dinner time on Minsheng Rd.? Kim Oppa’s hot ginseng chicken soup hits the spot!',
+  ],
+  ja: [
+    '日が暮れたのう、わしの杖の提灯がちょうど出番じゃ！',
+    '八卦山の上のお月さまも照れて赤くなっておるぞ！',
+    '夕方は駅前のあつあつ四神湯で温まるのが最高じゃ！',
+    '今夜は八堡圳のホタルもわしと一緒にお散歩じゃのう！',
+  ],
+  ko: [
+    '어느새 밤이 되었군! 지팡이 끝 작은 등불이 딱 쓸모가 있네!',
+    '바과산 위 부끄럼 타는 클레이 달님을 올려다보게나!',
+    '저녁에는 역 앞 따끈한 쓰선탕 한 그릇이 최고라네!',
+    '오늘 밤엔 바바오 수로 반딧불이들도 산책을 나왔구먼!',
+  ],
+};
+
+// 20 則核實過的二水人文歷史、在地美食、自然生態與節慶小知識（每則皆關聯真實地標 ID！）
+const MASTER_LIN_TRIVIA = [
+  {
+    topic: 'history',
+    landmarkId: 7,
+    zh: ['八堡圳與無名先賢「林先生」', '清康熙 48 年（1709），施世榜集資開鑿八堡圳卻屢次引水失敗，傳說一位自稱「林先生」的老者現身繪圖傳授竹編石籠「籠仔篙」工法，成功引濁水溪水灌溉彰化十三堡中的八堡，完工後婉拒重謝飄然離去，鄉民感念立林先生廟永祀，尊稱「台灣大禹」。'],
+    en: ['Babao Canal & the Mysterious Mr. Lin', 'In 1709, Shi Shibang struggled for years to divert the swift Zhuoshui River until a mysterious elder named “Mr. Lin” taught the bamboo-and-cobble weir technique. After irrigating eight districts of Changhua, he refused all reward and vanished—honored ever since at Mr. Lin Temple.'],
+    ja: ['八堡圳と謎の恩人「林先生」', '1709年、濁水渓からの引水に苦戦していた施世榜の前に現れ、竹と石の「籠仔篙」工法を授けた無名の賢人・林先生。完成後は謝礼を辞して去り、今も林先生廟で祀られています。'],
+    ko: ['바바오 수로와 이름 모를 은인 ‘린선생’', '1709년 줘수이강 물길 공사가 난항을 겪을 때 나타나 대나무 돌망태 공법을 전수한 신비한 노인 린선생. 완공 후 사례를 사양하고 떠나, 지금까지 사당에서 기리고 있습니다.'],
+  },
+  {
+    topic: 'history',
+    landmarkId: 8,
+    zh: ['「籠仔篙」是如何馴服濁水溪的？', '濁水溪水流湍急、含沙量高，傳統土堤一沖就垮。林先生傳授的「籠仔篙」是用竹片編成高約數公尺的圓錐形竹籠，裡頭裝滿溪底鵝卵石排成導水壩，既透水減壓又穩固耐沖，三百年來成為台灣農田水利最具代表性的生態工法！'],
+    en: ['How Bamboo Gabions Tamed the River', 'Because the Zhuoshui River runs fierce and silty, earthen dams washed away. Conical bamboo baskets packed with river cobbles (“Long-a-ko”) let water filter through while deflecting the current—a 300-year eco-engineering marvel!'],
+    ja: ['濁水渓を治めた「籠仔篙」の知恵', '急流の濁水渓では土手では流されてしまいます。竹で編んだ円錐形の籠に河原石を詰める「籠仔篙」は、水圧を逃がしながら水流を導く三百年の伝統エコ工法です。'],
+    ko: ['줘수이강을 다스린 대나무 돌망태 ‘룽자고’', '유속이 거센 줘수이강에 흙둑 대신 원뿔형 대나무 바구니에 강돌을 채워 세운 전통 공법으로, 수압을 분산하며 물길을 유도한 300년 생태 수리 지혜입니다.'],
+  },
+  {
+    topic: 'history',
+    landmarkId: 1,
+    zh: ['二水舊地名為何叫「二八水」？', '二水昔稱「二八水」，一說因八堡一圳與八堡二圳在此分流而得名，另一說則源自施世榜開鑿的「八堡圳」加上後來的「十五庄圳（八堡二圳）」合灌濁水溪北岸。到了日治大正 9 年（1920）改制時，才簡化定名為今天的「二水」。'],
+    en: ['Why Ershui Was Once Called “Erbashui”', 'Historically known as “Erbashui” (Two-Eight Water), the name reflects the meeting and splitting of Babao Canal One and Canal Two watering Changhua’s plains. In 1920, the name was shortened to today’s “Ershui.”'],
+    ja: ['旧地名「二八水」の由来', 'かつて二水は「二八水」と呼ばれ、八堡一圳と二圳が分岐し平野を潤す水の要衝だったことに由来します。1920年の行政改編で現在の「二水」となりました。'],
+    ko: ['옛 지명 ‘얼바수이(二八水)’의 유래', '예전에는 바바오 1수로와 2수로가 갈라져 평야를 적시는 곳이라 ‘얼바수이’라 불렸으며, 1920년 행정 개편 때 지금의 ‘얼수이(二水)’로 줄여 부르게 되었습니다.'],
+  },
+  {
+    topic: 'history',
+    landmarkId: 1,
+    zh: ['中台灣罕見的三鐵共舞起點', '二水火車站是台鐵縱貫線與集集支線的交會點，昔日更是台糖五分車糖鐵轉運要衝！旅人只要搭火車到二水，就能一次轉乘集集彩繪小火車，或在站前租台腳踏車沿著鐵道追風賞花。'],
+    en: ['A Historic Three-Rail Junction Town', 'Ershui Station links Taiwan’s Western Main Line with the scenic Jiji Branch Line—and once connected Taiwan Sugar narrow-gauge railways too! Rent a bike right outside the station to chase trains along the bikeway.'],
+    ja: ['かつて三つの鉄道が交わった町', '二水駅は縦貫線と集集支線の乗換駅であり、昔は製糖軽便鉄道（五分車）の拠点でもありました。駅前でレンタサイクルを借りれば列車と並走するサイクリングが楽しめます。'],
+    ko: ['세 갈래 철도가 모였던 철도 마을', '얼수이역은 종관선과 지지 지선의 환승역이자 옛 대만제당 협궤철도의 요충지였습니다. 역 앞에서 자전거를 빌리면 기차와 나란히 달리는 산책이 가능합니다.'],
+  },
+  {
+    topic: 'history',
+    landmarkId: 3,
+    zh: ['「機關車女王」CT278 與比利時台糖 345 號', '二八水水公園裡停放著兩輛國寶級蒸汽火車頭：日製 CT278 曾是台灣最快、外型最優雅的「機關車女王」同型車；旁邊嬌小的台糖 345 號則是遠從比利時進口、服役於彰化糖廠的五分車頭，一旁還能看到退役 F-5E 戰機！'],
+    en: ['Queen of Steam CT278 & Belgian Sugar Rail 345', 'Vintage Locomotive Park preserves two railway legends: the Japanese-built CT278 (sister to Taiwan’s “Queen of Steam”) and the tiny Belgian-made Taiwan Sugar No. 345 narrow-gauge engine—plus a retired F-5E fighter jet!'],
+    ja: ['「機関車の女王」CT278とベルギー製345号', '二八水水公園には流麗なSL「CT278」と、ベルギー製の愛らしい製糖機関車「台糖345号」、さらに退役F-5E戦闘機が仲良く保存展示されています。'],
+    ko: ['‘기관차의 여왕’ CT278과 벨기에제 345호', '구 증기기관차 전시장에는 우아한 증기기관차 CT278과 벨기에에서 들여온 아담한 사탕수수 열차 345호, 그리고 퇴역 F-5E 전투기가 함께 전시되어 있습니다.'],
+  },
+  {
+    topic: 'history',
+    landmarkId: 27,
+    zh: ['光文路「三角仔」三大洋樓與香蕉黃金年代', '日治大正至昭和年間，二水因鐵路轉運集集與南投山產香蕉而商賈雲集！當時張老嚶宅（四拱門洋樓）、鄭鼎宅（英源醫院）與謝毛宅在光文路相繼落成，紅磚洗石子與巴洛克浮雕至今仍訴說百年前的繁華風華。'],
+    en: ['Guangwen Rd. Mansions & the Banana Boom', 'During the 1920s–30s, Ershui boomed as the rail hub shipping Nantou’s famous mountain bananas. Wealthy merchants and Ershui’s first Western doctor built three ornate red-brick mansions—Zhang, Zheng, and Shieh—that still grace Guangwen Rd.'],
+    ja: ['光文路の三大洋館とバナナ黄金期', '1920〜30年代、二水は南投産バナナの鉄道集散地として大いに栄えました。張老嚶宅・鄭鼎宅・謝毛宅の赤レンガ洋館群は、当時の華やかな歴史を今に伝えています。'],
+    ko: ['광원루 3대 양옥과 바나나 황금기', '1920~30년대 얼수이는 난터우 산지 바나나의 철도 집산지로 크게 번영했습니다. 장라오잉·정딩·셰마오 3대 적벽돌 양옥이 지금도 그 화려했던 시대를 보여줍니다.'],
+  },
+  {
+    topic: 'history',
+    landmarkId: 9,
+    zh: ['謝東閔副總統捐老家設農村家政中心', '中華民國前副總統謝東閔出身二水光化村，1972 年慨然捐出故居土地交由實踐大學設立「二水農村家政推廣中心」，幫助在地婦女學習家政與縫紉技藝。園區內至今仍保留淺灰牆面搭配淡藍綠木構的傳統故居小平房與前庭花園。'],
+    en: ['VP Shieh Tung-min’s Gift to Ershui', 'Born in Ershui, former Vice President Shieh Tung-min donated his family home in 1972 to found a rural home-economics center empowering local women. The pale-blue wooden bungalow and cozy front garden remain lovingly preserved.'],
+    ja: ['謝東閔元副総統が寄贈した故居', '二水出身の謝東閔元副総統は1972年、地域の女性支援のため実家を農村家政センターとして寄贈しました。淡い青緑の木造廊下が美しい平屋故居と庭が今も残ります。'],
+    ko: ['셰둥민 전 부총통이 기증한 고택', '얼수이 출신 셰둥민 전 부총통은 1972년 지역 여성을 위해 생가를 농촌가정센터로 기증했습니다. 연청록 목조 기둥의 단층 고택과 앞마당이 지금도 잘 보존되어 있습니다.'],
+  },
+  {
+    topic: 'history',
+    landmarkId: 48,
+    zh: ['八卦山腰 1922 年古剎「二水碧雲禪寺」', '碧雲禪寺創建於日治大正 11 年（1922），原名「蓬萊寺」，為彰化縣登錄歷史建築。舊廟融合傳統閩南佛寺與日治時期和洋建築細節，環境清幽雅靜，站在山腰還能俯瞰二水聚落與田野風光。'],
+    en: ['Century-Old Biyun Zen Temple (1922)', 'Founded in 1922 on the Bagua hillside (originally Penglai Temple), Biyun Zen Temple is a registered Changhua historic monument blending classic Taiwanese temple craft with Japanese-era architectural accents.'],
+    ja: ['1922年創建の歴史古刹「二水碧雲禅寺」', '八卦山の中腹に佇む碧雲禅寺は1922年創建の彰化県歴史建築。伝統仏寺と日本統治時代の和洋意匠が調和する静謐な名刹です。'],
+    ko: ['1922년 창건된 역사 고찰 ‘비윈 선사’', '바과산 중턱에 자리한 비윈 선사는 1922년 세워진 장화현 역사 건축물로, 전통 사찰 양식과 근대 목조 건축미가 어우러진 고즈넉한 곳입니다.'],
+  },
+  {
+    topic: 'food',
+    landmarkId: 30,
+    zh: ['二水人的早餐靈魂：炒麵配綜合湯＋東泉辣椒醬！', '來到二水早上可別只吃吐司！從二水國小前炒麵、陳記炒麵、阿琴炒麵香到市場口炒麵，一大早滿滿油亮麵條淋上古早味肉燥，再大方擠一圈台中彰化人最愛的「東泉辣椒醬」，配碗竹筍湯或豬血湯，就是最道地的二水早晨儀式感！'],
+    en: ['Ershui’s Morning Ritual: Stir-Fried Noodles & Chili Sauce', 'From 5:30 AM, Ershui locals flock to street stalls for savory braised-pork stir-fried noodles drizzled with sweet-savory Dongquan chili sauce and a piping hot bamboo-shoot or pork-blood soup!'],
+    ja: ['二水の朝は「焼きそば＋東泉チリソース」！', '朝5時半から賑わう二水の炒麺文化。肉そぼろたっぷりの麺に甘辛い東泉チリソースをかけ、筍スープと一緒に食べるのが地元流の朝ごはんです！'],
+    ko: ['얼수이 아침의 영혼: 볶음면과 둥취안 칠리소스!', '새벽부터 문을 여는 얼수이 볶음면 가게들! 고기소보로가 올라간 면에 달콤매콤한 둥취안 칠리소스를 듬뿍 뿌려 죽순국과 곁들이는 것이 현지식 아침입니다.'],
+  },
+  {
+    topic: 'food',
+    landmarkId: 10,
+    zh: ['藍色小貨車排隊傳奇「手心蔥油餅」', '停在光文路 61 號的藍色小貨車「手心蔥油餅」是超人氣早市傳奇！老闆娘現擀餅皮塞進滿滿新鮮翠綠蔥花煎到金黃酥脆，假日還會限量推出手工碗粿。因為清晨 6 點開賣、賣完就收，想吃千萬別睡過頭喔！'],
+    en: ['The Blue Truck Legend: Shouxin Scallion Pancake', 'Parked on Guangwen Rd., this famous blue mini-truck hand-rolls dough stuffed generously with fresh green onions from 6:00 AM until sold out (mainly weekends)—plus limited handmade wa-guei!'],
+    ja: ['青い軽トラの朝市伝説「手心蔥油餅」', '光文路の青い軽トラ屋台は朝6時から行列必至！新鮮なネギをたっぷり詰めてサクサクに焼き上げ、売切れ次第終了なので早起き必須です！'],
+    ko: ['파란 트럭의 아침 전설 ‘서우신 파전병’', '광원루 61번지 파란 트럭은 아침 6시부터 줄 서는 인기 맛집입니다. 신선한 파를 듬뿍 넣어 바삭하게 구워내며 재료 소진 시 바로 마감하니 일찍 가셔야 해요!'],
+  },
+  {
+    topic: 'food',
+    landmarkId: 2,
+    zh: ['為何叫「大明火燒麵」？秘密在猛火鍋氣！', '二水老街必吃的「大明火燒麵」，名字聽起來像失火，其實是因為師傅用超高火力大火快炒，讓麵條與高麗菜、肉絲瞬間鎖住獨特的微焦「鍋氣」焦香！吃起來油潤卻不膩，配盤炒蛤蜊或炸蚵嗲超滿足。'],
+    en: ['Why Is It Called “Fire-Wok Noodles”?', 'Daming Fire-Wok Noodles earned its fiery name from blazing-hot wok tossing that sears a smoky, slightly charred aroma (“wok hei”) right into every strand of noodle!'],
+    ja: ['「大明火燒麵」の名前の秘密は強火の香ばしさ！', '強火で一気に炒め上げることで麺に独特の香ばしい「鍋気（焦げ香）」をまとわせるのが看板の秘密。二水老街を代表する名物グルメです。'],
+    ko: ['‘다밍 화소면(불탄 면)’ 이름의 비밀은 불맛!', '센 불로 빠르게 볶아내 면발에 은은하고 구수한 불향(웍헤이)을 입힌 것이 비결입니다. 얼수이 옛거리에서 꼭 맛봐야 할 대표 로컬 맛집이에요.'],
+  },
+  {
+    topic: 'food',
+    landmarkId: 58,
+    zh: ['飄香逾百年的柴火「益興製油工廠」', '員集路四段的益興製油工廠是二水少數保留傳統柴火焙炒的百年「油車間」！老師傅以龍眼木與木材慢火焙炒飽滿花生與黑芝麻，再以老機器壓榨出金黃濃醇的花生油與黑麻油，還沒進門就能聞到滿街堅果香！'],
+    en: ['100+ Years of Wood-Fired Oil at Yixing Mill', 'One of Taiwan’s few remaining wood-fired traditional oil mills, Yixing has roasted peanuts and black sesame over timber fires for over a century—filling the whole street with rich nutty aroma!'],
+    ja: ['百年以上薪火を守る「益興製油工廠」', '昔ながらの薪火焙煎で落花生油と黒ごま油を搾る老舗製油所。店の前を通るだけで香ばしい香りが漂う二水の誇りです。'],
+    ko: ['100년 넘게 장작불을 지키는 ‘이싱 제유 공장’', '전통 장작불로 땅콩과 흑임자를 볶아 기름을 짜는 백년 방앗간으로, 가게 앞을 지나기만 해도 고소한 기름 향기가 가득 퍼집니다.'],
+  },
+  {
+    topic: 'food',
+    landmarkId: 63,
+    zh: ['百年大甕日曝「三義泉和德醬油店」', '隱身文化一巷 61 號的三義泉和德醬油店創立逾百年，堅持選用黑豆古法手工製麴、放入大陶甕日曝發酵 180 天，再以柴火慢熬出甘醇回甘的「蔭油」。假日 09:00–17:00 開放，平日參觀購買記得先電話預約喔！'],
+    en: ['Sun-Brewed Black-Bean Soy Sauce at Sanyiquan', 'Tucked in Wenhua 1st Lane for over a century, Sanyiquan ferments black beans in giant clay vats under the Changhua sun before wood-fire simmering rich soy sauce. Open weekends (call ahead weekdays)!'],
+    ja: ['大甕天日熟成の老舗「三義泉和徳醤油店」', '文化一巷61号で百年以上続く黒豆醤油の醸造所。大甕で天日発酵させ薪火で炊き上げる芳醇な蔭油が名物です（週末営業・平日は要予約）。'],
+    ko: ['100년 항아리 자연숙성 ‘산이취안 간장가게’', '원화1항 61번지에서 100년 넘게 흑두를 큰 항아리에 햇볕 숙성하고 장작불로 달여 깊은 맛의 전통 간장을 빚습니다 (주말 개방, 평일 사전 예약).'],
+  },
+  {
+    topic: 'food',
+    landmarkId: 61,
+    zh: ['濁水溪黑泥孕育的「白柚」與「草香芭樂」', '濁水溪帶來的肥沃黑泥富含礦物質，讓二水成為全台知名的「白柚」與「珍珠芭樂」故鄉！當地青農更採用草生栽培友善農法種出清脆回甘的「草香芭樂」，逛張老嚶宅老街時還能順道採買友善好米與在地農產！'],
+    en: ['Zhuoshui Black-Silt White Pomelos & Herb Guavas', 'Mineral-rich dark silt from the Zhuoshui River makes Ershui famous for juicy white pomelos and crisp, sweet eco-farmed guavas—look for local grains and produce inside historic Zhang Laoying House!'],
+    ja: ['濁水渓の黒泥が育む「白柚」と「草香グァバ」', 'ミネラル豊富な濁水渓の黒土が二水名産のジューシーな白柚と爽やかなグァバを育てます。張老嚶宅内のセレクトショップでも地元農産物に出会えます。'],
+    ko: ['줘수이강 검은 흙이 키운 ‘백유자’와 ‘초향 구아바’', '미네랄이 풍부한 줘수이강 흑토 덕분에 얼수이의 백유자와 친환경 초향 구아바는 유독 아삭하고 달콤합니다. 장라오잉 고택 안 매장에서도 로컬 농산물을 만날 수 있어요.'],
+  },
+  {
+    topic: 'food',
+    landmarkId: 62,
+    zh: ['日治紅磚洋樓裡的炭香「山東蕭記燒餅」', '走進光文路 117 號百年鄭鼎宅（舊英源醫院）騎樓，就能聞到親切老夫妻手工揉製、炭火現烤的甜鹹燒餅香！表皮層層酥脆撒滿白芝麻，早市賣完就收攤，是二水老街最溫暖的人情味早點之一。'],
+    en: ['Charcoal-Baked Flatbread Inside a 1920s Clinic', 'Under the red-brick arcade of historic Zheng Ding House (No. 117 Guangwen Rd.), a warm elderly couple charcoal-bakes flaky sesame sweet & savory Shandong flatbreads every morning until sold out!'],
+    ja: ['赤レンガ洋館の騎楼で焼く「蕭記焼餅」', '光文路117号・鄭鼎宅のアーケード下で老夫婦が炭火焼きするサクサクの胡麻焼餅。甘口も塩味も絶品で、朝市売切れ次第終了の人気店です。'],
+    ko: ['일제기 양옥 회랑에서 굽는 ‘샤오지 화덕빵’', '광원루 117번지 정딩 고택 회랑 안에서 노부부가 숯불에 구워내는 바삭한 참깨 화덕빵! 달콤·짭짤한 맛이 일품이며 아침 소진 시 마감합니다.'],
+  },
+  {
+    topic: 'nature',
+    landmarkId: 46,
+    zh: ['全台獨一無二「二水國際跑水節」為何要穿草鞋？', '每年 11 月在八堡圳舉行的「二水國際跑水節」，源自清代通水「引水人」穿草鞋在湍急水流前奔跑引水的古老祈福儀式！活動期間水閘放水控制在安全水位，讓民眾下水體驗清涼跑水，一旁還能參加趣味黑泥田拔河！'],
+    en: ['Why Runners Wear Straw Sandals at the Water Running Festival', 'Every November, Ershui celebrates its 300-year canal heritage by running right inside Babao Canal! Inspired by Qing-era water-guiding rituals in straw sandals, visitors splash through safe canal currents and join muddy paddy tug-of-war!'],
+    ja: ['毎年11月名物「二水国際跑水節」の秘密', '八堡圳の開通を祝う伝統儀式に由来するお祭り。安全に水位調整された水路の中を草履や靴で駆け抜け、泥田綱引きも楽しめる台湾唯一無二の祭典です！'],
+    ko: ['매년 11월 ‘얼수이 국제 물달리기 축제’의 비밀', '청나라 시대 수로 통수 기원 의식에서 유래한 대만 유일의 축제로, 안전한 수위의 바바오 수로 속을 직접 달리고 진흙 논 줄다리기도 즐길 수 있습니다!'],
+  },
+  {
+    topic: 'nature',
+    landmarkId: 6,
+    zh: ['春季兩大追花黃金期：3月風鈴木、3月底～4月花旗木！', '春天來二水賞花有兩波重頭戲：每年 3 月初合和村「坑內坑」黃花風鈴木綻放如黃金隧道；接著 3 月下旬至 4 月下旬，源泉鐵道旁的粉紅「花旗木（泰國櫻花）」盛開，搭配鮮黃集集小火車經過，美得像動漫場景！'],
+    en: ['Two Spring Flower Waves: Golden March & Pink April', 'Ershui blooms twice each spring! Early March turns Kengneikeng Road into a golden Tabebuia tunnel, followed from late March to late April by pink cassia blossoms framing passing yellow Jiji trains!'],
+    ja: ['二水の春は2大花リレー！3月黄金＆4月ピンク', '3月は坑内坑の黄花風鈴木が黄金トンネルを作り、3月下旬〜4月下旬は源泉のピンク花旗木と黄色い集集線列車が共演する絶景が広がります！'],
+    ko: ['얼수이 봄꽃 2단 릴레이: 3월 황금길 & 4월 핑크 기차!', '3월 초 컹네이컹에 노란 황금풍령목 터널이 피고, 3월 말~4월 말에는 위안취안 철길에 분홍 화기목이 만개해 노란 지지선 기차와 환상적인 풍경을 만듭니다!'],
+  },
+  {
+    topic: 'nature',
+    landmarkId: 47,
+    zh: ['兩棟透天厝夾縫中長出的三百年「天空芒果樹」', '源泉村員集路二段北側有棵樹齡逾三百年的巨型土芒果樹，神奇地矗立在兩棟透天厝的狹窄夾縫中，筆直竄升至六層樓高、宛如撐起巨大綠傘，成為網路爆紅的二水奇景！'],
+    en: ['The 300-Year “Sky Mango Tree” Between Two Houses', 'In Yuanquan Village, a towering 300-year-old native mango tree rises six stories straight through a tiny gap between two townhouses—opening like a giant green umbrella overhead!'],
+    ja: ['民家の隙間から伸びる樹齢300年「天空のマンゴー木」', '源泉村の2棟の住宅の狭い隙間から6階建ての高さへそびえ立つ樹齢300年超の土マンゴー巨木は、二水ならではの不思議な絶景です！'],
+    ko: ['두 집 틈새로 솟은 300년 ‘하늘 망고나무’', '위안취안 마을 두 주택 사이의 좁은 틈을 뚫고 6층 높이로 웅장하게 자라난 수령 300년 토종 망고나무는 얼수이만의 신비로운 명물입니다!'],
+  },
+  {
+    topic: 'nature',
+    landmarkId: 4,
+    zh: ['豐柏「登廟步道」挑夫古道與台灣獼猴守則', '從豐柏廣場出發的「登廟步道」是昔日二水居民挑擔翻越八卦山前往松柏嶺受天宮的百年古道。步道綠蔭涼爽，常能遇見野生台灣獼猴家族，記住「不餵食、不接觸、食物收進背包」就能安心賞猴健行喔！'],
+    en: ['Fengbai Trail & Wild Macaque Etiquette', 'Fengbai’s “Temple-Climbing Trail” was a century-old porter path up Bagua Mountain to Shoutian Temple. Wild Formosan rock macaques live along the trail—keep snacks tucked away and never feed them!'],
+    ja: ['豊柏「登廟歩道」と野生タイワンザル観察マナー', '昔から受天宮への参拝道として親しまれた緑豊かなハイキング道。野生のタイワンザルに出会えますが、餌やり厳禁・食べ物はバッグにしまって楽しみましょう！'],
+    ko: ['펑바이 ‘등묘 산책로’와 야생 원숭이 관람 수칙', '옛 순례길인 바과산 펑바이 등산로에서는 야생 대만 원숭이를 자주 만날 수 있습니다. 먹이를 주지 말고 간식은 가방에 넣어 안전하게 산행하세요!'],
+  },
+  {
+    topic: 'history',
+    landmarkId: 11,
+    zh: ['濁水溪「螺溪石」為何是台灣名硯首選？', '濁水溪上游沖刷而下的「螺溪石」質地細膩溫潤、發墨快且久不乾涸，清代以來便是文人夢寐以求的製硯良材！二水董坐石硯家族三代傳承螺溪石雕技藝，榮獲「臺灣工藝之家」，將傳統石硯昇華為國寶級立體藝術。'],
+    en: ['Why Zhuoshui’s Luoxi Stone Makes Taiwan’s Finest Inkstones', 'Washed down the Zhuoshui River, smooth fine-grained Luoxi stone grinds ink silky-fast without drying out. Three generations of the Dongzuo family in Ershui have elevated it into Taiwan Craft House art!'],
+    ja: ['名硯のふるさと・濁水渓の「螺渓石」', 'キメが細かく墨おり抜群の濁水渓産・螺渓石は古くから文人に愛されてきました。二水の董坐石硯芸術館では三代続く繊細な石硯彫刻が見学できます。'],
+    ko: ['대만 최고 명품 벼루의 비밀 ‘뤄시석’', '줘수이강 상류에서 내려온 뤄시석은 결이 곱고 먹이 잘 갈려 옛 문인들의 사랑을 받았습니다. 얼수이 둥줘 석연 예술관에서 3대째 이어온 조각 예술을 감상해 보세요.'],
+  },
+  {
+    topic: 'history',
+    landmarkId: 29,
+    zh: ['二水老街信仰核心「安德宮」媽祖廟', '坐落於員集路三段 631 號的二水安德宮主祀天上聖母（媽祖），是二水聚落世代相傳的精神支柱。廟口周邊正是傳統早市與老店最密集的美食寶庫，參拜祈福後順路就能把陳記小籠包、炒麵香與市場口美味一次收齊！'],
+    en: ['Ande Mazu Temple: Heart of Ershui Old Street', 'Located on Yuanji Rd. Sec. 3, Ande Temple honors Mazu and has anchored Ershui’s community for generations—surrounded by morning markets, steamed buns, and noodle stalls!'],
+    ja: ['二水老街の守り神「安德宮」媽祖廟', '員集路三段に鎮座する媽祖廟・安德宮は町の信仰の中心。周囲には伝統市場や小籠包・炒麺の名店がぎっしり並んでいます！'],
+    ko: ['얼수이 옛거리의 중심 ‘안더궁’ 마조묘', '위안지루 3단의 안더궁은 마을을 지켜온 마조 사당으로, 주변에 전통시장과 샤오롱바오·볶음면 맛집이 모여 있어 함께 둘러보기 좋습니다!'],
+  },
+  {
+    topic: 'history',
+    landmarkId: 21,
+    zh: ['八卦山南端總廟「松柏嶺受天宮」與古道進香', '創建於清順治 14 年（1657）的松柏嶺受天宮是全台玄天上帝總廟，雖位於南投名間鄉，卻與山腳下的二水緊密相連！昔日二水信眾正是沿著豐柏登廟步道與坑內坑古道徒步上山進香，廟前廣場更能俯瞰整片彰化平原與濁水溪。'],
+    en: ['Songboling Shoutian Temple & Ancient Pilgrimage Trails', 'Founded in 1657 atop Bagua Ridge, Shoutian Temple is Taiwan’s grand ancestral shrine of Xuantian Shangdi—linked directly to Ershui by the historic Fengbai and Kengneikeng hiking trails!'],
+    ja: ['玄天上帝総本山「松柏嶺受天宮」と参拝古道', '1657年創建の受天宮は八卦山南端に佇み、二水から豊柏歩道や坑内坑古道で直結。境内の広場からは彰化平野と濁水渓を一望できます！'],
+    ko: ['바과산 정상의 총본산 ‘쑹바이링 셔우톈궁’', '1657년 창건된 현천상제 총본산 사찰로, 얼수이에서 펑바이·컹네이컹 옛 순례길로 바로 이어지며 앞마당에서 장화 평야가 한눈에 펼쳐집니다!'],
+  },
+  {
+    topic: 'history',
+    landmarkId: 28,
+    zh: ['清順治年間古廟「桃仔宅桃山廟」三太子', '合和村山腳路二段的桃山廟歷史可溯至清順治年間，主祀哪吒三太子（中壇元帥），並同祀兄長金吒與木吒元帥，在全台廟宇中相當難得！鄰近坑內坑步道與風鈴木花道，是山腳聚落的百年守護神。'],
+    en: ['Taoshan Temple’s Rare Three-Brother Deities', 'Tracing back to the 1600s in Hehe Village, Taoshan Temple uniquely enshrines Prince Nezha (Third Prince) alongside his elder brothers Jinzha and Muzha right near Kengneikeng Trail!'],
+    ja: ['清代創建の古廟「桃仔宅桃山廟」', '合和村の桃山廟は清代順治年間から続く古社。哪吒三太子に加え、兄の金吒・木吒元帥もともに祀る珍しい歴史ある廟です。'],
+    ko: ['청나라 시대 고찰 ‘타오산 묘’ 삼태자', '허허 마을 산자락에 자리한 타오산 묘는 청나라 순치 연간부터 이어진 사당으로, 나타 삼태자와 형제 신을 함께 모시는 진귀한 유적입니다.'],
+  },
+  {
+    topic: 'history',
+    landmarkId: 43,
+    zh: ['五十年復古招牌「源泉故事屋（源泉文具行）」', '位在源泉國小對面的「源泉故事屋」，原本是陪伴在地學童半世紀的「源泉文具行」！老店退休後由社區志工接手活化，保留懷舊木窗與老招牌，變成介紹八堡圳文化、農村記憶與友善小農的溫馨據點。'],
+    en: ['50-Year Vintage Shop Reborn: Yuanquan Story House', 'Across from Yuanquan Elementary, a 50-year-old stationery shop was lovingly revived by community volunteers as a cozy cultural hub sharing Babao Canal stories and village memories!'],
+    ja: ['50年の看板を残す「源泉故事屋」', '源泉小学校向かいにあった老舗「源泉文具行」を地元ボランティアが再生。レトロな外観のまま八堡圳や農村文化を伝える交流拠点です。'],
+    ko: ['50년 옛 문구점의 변신 ‘위안취안 스토리하우스’', '초등학교 앞 50년 된 문구점을 마을 주민들이 되살려 옛 간판 그대로 바바오 수로 이야기와 농촌 문화를 나누는 아늑한 문화 공간으로 꾸몄습니다.'],
+  },
+  {
+    topic: 'nature',
+    landmarkId: 5,
+    zh: ['集集支線第一座無人招呼站「源泉車站」', '從二水搭集集小火車出發的第一站就是「源泉車站」！這座沒有站務員的靜謐小站緊鄰二水自行車道與大片稻田，921 後重建的素雅小站體搭配馬賽克拼貼牆，下車步行就能串遊百年芒果樹、故事屋與林先生廟。'],
+    en: ['Yuanquan Station: First Unstaffed Stop on the Jiji Line', 'Just one stop from Ershui, peaceful unstaffed Yuanquan Station sits right beside the bikeway and rice paddies—within walking distance of the 300-year mango tree and Mr. Lin Temple!'],
+    ja: ['集集線最初の無人駅「源泉駅」', '二水駅から1駅目の静かな無人駅。サイクリングロードと田園に寄り添い、百年マンゴー木や源泉故事屋、林先生廟へ歩いて巡れます。'],
+    ko: ['지지선 첫 무인 간이역 ‘위안취안역’', '얼수이역에서 한 정거장 떨어진 조용한 무인역으로 자전거길과 논밭이 펼쳐지며, 300년 망고나무와 린선생 묘까지 걸어서 둘러보기 좋습니다.'],
+  },
+  {
+    topic: 'nature',
+    landmarkId: 19,
+    zh: ['「彰化版天元宮」就在水之心運動公園！', '惠民路旁的水之心運動公園不僅有遮陽沙坑、風雨球場與親子遊戲場，每年春季當園內粉紅花旗木盛開時，與一旁七層深綠飛簷的崇德堂寶塔同框入鏡，浪漫氛圍被旅人封為「彰化版淡水天元宮」！'],
+    en: ['“Changhua’s Tianyuan Temple” at Water Heart Park', 'Water Heart Sports Park has shaded sandpits and playgrounds—and each spring, blooming pink cassia trees framing the neighboring green-eaved pagoda earn it the nickname “Changhua’s Tianyuan Temple”!'],
+    ja: ['「彰化版・天元宮」と呼ばれる水之心運動公園', '芝生や遊具が充実した親子公園。春にピンクの花旗木が咲くと隣の緑瓦の宝塔と重なり、「彰化の天元宮」と親しまれる絶景スポットになります！'],
+    ko: ['‘장화판 톈위안궁’ 물의 마음 운동공원!', '가족 놀이터가 잘 갖춰진 공원으로, 봄철 분홍 화기목이 피어 옆 7층 보탑과 어우러지면 ‘장화의 톈위안궁’이라 불리는 포토 명소가 됩니다!'],
+  },
+  {
+    topic: 'food',
+    landmarkId: 57,
+    zh: ['傳統喜餅老店「二水義香珍」的古早味戶口餅', '員集路四段 103 號的二水義香珍餅行是陪伴無數二水人長大的傳統漢餅老店！必買充滿麥芽與酥油香氣的古早味「戶口餅（女兒餅）」、紮實蛋黃酥與懷舊石頭麵包，清晨 6 點就開門飄香到晚上 10 點！'],
+    en: ['Heritage Bridal Cakes at Yixiangzhen Bakery', 'Open daily from 6 AM to 10 PM on Yuanji Rd. Sec. 4, Yixiangzhen is famous for nostalgic Taiwanese Hukou flaky pastries, salted egg-yolk cakes, and retro stone bread!'],
+    ja: ['老舗中華菓子「二水義香珍」の名物・戸口餅', '朝6時から夜10時まで開く老舗餅行。香ばしい昔ながらの「戸口餅（娘餅）」や蛋黄酥、レトロな石頭パンが地元のお土産に大人気です！'],
+    ko: ['전통 제과 노포 ‘이샹전’의 옛날 후커우빙', '아침 6시부터 밤 10시까지 문을 여는 전통 과자점으로, 고소한 옛날식 페이스트리 ‘후커우빙’과 월병, 추억의 돌빵이 유명합니다!'],
+  },
+  {
+    topic: 'food',
+    landmarkId: 59,
+    zh: ['隱身三十年水果行的限量「二水豐仁冰」', '員集路三段 738 號的建源水果行經營逾三十年，老闆利用新鮮水果手作限量古早味水果冰沙，豪邁鋪上熬得綿密香甜的蜜花豆與古早味花生冰淇淋！因為冰品非每日供應且售完即止，出發前建議先查粉專喔！'],
+    en: ['Hidden Fruit-Shop Gem: Ershui Fengren Shaved Ice', 'Inside 30-year-old Jianyuan Fruit Shop, limited-batch fruit shaved ice comes topped with honeyed pinto beans and rich peanut ice cream (seasonal/limited—check their page first!).'],
+    ja: ['老舗果物店に隠れた名物「二水豐仁冰」', '30年続く建源水果行の中で数量限定販売されるフルーツかき氷。蜜漬け花豆とピーナッツアイスの組み合わせが絶品です（不定期販売のため要確認）。'],
+    ko: ['30년 과일가게 속 숨은 별미 ‘얼수이 펑런빙’', '30년 된 과일가게 안에서 한정 판매하는 옛날 과일 빙수로, 달콤한 꿀강낭콩과 땅콩 아이스크림 조합이 일품입니다 (매일 판매 아님, 사전 확인 권장).'],
+  },
+  {
+    topic: 'food',
+    landmarkId: 17,
+    zh: ['稻田裡的烘焙香：庄外花園米麵包＆8度C熟成烘焙', '別以為鄉間只有傳統麵攤！過圳村的「二水庄外花園」以在地好米烘焙出 Q 彈米麵包（約中午 11:30 後陸續出爐）；修仁村的「8度C熟成烘焙」主打低溫熟成歐日式手作麵包，兩家都是麵包控專程朝聖的二水隱藏版美味！'],
+    en: ['Countryside Artisan Bakeries: Rice Loaves & Cold-Fermented Bread', 'Ershui hides two beloved bakeries: Zhuangwai Garden crafts chewy local rice-flour loaves (fresh around 11:30 AM), while 8°C Aged Bakery specializes in slow cold-fermented European & Japanese breads!'],
+    ja: ['田園に香る絶品パン：庄外花園＆8度C熟成ベーカリー', '地元米を使う「庄外花園（11:30頃焼上）」と低温熟成の「8度C熟成烘焙」、二水の田園にはパン好きが遠方から訪れる名店が2軒も隠れています！'],
+    ko: ['전원 속 숨은 수제 빵집: 좡와이 화원 & 8도C 베이커리', '현지 쌀로 구운 쫄깃한 쌀빵(11:30경 출고)의 ‘좡와이 화원’과 저온숙성 빵 전문 ‘8도C 베이커리’는 빵 마니아들이 찾아오는 얼수이 숨은 명소입니다!'],
+  },
+  {
+    topic: 'food',
+    landmarkId: 53,
+    zh: ['舊穀倉變身農情館 × 清水模白柚體驗館', '沿著員集路三段往源泉方向走，會遇見兩處超好逛的休憩亮點：由農會舊穀倉改建的「八堡圳農情館（借問站）」，以及緊鄰一旁的清水模美學建築「Sweego 水水果饌」，能一次品嚐二水白柚果乾、花果茶並挑選質感伴手禮！'],
+    en: ['Old Granary Info Hub × Architectural Pomelo Tea Pavilion', 'Side by side on Yuanji Rd. Sec. 3 sit the historic granary Babao Agri-Info Center and the sleek concrete-and-glass Sweego Pavilion—perfect for white-pomelo dried fruit, teas, and gifts!'],
+    ja: ['旧穀倉の農情館 × お洒落な白柚カフェ体験館', '員集路三段沿いに並ぶ旧農会倉庫の「八堡圳農情館」と打ち放しコンクリートが映える「Sweego 水水果饌」。白柚ドライフルーツとお茶でひと休みできます！'],
+    ko: ['옛 곡물창고 농정관 × 백유자 감성 체험관', '위안지루 3단에 나란히 자리한 옛 곡물창고 ‘바바오 농정관’과 노출 콘크리트 감성 ‘Sweego 체험관’에서 백유자 건과일과 과일차, 기념품을 즐겨보세요!'],
+  },
+];
+
+let linCurrentTopic = 'all';
+let linCurrentFactIdx = 0;
+let linSeenSet = new Set();
+const _linProjVec = new THREE.Vector3();
+
+/** 打造超可愛公仔級精緻細節軟陶黏土「林先生智慧小幫手」（含飄逸仙帶、雲頭布鞋、水利圖卷、籠仔篙吊飾、發光小燈籠＋身旁飄浮「八堡圳小水靈」！） */
+function createMasterLinHelperMesh() {
+  const root = new THREE.Group();
+  const bodyRig = new THREE.Group();
+  root.add(bodyRig);
+
+  const ivoryRobeMat = createPaperMaterial('#f7fbfd', { roughness: 0.54, bumpScale: 0.08 });
+  const azureMat = createPaperMaterial('#4596d6', { roughness: 0.52, bumpScale: 0.08 });
+  const mintRibbonMat = createPaperMaterial('#8ee3e8', { roughness: 0.48, bumpScale: 0.05 });
+  const deepBlueMat = createPaperMaterial('#274c77', { roughness: 0.56, bumpScale: 0.08 });
+  const goldMat = createPaperMaterial('#f5bc38', { roughness: 0.42, metalness: 0.1, bumpScale: 0.06 });
+  const jadeMat = createPaperMaterial('#4fd493', { roughness: 0.34, bumpScale: 0.05 });
+  const whiteHairMat = createPaperMaterial('#ffffff', { roughness: 0.6, bumpScale: 0.09 });
+  const skinMat = createPaperMaterial('#fde2c8', { roughness: 0.56, bumpScale: 0.06 });
+  const noseMat = createPaperMaterial('#f7c4a5', { roughness: 0.55, bumpScale: 0.04 });
+  const cheekMat = createPaperMaterial('#ff96b5', { roughness: 0.5, bumpScale: 0.04 });
+  const eyeMat = createPaperMaterial('#1b2432', { roughness: 0.16, bumpScale: 0.0 });
+  const sparkleMat = new THREE.MeshBasicMaterial({ color: '#ffffff' });
+  const bambooMat = createPaperMaterial('#9e6b3b', { roughness: 0.6, bumpScale: 0.09 });
+  const bambooNodeMat = createPaperMaterial('#7a4e26', { roughness: 0.64, bumpScale: 0.08 });
+  const gourdMat = createPaperMaterial('#f2ae35', { roughness: 0.42, bumpScale: 0.07 });
+  const redRibbonMat = createPaperMaterial('#f04e5a', { roughness: 0.52, bumpScale: 0.05 });
+
+  // 繪製迷你手繪「八堡圳水利圖卷」貼圖
+  const scrollCanvas = document.createElement('canvas');
+  scrollCanvas.width = 128;
+  scrollCanvas.height = 64;
+  const sctx = scrollCanvas.getContext('2d');
+  sctx.fillStyle = '#faecc8';
+  sctx.fillRect(0, 0, 128, 64);
+  sctx.strokeStyle = '#3b9cd8';
+  sctx.lineWidth = 4;
+  sctx.beginPath();
+  sctx.moveTo(8, 36);
+  sctx.bezierCurveTo(38, 16, 78, 52, 120, 26);
+  sctx.stroke();
+  sctx.strokeStyle = '#6ec490';
+  sctx.lineWidth = 3;
+  sctx.beginPath();
+  sctx.moveTo(14, 18);
+  sctx.quadraticCurveTo(54, 4, 96, 18);
+  sctx.stroke();
+  sctx.fillStyle = '#c94a38';
+  sctx.fillRect(98, 38, 12, 12); // 可愛朱紅小印章
+  const scrollTex = new THREE.CanvasTexture(scrollCanvas);
+  scrollTex.colorSpace = THREE.SRGBColorSpace;
+  const scrollMat = createPaperMaterial('#ffffff', { map: scrollTex, roughness: 0.68, bumpScale: 0.04 });
+
+  // 0. 腳下可愛微光軟陶仙雲雙環（溫潤柔和、辨識度滿分！）
+  const auraRing = new THREE.Mesh(
+    new THREE.RingGeometry(0.32, 0.45, 28),
+    new THREE.MeshBasicMaterial({ color: '#ffe285', transparent: true, opacity: 0.6, side: THREE.DoubleSide })
+  );
+  auraRing.rotation.x = -Math.PI / 2;
+  auraRing.position.y = 0.03;
+  root.add(auraRing);
+
+  // 1. 可愛會輪流邁步的胖胖雲頭布鞋（深藍鞋身＋純白圓翹雲頭鞋尖！）
+  const makeCloudShoe = (sx, sz) => {
+    const shoeGroup = new THREE.Group();
+    const base = new THREE.Mesh(new THREE.SphereGeometry(0.088, 12, 8), deepBlueMat);
+    base.scale.set(0.86, 0.62, 1.34);
+    base.castShadow = true;
+    const toe = new THREE.Mesh(new THREE.SphereGeometry(0.048, 10, 8), whiteHairMat);
+    toe.position.set(0, 0.012, 0.095);
+    shoeGroup.add(base, toe);
+    shoeGroup.position.set(sx, 0.056, sz);
+    return shoeGroup;
+  };
+  const leftFoot = makeCloudShoe(-0.105, 0.03);
+  const rightFoot = makeCloudShoe(0.105, -0.03);
+  bodyRig.add(leftFoot, rightFoot);
+
+  // 2. 層次精緻天藍雲肩仙人道袍＋金線滾邊＋胸前水波徽章＋金腰帶玉環流蘇＋背後飄逸仙帶！
+  const robe = new THREE.Mesh(new THREE.CylinderGeometry(0.195, 0.325, 0.62, 18), ivoryRobeMat);
+  robe.position.y = 0.37;
+  robe.castShadow = true;
+  robe.receiveShadow = true;
+
+  const hemTrim = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.03, 8, 20), azureMat);
+  hemTrim.rotation.x = Math.PI / 2;
+  hemTrim.position.y = 0.09;
+
+  const hemGold = new THREE.Mesh(new THREE.TorusGeometry(0.308, 0.015, 6, 20), goldMat);
+  hemGold.rotation.x = Math.PI / 2;
+  hemGold.position.y = 0.125;
+
+  // 天藍雲肩披領＋金色滾邊
+  const capelet = new THREE.Mesh(new THREE.CylinderGeometry(0.215, 0.275, 0.165, 18), azureMat);
+  capelet.position.y = 0.61;
+  capelet.castShadow = true;
+  const capeGold = new THREE.Mesh(new THREE.TorusGeometry(0.272, 0.017, 6, 20), goldMat);
+  capeGold.rotation.x = Math.PI / 2;
+  capeGold.position.y = 0.532;
+
+  const lapel = new THREE.Mesh(new THREE.BoxGeometry(0.145, 0.44, 0.075), azureMat);
+  lapel.position.set(0, 0.41, 0.185);
+
+  // 胸前可愛圓形金色水波仙徽
+  const chestBadge = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 0.02, 12), goldMat);
+  chestBadge.rotation.x = Math.PI / 2;
+  chestBadge.position.set(0, 0.54, 0.228);
+  const chestGem = new THREE.Mesh(new THREE.SphereGeometry(0.028, 10, 8), jadeMat);
+  chestGem.position.set(0, 0.54, 0.242);
+
+  // 金黃腰帶＋玉環＋紅繩結流蘇
+  const sash = new THREE.Mesh(new THREE.TorusGeometry(0.232, 0.04, 8, 20), goldMat);
+  sash.rotation.x = Math.PI / 2;
+  sash.position.y = 0.41;
+
+  const jadeRing = new THREE.Mesh(new THREE.TorusGeometry(0.042, 0.016, 8, 14), jadeMat);
+  jadeRing.position.set(-0.075, 0.32, 0.265);
+  const knotBead = new THREE.Mesh(new THREE.SphereGeometry(0.022, 8, 8), redRibbonMat);
+  knotBead.position.set(-0.075, 0.365, 0.265);
+  const tassel = new THREE.Mesh(new THREE.ConeGeometry(0.028, 0.105, 8), redRibbonMat);
+  tassel.position.set(-0.075, 0.235, 0.265);
+
+  // 飄逸繞肩仙帶（拱於背後與雙肩的粉嫩湖水藍絲帶，仙氣爆棚！）
+  const ribbonCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(-0.34, 0.34, 0.02),
+    new THREE.Vector3(-0.36, 0.66, -0.14),
+    new THREE.Vector3(0, 0.92, -0.26),
+    new THREE.Vector3(0.36, 0.66, -0.14),
+    new THREE.Vector3(0.34, 0.34, 0.02),
+  ]);
+  const celestialRibbon = new THREE.Mesh(
+    new THREE.TubeGeometry(ribbonCurve, 26, 0.024, 8, false),
+    mintRibbonMat
+  );
+  celestialRibbon.castShadow = true;
+
+  bodyRig.add(robe, hemTrim, hemGold, capelet, capeGold, lapel, chestBadge, chestGem, sash, jadeRing, knotBead, tassel, celestialRibbon);
+
+  // 3. 左寬袖＋展開繪有八堡圳藍波的迷你水利圖卷
+  const leftArm = new THREE.Group();
+  leftArm.position.set(-0.23, 0.58, 0.02);
+  const sleeveL = new THREE.Mesh(new THREE.ConeGeometry(0.125, 0.31, 12), ivoryRobeMat);
+  sleeveL.position.set(-0.06, -0.09, 0.06);
+  sleeveL.rotation.set(0.45, 0, -0.46);
+  sleeveL.castShadow = true;
+  const cuffL = new THREE.Mesh(new THREE.TorusGeometry(0.108, 0.022, 6, 14), azureMat);
+  cuffL.position.set(-0.11, -0.17, 0.12);
+  cuffL.rotation.set(0.5, 0, -0.46);
+  const handL = new THREE.Mesh(new THREE.SphereGeometry(0.058, 10, 8), skinMat);
+  handL.position.set(-0.12, -0.18, 0.155);
+
+  const scrollBody = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.048, 0.3, 12), scrollMat);
+  scrollBody.rotation.z = Math.PI * 0.34;
+  scrollBody.position.set(-0.15, -0.17, 0.195);
+  const scrollCapA = new THREE.Mesh(new THREE.SphereGeometry(0.052, 8, 8), goldMat);
+  scrollCapA.position.set(-0.28, -0.095, 0.195);
+  const scrollCapB = new THREE.Mesh(new THREE.SphereGeometry(0.052, 8, 8), goldMat);
+  scrollCapB.position.set(-0.02, -0.245, 0.195);
+  leftArm.add(sleeveL, cuffL, handL, scrollBody, scrollCapA, scrollCapB);
+  bodyRig.add(leftArm);
+
+  // 4. 右寬袖＋分節竹杖＋胖胖金葫蘆＋迷你籠仔篙小吊飾＋發光紅金小燈籠！
+  const rightArm = new THREE.Group();
+  rightArm.position.set(0.23, 0.58, 0.02);
+  const sleeveR = new THREE.Mesh(new THREE.ConeGeometry(0.125, 0.31, 12), ivoryRobeMat);
+  sleeveR.position.set(0.06, -0.09, 0.06);
+  sleeveR.rotation.set(0.45, 0, 0.46);
+  sleeveR.castShadow = true;
+  const cuffR = new THREE.Mesh(new THREE.TorusGeometry(0.108, 0.022, 6, 14), azureMat);
+  cuffR.position.set(0.11, -0.17, 0.12);
+  cuffR.rotation.set(0.5, 0, 0.46);
+  const handR = new THREE.Mesh(new THREE.SphereGeometry(0.058, 10, 8), skinMat);
+  handR.position.set(0.12, -0.18, 0.155);
+
+  const staff = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.032, 1.28, 10), bambooMat);
+  staff.position.set(0.16, 0.09, 0.18);
+  staff.castShadow = true;
+  // 竹杖竹節環
+  [-0.3, -0.02, 0.26, 0.52].forEach((ny) => {
+    const node = new THREE.Mesh(new THREE.TorusGeometry(0.031, 0.009, 6, 10), bambooNodeMat);
+    node.rotation.x = Math.PI / 2;
+    node.position.set(0.16, ny, 0.18);
+    rightArm.add(node);
+  });
+  const staffCrook = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.024, 8, 14, Math.PI * 1.18), bambooMat);
+  staffCrook.position.set(0.16, 0.73, 0.255);
+  staffCrook.rotation.y = Math.PI * 0.5;
+
+  // 胖胖雙球金葫蘆＋紅蝴蝶結
+  const gourdBot = new THREE.Mesh(new THREE.SphereGeometry(0.072, 12, 10), gourdMat);
+  gourdBot.position.set(0.22, 0.46, 0.22);
+  const gourdTop = new THREE.Mesh(new THREE.SphereGeometry(0.046, 10, 8), gourdMat);
+  gourdTop.position.set(0.22, 0.555, 0.22);
+  const gourdTie = new THREE.Mesh(new THREE.TorusGeometry(0.044, 0.015, 6, 10), redRibbonMat);
+  gourdTie.rotation.x = Math.PI / 2;
+  gourdTie.position.set(0.22, 0.51, 0.22);
+
+  // 迷你籠仔篙小吊飾（象徵治水傳奇！）
+  const miniWeir = new THREE.Mesh(new THREE.ConeGeometry(0.042, 0.09, 7), createPaperMaterial('#d8a85c'));
+  miniWeir.position.set(0.11, 0.43, 0.23);
+
+  // 杖頭發光暖黃小燈籠＋紅帽＋金流蘇
+  const lanternMat = createPaperMaterial('#ffe38a', {
+    emissive: '#ffb74d',
+    emissiveIntensity: 0.78,
+    roughness: 0.38,
+    bumpScale: 0.04,
+  });
+  const lanternBulb = new THREE.Mesh(new THREE.SphereGeometry(0.074, 12, 10), lanternMat);
+  lanternBulb.scale.set(0.94, 1.16, 0.94);
+  lanternBulb.position.set(0.16, 0.63, 0.35);
+  const lanternCapTop = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.048, 0.024, 10), redRibbonMat);
+  lanternCapTop.position.set(0.16, 0.718, 0.35);
+  const lanternCapBot = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.038, 0.022, 10), redRibbonMat);
+  lanternCapBot.position.set(0.16, 0.542, 0.35);
+  const lanternTassel = new THREE.Mesh(new THREE.ConeGeometry(0.018, 0.065, 6), goldMat);
+  lanternTassel.position.set(0.16, 0.495, 0.35);
+  rightArm.add(
+    sleeveR,
+    cuffR,
+    handR,
+    staff,
+    staffCrook,
+    gourdBot,
+    gourdTop,
+    gourdTie,
+    miniWeir,
+    lanternBulb,
+    lanternCapTop,
+    lanternCapBot,
+    lanternTassel
+  );
+  bodyRig.add(rightArm);
+
+  // 5. 超級可愛圓滾滾 Q 版老仙人頭（雙星光水靈大眼、雲朵白眉、粉嫩腮紅、微笑嘴、五球蓬鬆長白鬍鬚＋蓮花玉冠金簪！）
+  const headGroup = new THREE.Group();
+  headGroup.position.set(0, 0.9, 0.02);
+
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.26, 20, 16), skinMat);
+  head.scale.set(1.06, 0.97, 1.0);
+  head.castShadow = true;
+  headGroup.add(head);
+
+  // 圓圓福氣小耳朵與可愛小圓鼻
+  [-1, 1].forEach((side) => {
+    const ear = new THREE.Mesh(new THREE.SphereGeometry(0.056, 10, 8), skinMat);
+    ear.position.set(side * 0.258, -0.015, -0.01);
+    headGroup.add(ear);
+  });
+  const nose = new THREE.Mesh(new THREE.SphereGeometry(0.036, 10, 8), noseMat);
+  nose.scale.set(1.1, 0.9, 0.9);
+  nose.position.set(0, -0.02, 0.254);
+  headGroup.add(nose);
+
+  // 水汪汪黑豆大眼（一大一小雙星光高光點！）＋蓬鬆雲朵彎白眉＋雙層粉嫩腮紅
+  [-1, 1].forEach((side) => {
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.042, 12, 10), eyeMat);
+    eye.position.set(side * 0.088, 0.028, 0.23);
+    const glintBig = new THREE.Mesh(new THREE.SphereGeometry(0.015, 8, 6), sparkleMat);
+    glintBig.position.set(side * 0.078, 0.044, 0.264);
+    const glintSmall = new THREE.Mesh(new THREE.SphereGeometry(0.008, 6, 6), sparkleMat);
+    glintSmall.position.set(side * 0.1, 0.016, 0.266);
+
+    const browA = new THREE.Mesh(new THREE.SphereGeometry(0.028, 8, 8), whiteHairMat);
+    browA.scale.set(1.5, 0.85, 0.85);
+    browA.position.set(side * 0.082, 0.105, 0.228);
+    browA.rotation.z = -side * 0.18;
+    const browB = new THREE.Mesh(new THREE.SphereGeometry(0.024, 8, 8), whiteHairMat);
+    browB.position.set(side * 0.122, 0.096, 0.214);
+
+    const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.054, 10, 8), cheekMat);
+    cheek.scale.set(1.28, 0.72, 0.48);
+    cheek.position.set(side * 0.145, -0.04, 0.206);
+    headGroup.add(eye, glintBig, glintSmall, browA, browB, cheek);
+  });
+
+  // 笑瞇瞇甜笑小嘴＋俏皮微翹白八字鬍＋五球棉花糖軟陶長白鬍鬚！
+  const smile = new THREE.Mesh(new THREE.TorusGeometry(0.042, 0.013, 8, 12, Math.PI), redRibbonMat);
+  smile.rotation.z = Math.PI;
+  smile.position.set(0, -0.068, 0.242);
+  headGroup.add(smile);
+
+  [-1, 1].forEach((side) => {
+    const stache = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), whiteHairMat);
+    stache.scale.set(1.55, 0.72, 0.75);
+    stache.position.set(side * 0.075, -0.076, 0.246);
+    stache.rotation.z = -side * 0.28;
+    const stacheCurl = new THREE.Mesh(new THREE.SphereGeometry(0.032, 8, 8), whiteHairMat);
+    stacheCurl.position.set(side * 0.15, -0.062, 0.225);
+    headGroup.add(stache, stacheCurl);
+  });
+  const beardMain = new THREE.Mesh(new THREE.ConeGeometry(0.165, 0.37, 14), whiteHairMat);
+  beardMain.rotation.x = Math.PI;
+  beardMain.position.set(0, -0.25, 0.206);
+  beardMain.castShadow = true;
+  [
+    [-0.08, -0.15, 0.215, 0.086],
+    [0.08, -0.15, 0.215, 0.086],
+    [0, -0.19, 0.23, 0.095],
+    [0, -0.29, 0.215, 0.078],
+  ].forEach(([bx, by, bz, br]) => {
+    const puff = new THREE.Mesh(new THREE.SphereGeometry(br, 10, 8), whiteHairMat);
+    puff.position.set(bx, by, bz);
+    headGroup.add(puff);
+  });
+  headGroup.add(beardMain);
+
+  // 雪白澎湃頭髮＋圓滾道士髮髻＋蓮花玉冠＋金雲雙珠髮簪
+  const hairCap = new THREE.Mesh(
+    new THREE.SphereGeometry(0.272, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.56),
+    whiteHairMat
+  );
+  hairCap.position.y = 0.025;
+  const hairBack = new THREE.Mesh(new THREE.SphereGeometry(0.235, 14, 10), whiteHairMat);
+  hairBack.position.set(0, -0.04, -0.075);
+  const topBun = new THREE.Mesh(new THREE.SphereGeometry(0.108, 12, 10), whiteHairMat);
+  topBun.position.y = 0.312;
+  const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.092, 0.104, 0.09, 12), azureMat);
+  crown.position.y = 0.335;
+  const crownRim = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.018, 8, 14), goldMat);
+  crownRim.rotation.x = Math.PI / 2;
+  crownRim.position.y = 0.302;
+  const crownGem = new THREE.Mesh(new THREE.SphereGeometry(0.032, 10, 8), jadeMat);
+  crownGem.position.set(0, 0.338, 0.1);
+  const hairpin = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.35, 8), goldMat);
+  hairpin.rotation.z = Math.PI / 2;
+  hairpin.position.y = 0.34;
+  [-0.18, 0.18].forEach((px) => {
+    const pinTip = new THREE.Mesh(new THREE.SphereGeometry(0.03, 10, 8), goldMat);
+    pinTip.position.set(px, 0.34, 0);
+    headGroup.add(pinTip);
+  });
+  headGroup.add(hairCap, hairBack, topBun, crown, crownRim, crownGem, hairpin);
+  bodyRig.add(headGroup);
+
+  // 6. 身旁漂浮超萌小夥伴：「八堡圳小水靈」（圓嘟嘟水滴軟陶精靈＋黑豆小眼＋粉嫩腮紅！）
+  const waterSprite = new THREE.Group();
+  waterSprite.position.set(-0.46, 0.96, 0.12);
+  const dropMat = createPaperMaterial('#6ad6ff', {
+    emissive: '#38bdf8',
+    emissiveIntensity: 0.25,
+    roughness: 0.24,
+    bumpScale: 0.03,
+  });
+  const dropBody = new THREE.Mesh(new THREE.SphereGeometry(0.105, 14, 12), dropMat);
+  dropBody.scale.set(1.0, 0.94, 0.96);
+  const dropTip = new THREE.Mesh(new THREE.ConeGeometry(0.068, 0.12, 12), dropMat);
+  dropTip.position.y = 0.115;
+  waterSprite.add(dropBody, dropTip);
+  [-1, 1].forEach((side) => {
+    const se = new THREE.Mesh(new THREE.SphereGeometry(0.017, 8, 6), eyeMat);
+    se.position.set(side * 0.036, 0.01, 0.095);
+    const sg = new THREE.Mesh(new THREE.SphereGeometry(0.006, 6, 6), sparkleMat);
+    sg.position.set(side * 0.032, 0.016, 0.109);
+    const sc = new THREE.Mesh(new THREE.SphereGeometry(0.022, 6, 6), cheekMat);
+    sc.scale.set(1.2, 0.7, 0.5);
+    sc.position.set(side * 0.058, -0.02, 0.082);
+    waterSprite.add(se, sg, sc);
+  });
+  root.add(waterSprite);
+
+  // 7. 寬鬆透明點擊判定球（手機手指一碰就輕鬆點中林先生！）
+  const hitSphere = new THREE.Mesh(
+    new THREE.SphereGeometry(0.95, 10, 8),
+    new THREE.MeshBasicMaterial({ visible: false })
+  );
+  hitSphere.position.y = 0.65;
+  root.add(hitSphere);
+
+  root.traverse((obj) => {
+    if (obj.isMesh) {
+      obj.userData.isMasterLin = true;
+      masterLinHitMeshes.push(obj);
+    }
+  });
+
+  // 比一般裝飾人物大約 1.65～1.85 倍，可愛精緻又好點擊！
+  root.scale.setScalar(0.68);
+  return { root, bodyRig, headGroup, leftFoot, rightFoot, leftArm, rightArm, auraRing, waterSprite };
+}
+
+function getFilteredLinTrivia() {
+  if (linCurrentTopic === 'all') return MASTER_LIN_TRIVIA;
+  return MASTER_LIN_TRIVIA.filter((item) => item.topic === linCurrentTopic);
+}
+
+function renderMasterLinFact() {
+  const list = getFilteredLinTrivia();
+  if (!list.length) return;
+  const safeIdx = ((linCurrentFactIdx % list.length) + list.length) % list.length;
+  linCurrentFactIdx = safeIdx;
+  const item = list[safeIdx];
+  const ui = tUI();
+  const content = item[currentLang] || item.zh;
+  const topicLabel = (ui.linTopics && ui.linTopics[item.topic]) || item.topic;
+
+  if (linFactCatEl) linFactCatEl.textContent = topicLabel;
+  if (linFactCounterEl) linFactCounterEl.textContent = `${safeIdx + 1} / ${list.length}`;
+  if (linFactTitleEl) linFactTitleEl.textContent = content[0];
+  if (linFactBodyEl) linFactBodyEl.textContent = content[1];
+  if (linBtnGoto) linBtnGoto.dataset.landmarkId = String(item.landmarkId || 7);
+}
+
+function pickNextLinFact(randomJump = false) {
+  const list = getFilteredLinTrivia();
+  if (!list.length) return;
+  if (randomJump && list.length > 1) {
+    const unseen = [];
+    for (let i = 0; i < list.length; i++) {
+      if (!linSeenSet.has(list[i])) unseen.push(i);
+    }
+    if (unseen.length === 0) {
+      linSeenSet.clear();
+      linCurrentFactIdx = (linCurrentFactIdx + 1) % list.length;
+    } else {
+      linCurrentFactIdx = unseen[Math.floor(Math.random() * unseen.length)];
+    }
+  } else {
+    linCurrentFactIdx = (linCurrentFactIdx + 1) % list.length;
+  }
+  linSeenSet.add(list[linCurrentFactIdx]);
+  renderMasterLinFact();
+}
+
+function showMasterLinBubble(customText = null, durationSec = 5.4) {
+  if (!masterLinEnabled || !masterLinBubbleEl || !linBubbleTextEl || !masterLinState) return;
+  const pool =
+    currentTimeOfDay === 'night' && Math.random() < 0.45
+      ? MASTER_LIN_NIGHT_QUIPS[currentLang] || MASTER_LIN_NIGHT_QUIPS.zh
+      : MASTER_LIN_QUIPS[currentLang] || MASTER_LIN_QUIPS.zh;
+  const text = customText || pool[Math.floor(Math.random() * pool.length)];
+  linBubbleTextEl.textContent = text;
+  masterLinState.bubbleTimer = durationSec;
+  masterLinBubbleEl.classList.add('is-visible');
+}
+
+function openMasterLinKnowledge(celebrate = true) {
+  if (!masterLinEnabled) return;
+  stopAutoTour();
+  if (detailCard) detailCard.classList.remove('is-visible');
+  if (celebrate && masterLinState) {
+    masterLinState.happyTimer = 1.4;
+    masterLinState.pauseTimer = 3.2;
+    const greetMap = {
+      zh: '哈哈！老夫這就來說段二水的好故事給你聽～',
+      en: 'Ho ho! Let this old sage tell you a fun Ershui story!',
+      ja: 'はっはっは！二水のとっておき豆知識を語ろうかの！',
+      ko: '허허! 얼수이의 재밌는 이야기를 들려주마!',
+    };
+    showMasterLinBubble(greetMap[currentLang] || greetMap.zh, 4.2);
+  }
+  pickNextLinFact(true);
+  if (linKnowledgeCard) linKnowledgeCard.classList.add('is-visible');
+  markSceneDirty();
+}
+
+function setMasterLinEnabled(enabled) {
+  masterLinEnabled = Boolean(enabled);
+  try {
+    localStorage.setItem('ershui_map_master_lin', String(masterLinEnabled));
+  } catch (_) {}
+  if (masterLinState) {
+    masterLinState.root.visible = masterLinEnabled;
+  }
+  if (!masterLinEnabled) {
+    if (masterLinBubbleEl) masterLinBubbleEl.classList.remove('is-visible');
+    if (linKnowledgeCard) linKnowledgeCard.classList.remove('is-visible');
+  } else {
+    showMasterLinBubble(null, 5.2);
+  }
+  if (btnToggleLin) {
+    const ui = tUI();
+    btnToggleLin.textContent = masterLinEnabled ? ui.linEnabled : ui.linDisabled;
+    btnToggleLin.classList.toggle('is-active', masterLinEnabled);
+  }
+  markSceneDirty();
+}
+
+// 建置林先生「民生路紅線專屬來回漫步動線」（完全對齊附圖紅線：過圳路口 → 全聯 → 金歐爸 → 安德巷口 → 文昌路橘橋 → 民生路與員集路三段交會東側！）
+(function initMasterLinHelper() {
+  const streetWaypoints = [
+    [23.81355, 120.61342], // 紅線西端：過圳路與民生路口（義香珍西側）
+    [23.81242, 120.61333], // 全聯二水民生店北側
+    [23.81148, 120.61324], // 全聯二水民生店前
+    [23.81085, 120.61349], // 金歐爸韓式料理前
+    [23.80960, 120.61408], // 安德宮西南側民生路
+    [23.80832, 120.61467], // 安德巷口民生路
+    [23.80781, 120.61512], // 彎道段
+    [23.80722, 120.61575], // 文昌路橘橋路口
+    [23.80640, 120.61784], // 民生路東段
+    [23.80558, 120.61992], // 民生路與員集路三段交會口
+    [23.80492, 120.62128], // 紅線東端：南通路田園旁
+  ];
+  const pts = streetWaypoints.map(([lat, lng]) => {
+    const w = latLngToWorld(lat, lng);
+    return new THREE.Vector3(w.x, 0.14, w.z);
+  });
+  const routeCurve = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+  const routeLen = Math.max(routeCurve.getLength(), 1);
+  const rig = createMasterLinHelperMesh();
+  rig.root.visible = masterLinEnabled;
+  scene.add(rig.root);
+
+  masterLinState = {
+    ...rig,
+    curve: routeCurve,
+    t: 0.45, // 從安德宮南側民生路中段起走，打開畫面就在紅線中央！
+    dir: 1,
+    speedT: 0.56 / routeLen, // 悠閒慢步速度
+    pauseTimer: 0,
+    nextQuipTimer: 11.0, // 約每 11 秒彈出一次幽默語錄氣泡
+    bubbleTimer: 0,
+    happyTimer: 0,
+    lastBx: -9999,
+    lastBy: -9999,
+  };
+
+  // 立即放置於初始位置
+  const initPos = routeCurve.getPointAt(masterLinState.t);
+  const initTan = routeCurve.getTangentAt(masterLinState.t).normalize();
+  rig.root.position.set(initPos.x, 0.14, initPos.z);
+  rig.root.lookAt(initPos.x + initTan.x, 0.14, initPos.z + initTan.z);
+
+  if (btnToggleLin) {
+    btnToggleLin.addEventListener('click', () => setMasterLinEnabled(!masterLinEnabled));
+  }
+  if (masterLinBubbleEl) {
+    masterLinBubbleEl.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openMasterLinKnowledge(true);
+    });
+  }
+  if (linCardCloseBtn) {
+    linCardCloseBtn.addEventListener('click', () => {
+      if (linKnowledgeCard) linKnowledgeCard.classList.remove('is-visible');
+    });
+  }
+  if (linBtnNext) {
+    linBtnNext.addEventListener('click', () => pickNextLinFact(true));
+  }
+  if (linBtnGoto) {
+    linBtnGoto.addEventListener('click', () => {
+      const targetId = Number(linBtnGoto.dataset.landmarkId);
+      if (targetId) {
+        if (linKnowledgeCard) linKnowledgeCard.classList.remove('is-visible');
+        selectLandmark(targetId, true);
+      }
+    });
+  }
+  document.querySelectorAll('.lin-topic-btn[data-lin-topic]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      linCurrentTopic = btn.dataset.linTopic;
+      document.querySelectorAll('.lin-topic-btn[data-lin-topic]').forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.linTopic === linCurrentTopic);
+      });
+      linCurrentFactIdx = 0;
+      renderMasterLinFact();
+    });
+  });
+
+  setMasterLinEnabled(masterLinEnabled);
+})();
+
 setLoadProgress(100, '載入完成！');
 requestAnimationFrame(() => {
   if (loadingOverlay) {
@@ -16386,6 +17674,103 @@ function animate() {
   } // end if (mapMode === '3d')
 
   updateZoomLOD();
+
+  // 🧙‍♂️ 林先生智慧小幫手：12fps 可愛黏土漫步動畫、邁步擺臂、駐足講冷笑話與 GPU 氣泡跟隨！
+  if (masterLinEnabled && masterLinState) {
+    const ml = masterLinState;
+    const linClayT = Math.floor(elapsed * 12) / 12;
+
+    if (mapMode === '3d') {
+      if (ml.happyTimer > 0) ml.happyTimer = Math.max(0, ml.happyTimer - delta);
+
+      if (ml.pauseTimer > 0) {
+        ml.pauseTimer -= delta;
+        // 駐足講話時輕輕轉身點頭搖擺
+        const happyHop = ml.happyTimer > 0 ? Math.abs(Math.sin(linClayT * 14)) * 0.22 : 0;
+        ml.bodyRig.position.y = happyHop;
+        ml.bodyRig.rotation.z = Math.sin(linClayT * 5.2) * 0.06;
+        ml.headGroup.rotation.x = Math.sin(linClayT * 6.5) * 0.1;
+        ml.headGroup.rotation.y = Math.sin(linClayT * 2.8) * 0.24;
+        ml.leftFoot.position.z = 0.01;
+        ml.rightFoot.position.z = -0.01;
+        ml.rightArm.rotation.x = ml.happyTimer > 0 ? -0.45 + Math.sin(linClayT * 14) * 0.28 : Math.sin(linClayT * 3) * 0.08;
+        ml.leftArm.rotation.x = Math.sin(linClayT * 4) * 0.08;
+      } else {
+        ml.t += delta * ml.speedT * ml.dir;
+        if (ml.t >= 0.99) {
+          ml.t = 0.99;
+          ml.dir = -1;
+          ml.pauseTimer = 1.6;
+        } else if (ml.t <= 0.01) {
+          ml.t = 0.01;
+          ml.dir = 1;
+          ml.pauseTimer = 1.6;
+        }
+        ml.curve.getPointAt(ml.t, _animPos);
+        ml.curve.getTangentAt(ml.t, _animTan).normalize();
+        const stepWave = Math.sin(linClayT * 6.8);
+        const walkBob = Math.abs(stepWave) * 0.075;
+        ml.root.position.set(_animPos.x, 0.14, _animPos.z);
+        ml.root.lookAt(_animPos.x + _animTan.x * ml.dir, 0.14, _animPos.z + _animTan.z * ml.dir);
+        ml.bodyRig.position.y = walkBob;
+        ml.bodyRig.rotation.z = stepWave * 0.075;
+        ml.headGroup.rotation.x = Math.abs(stepWave) * 0.05;
+        ml.headGroup.rotation.y = Math.sin(linClayT * 1.9) * 0.14;
+        ml.leftFoot.position.z = stepWave * 0.075;
+        ml.rightFoot.position.z = -stepWave * 0.075;
+        ml.leftArm.rotation.x = -stepWave * 0.25;
+        ml.rightArm.rotation.x = stepWave * 0.18;
+      }
+
+      // 身旁可愛「八堡圳小水靈」上下輕盈漂浮搖擺＋腳下微光環柔和呼吸！
+      if (ml.waterSprite) {
+        ml.waterSprite.position.y = 0.96 + Math.sin(linClayT * 4.4) * 0.09;
+        ml.waterSprite.position.x = -0.46 + Math.cos(linClayT * 2.2) * 0.05;
+        ml.waterSprite.rotation.z = Math.sin(linClayT * 3.8) * 0.12;
+      }
+      const auraSc = 0.92 + Math.sin(linClayT * 3.2) * 0.1;
+      ml.auraRing.scale.setScalar(auraSc);
+
+      // 約每 11 秒自動停步說出有趣搞笑的二水小句子！
+      ml.nextQuipTimer -= delta;
+      if (ml.nextQuipTimer <= 0) {
+        ml.nextQuipTimer = 11.0;
+        ml.pauseTimer = Math.max(ml.pauseTimer, 2.4);
+        showMasterLinBubble(null, 5.4);
+      }
+      if (ml.bubbleTimer > 0) {
+        ml.bubbleTimer -= delta;
+        if (ml.bubbleTimer <= 0 && masterLinBubbleEl) {
+          masterLinBubbleEl.classList.remove('is-visible');
+        }
+      }
+    }
+
+    // 投影林先生頭頂螢幕座標，讓語錄氣泡精準跟隨（純 GPU translate3d，絕不重排！）
+    if (masterLinBubbleEl && masterLinBubbleEl.classList.contains('is-visible')) {
+      _linProjVec.set(ml.root.position.x, ml.root.position.y + 1.04, ml.root.position.z).project(camera);
+      if (_linProjVec.z > 1 || _linProjVec.z < -1) {
+        masterLinBubbleEl.style.opacity = '0';
+      } else {
+        const bx = Math.round((_linProjVec.x * 0.5 + 0.5) * window.innerWidth);
+        const by = Math.round((-_linProjVec.y * 0.5 + 0.5) * window.innerHeight - 10);
+        if (bx < -40 || bx > window.innerWidth + 40 || by < 20 || by > window.innerHeight + 20) {
+          masterLinBubbleEl.style.opacity = '0';
+        } else {
+          masterLinBubbleEl.style.opacity = '1';
+          if (ml.lastBx !== bx) {
+            masterLinBubbleEl.style.setProperty('--lx', `${bx}px`);
+            ml.lastBx = bx;
+          }
+          if (ml.lastBy !== by) {
+            masterLinBubbleEl.style.setProperty('--ly', `${by}px`);
+            ml.lastBy = by;
+          }
+        }
+      }
+    }
+  }
+
   renderer.render(scene, camera);
   updateFloatingLabels();
   needsRender = false;
@@ -16420,6 +17805,8 @@ window.__ERSHUI_GEO__ = {
   setMapMode,
   setTimeOfDay,
   setQualityMode,
+  setMasterLinEnabled,
+  openMasterLinKnowledge,
   getPerfStats: () => ({
     qualityMode,
     pixelRatio: renderer.getPixelRatio(),
