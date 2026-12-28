@@ -682,7 +682,7 @@
       position: absolute;
       top: calc(100% + 6px);
       right: 0;
-      width: 266px;
+      width: 294px;
       padding: 11px 13px;
       z-index: 40;
       display: none;
@@ -1606,24 +1606,35 @@
       }
       .view-switcher {
         flex: 1;
+        min-width: 0;
         justify-content: space-between;
         gap: 3px;
         padding: 3px 4px;
-        overflow-x: auto;
+        overflow-x: visible;
+      }
+      .view-switcher .btn,
+      .view-switcher .btn-ghost {
+        flex: 1 1 0;
+        min-width: 0;
+        justify-content: center;
+        font-size: 10px;
+        padding: 4px 3px 5px;
+        border-radius: 10px;
+        gap: 2px;
       }
       .btn,
       .btn-ghost {
-        font-size: 10.5px;
-        padding: 4px 6px;
-        border-radius: 8px;
+        font-size: 10px;
+        padding: 4px 5px;
+        border-radius: 10px;
         gap: 2px;
       }
       .compass-card {
-        width: 34px;
-        height: 34px;
+        width: 32px;
+        height: 32px;
       }
       .settings-panel {
-        width: min(272px, calc(100vw - 18px));
+        width: min(298px, calc(100vw - 18px));
       }
       .side-panel {
         width: min(246px, calc(100vw - 24px));
@@ -1738,7 +1749,7 @@
             二水漫遊指南｜精選 62 處在地景點、美食與便利商店・點擊地標直連 Google 地圖
           </p>
           <p class="brand-credit">
-            <span id="credit-prefix">製作人 涂榮宗 · </span><a class="credit-mail" href="mailto:rog1314@gmail.com">rog1314@gmail.com</a><span id="credit-suffix"> ｜ 更新：2026-12-22 (v1.5)</span>
+            <span id="credit-prefix">製作人 涂榮宗 · </span><a class="credit-mail" href="mailto:rog1314@gmail.com">rog1314@gmail.com</a><span id="credit-suffix"> ｜ 更新：2026-12-28 (v1.6)</span>
           </p>
         </div>
       </div>
@@ -1758,10 +1769,7 @@
             <button id="btn-focus-yuanquan" class="btn btn-ghost" type="button" title="以源泉火車站為中心">
               🚉 源泉站
             </button>
-            <button id="btn-time-mode" class="btn btn-ghost" type="button" title="切換日／黃昏／夜黏土棚拍光影">
-              ☀️ 白天
-            </button>
-            <button id="btn-settings" class="btn btn-ghost" type="button" title="開啟語系、自動導覽、標籤與顯示設定" aria-expanded="false">
+            <button id="btn-settings" class="btn btn-ghost" type="button" title="開啟日夜光影、匯出地圖、林先生小幫手與顯示設定" aria-expanded="false">
               ⚙️ 設定
             </button>
           </div>
@@ -1788,12 +1796,18 @@
             <button id="btn-close-settings" class="detail-close" type="button" aria-label="關閉設定">✕</button>
           </div>
           <div class="settings-row">
-            <span id="settings-time-label">棚拍光影時段</span>
+            <span id="settings-time-label">日夜光影時段</span>
             <div style="display:inline-flex;gap:4px;">
-              <button class="filter-pill time-pill is-active" type="button" data-time="day" style="padding:3px 7px;font-size:10.5px;">☀️</button>
-              <button class="filter-pill time-pill" type="button" data-time="sunset" style="padding:3px 7px;font-size:10.5px;">🌇</button>
-              <button class="filter-pill time-pill" type="button" data-time="night" style="padding:3px 7px;font-size:10.5px;">🌙</button>
+              <button class="filter-pill time-pill is-active" type="button" data-time="day" style="padding:3px 7px;font-size:10.5px;">☀️ 白天</button>
+              <button class="filter-pill time-pill" type="button" data-time="sunset" style="padding:3px 7px;font-size:10.5px;">🌇 黃昏</button>
+              <button class="filter-pill time-pill" type="button" data-time="night" style="padding:3px 7px;font-size:10.5px;">🌙 夜晚</button>
             </div>
+          </div>
+          <div class="settings-row">
+            <span id="settings-export-label">完整平面地圖</span>
+            <button id="btn-export-flat-map" class="filter-pill" type="button" title="另存整個二水鄉完整平面地圖高解析 PNG 圖檔">
+              📸 另存圖片
+            </button>
           </div>
           <div class="settings-row">
             <span id="label-row-title">地圖標籤顯示</span>
@@ -1826,7 +1840,7 @@
             </a>
           </div>
           <div class="settings-footer">
-            <span id="settings-credit-prefix">製作人 涂榮宗 · </span><a href="mailto:rog1314@gmail.com">rog1314@gmail.com</a><span id="settings-credit-suffix"> ｜ 更新：2026-12-22 (v1.5)</span>
+            <span id="settings-credit-prefix">製作人 涂榮宗 · </span><a href="mailto:rog1314@gmail.com">rog1314@gmail.com</a><span id="settings-credit-suffix"> ｜ 更新：2026-12-28 (v1.6)</span>
           </div>
         </div>
       </div>
@@ -8842,7 +8856,7 @@ const UI_TEXT = {
     brandTitle: '彰化縣二水鄉觀光地圖',
     brandMeta: '二水漫遊指南｜精選 62 處在地景點、美食與便利商店・點擊地標直連 Google 地圖',
     creditPrefix: '製作人 涂榮宗 · ',
-    creditSuffix: ' ｜ 更新：2026-12-22 (v1.5)',
+    creditSuffix: ' ｜ 更新：2026-12-28 (v1.6)',
     btnFlat: '🗺️ 平面',
     btnFlatTitle: '切換為清爽平面地圖模式（關閉特效與動畫）',
     btn3d: '🧊 立體',
@@ -8854,6 +8868,9 @@ const UI_TEXT = {
     btnTimeTitle: '點擊切換：白天／黃昏／夜晚 黏土光影',
     timeLabels: { day: '☀️ 白天', sunset: '🌇 黃昏', night: '🌙 夜晚' },
     settingsTimeLabel: '日夜光影時段',
+    settingsExportLabel: '完整平面地圖',
+    btnExportFlat: '📸 另存圖片',
+    btnExporting: '⏳ 繪製中…',
     btnSettings: '⚙️ 設定',
     btnSettingsTitle: '開啟語系、自動導覽、標籤與顯示設定',
     settingsTitle: '⚙️ 地圖設定',
@@ -8919,7 +8936,7 @@ const UI_TEXT = {
     brandTitle: 'Ershui Township Travel Map',
     brandMeta: '62 curated local sights, eats & stores · Tap any landmark for Google Maps',
     creditPrefix: 'Created by Tu Jung-Tsung · ',
-    creditSuffix: ' | Updated: 2026-12-22 (v1.5)',
+    creditSuffix: ' | Updated: 2026-12-28 (v1.6)',
     btnFlat: '🗺️ 2D',
     btnFlatTitle: 'Switch to clean 2D flat map (no animations)',
     btn3d: '🧊 3D',
@@ -8931,6 +8948,9 @@ const UI_TEXT = {
     btnTimeTitle: 'Cycle Claymation lighting: Day / Sunset / Night',
     timeLabels: { day: '☀️ Day', sunset: '🌇 Sunset', night: '🌙 Night' },
     settingsTimeLabel: 'Lighting Mood',
+    settingsExportLabel: 'Full 2D Map',
+    btnExportFlat: '📸 Save PNG',
+    btnExporting: '⏳ Saving…',
     btnSettings: '⚙️ Settings',
     btnSettingsTitle: 'Open language, tour, label & display settings',
     settingsTitle: '⚙️ Map Settings',
@@ -8996,7 +9016,7 @@ const UI_TEXT = {
     brandTitle: '彰化県二水郷 観光マップ',
     brandMeta: '厳選62スポット・グルメ・コンビニ｜ピンをクリックでGoogleマップ連携',
     creditPrefix: '制作：涂榮宗 · ',
-    creditSuffix: ' ｜ 更新：2026-12-22 (v1.5)',
+    creditSuffix: ' ｜ 更新：2026-12-28 (v1.6)',
     btnFlat: '🗺️ 平面',
     btnFlatTitle: 'シンプルな2D平面マップに切替（アニメーション停止）',
     btn3d: '🧊 立体',
@@ -9008,6 +9028,9 @@ const UI_TEXT = {
     btnTimeTitle: '昼・夕方・夜のクレイ照明を切替',
     timeLabels: { day: '☀️ 昼間', sunset: '🌇 夕方', night: '🌙 夜景' },
     settingsTimeLabel: '時間帯ライト',
+    settingsExportLabel: '2D全体マップ',
+    btnExportFlat: '📸 画像保存',
+    btnExporting: '⏳ 作成中…',
     btnSettings: '⚙️ 設定',
     btnSettingsTitle: '言語・自動ツアー・ラベル・表示設定を開く',
     settingsTitle: '⚙️ マップ設定',
@@ -9073,7 +9096,7 @@ const UI_TEXT = {
     brandTitle: '장화현 얼수이향 관광지도',
     brandMeta: '엄선 62곳 명소·맛집·편의점｜마커 클릭 시 Google 지도 바로 연결',
     creditPrefix: '제작: 투룽쭝(涂榮宗) · ',
-    creditSuffix: ' ｜ 업데이트: 2026-12-22 (v1.5)',
+    creditSuffix: ' ｜ 업데이트: 2026-12-28 (v1.6)',
     btnFlat: '🗺️ 평면',
     btnFlatTitle: '깔끔한 2D 평면 지도로 전환 (애니메이션 끄기)',
     btn3d: '🧊 입체',
@@ -9085,6 +9108,9 @@ const UI_TEXT = {
     btnTimeTitle: '낮 / 노을 / 밤 클레이 조명 전환',
     timeLabels: { day: '☀️ 낮', sunset: '🌇 노을', night: '🌙 밤' },
     settingsTimeLabel: '조명 시간대',
+    settingsExportLabel: '2D 전체 지도',
+    btnExportFlat: '📸 PNG 저장',
+    btnExporting: '⏳ 저장 중…',
     btnSettings: '⚙️ 설정',
     btnSettingsTitle: '언어, 자동 투어, 라벨 및 표시 설정 열기',
     settingsTitle: '⚙️ 지도 설정',
@@ -15189,6 +15215,11 @@ function startAutoTour() {
 
   isAutoTour = true;
   btnAutoTour.classList.add('is-active');
+  // 自動導覽期間先收起景點說明小卡與林先生講堂，讓畫面開闊觀賞（點擊任一地標才會彈出說明卡）
+  if (detailCard) detailCard.classList.remove('is-visible');
+  if (typeof linKnowledgeCard !== 'undefined' && linKnowledgeCard) {
+    linKnowledgeCard.classList.remove('is-visible');
+  }
 
   // 若目前已有選中該分類內之地標，從該站起續導覽；否則從第 1 站開始
   const curIdx = autoTourList.findIndex((lm) => lm.id === selectedLandmarkId);
@@ -15351,16 +15382,369 @@ if (btnFocusYuanquan) {
   btnFocusYuanquan.addEventListener('click', () => selectLandmark(5, true));
 }
 
-const btnTimeMode = document.getElementById('btn-time-mode');
-if (btnTimeMode) {
-  btnTimeMode.addEventListener('click', () => {
-    const nextIdx = (TIME_OF_DAY_ORDER.indexOf(currentTimeOfDay) + 1) % TIME_OF_DAY_ORDER.length;
-    setTimeOfDay(TIME_OF_DAY_ORDER[nextIdx]);
-  });
-}
 document.querySelectorAll('.time-pill[data-time]').forEach((pill) => {
   pill.addEventListener('click', () => setTimeOfDay(pill.dataset.time));
 });
+
+/**
+ * 另存整個二水鄉完整平面地圖高解析 PNG 圖檔（3200×2100 正交俯視無變形＋62 處不重疊地標標籤＋標題與指北針！）
+ */
+function exportFullFlatMapImage() {
+  const btnExport = document.getElementById('btn-export-flat-map');
+  const ui = tUI();
+  if (btnExport) {
+    btnExport.disabled = true;
+    btnExport.textContent = ui.btnExporting || '⏳ 繪製中…';
+  }
+
+  setTimeout(() => {
+    const prevMode = mapMode;
+    const prevCamPos = camera.position.clone();
+    const prevTarget = controls.target.clone();
+    const prevDpr = renderer.getPixelRatio();
+    const prevW = window.innerWidth;
+    const prevH = window.innerHeight;
+    const prevFilter = activeCategoryFilter;
+    const prevLinVis = masterLinState ? masterLinState.root.visible : false;
+
+    try {
+      stopAutoTour();
+      if (prevMode !== '2d') setMapMode('2d');
+      if (prevFilter !== 'all') setCategoryFilter('all');
+      if (masterLinState) masterLinState.root.visible = false;
+      miniHousesGroup.visible = false;
+
+      // 計算全二水鄉 62 處地標於 45° 旋轉平面座標系 (u=東南向右, v=東北向上) 的精準外框
+      const s = Math.SQRT1_2;
+      let minU = Infinity;
+      let maxU = -Infinity;
+      let minV = Infinity;
+      let maxV = -Infinity;
+      for (let i = 0; i < LANDMARKS.length; i++) {
+        const w = latLngToWorld(LANDMARKS[i].lat, LANDMARKS[i].lng);
+        const u = (w.x + w.z) * s;
+        const v = (w.x - w.z) * s;
+        if (u < minU) minU = u;
+        if (u > maxU) maxU = u;
+        if (v < minV) minV = v;
+        if (v > maxV) maxV = v;
+      }
+      // 預留舒適邊距以完整納入濁水溪、八卦山脈、坑內坑與花旗木秘境
+      minU -= 14;
+      maxU += 14;
+      minV -= 22;
+      maxV += 14;
+
+      const outW = 3200;
+      const outH = 2100;
+      const targetAspect = outW / outH;
+      let spanU = maxU - minU;
+      let spanV = maxV - minV;
+      if (spanU / spanV > targetAspect) {
+        spanV = spanU / targetAspect;
+      } else {
+        spanU = spanV * targetAspect;
+      }
+      const centerU = (minU + maxU) * 0.5;
+      const centerV = (minV + maxV) * 0.5;
+      // 將旋轉座標 (centerU, centerV) 轉回世界座標 (cx, cz)
+      const cx = (centerU + centerV) * s;
+      const cz = (centerU - centerV) * s;
+
+      const orthoCam = new THREE.OrthographicCamera(
+        -spanU * 0.5,
+        spanU * 0.5,
+        spanV * 0.5,
+        -spanV * 0.5,
+        1,
+        500
+      );
+      orthoCam.up.set(s, 0, -s);
+      orthoCam.position.set(cx, 220, cz);
+      orthoCam.lookAt(cx, 0, cz);
+      orthoCam.updateMatrixWorld(true);
+      orthoCam.updateProjectionMatrix();
+
+      // 高解析渲染 WebGL 場景（固定 pixelRatio = 1 以避免超過部分 GPU 4096 上限）
+      renderer.setPixelRatio(1);
+      renderer.setSize(outW, outH, false);
+      renderer.render(scene, orthoCam);
+
+      const outCanvas = document.createElement('canvas');
+      outCanvas.width = outW;
+      outCanvas.height = outH;
+      const ctx = outCanvas.getContext('2d');
+      ctx.drawImage(renderer.domElement, 0, 0, outW, outH);
+
+      // 投影並繪製全部 62 處地標的精緻軟陶圓角標籤（同建築緊密堆疊＋自動輕推防重疊！）
+      const projV = new THREE.Vector3();
+      const labelItems = [];
+      for (let i = 0; i < landmarkObjects.length; i++) {
+        const o = landmarkObjects[i];
+        const lm = o.data;
+        const loc = getLocalizedLandmark(lm, currentLang);
+        const parentObj = lm.sharedModelOf
+          ? landmarkObjects.find((p) => p.data.id === lm.sharedModelOf) || o
+          : o;
+        const baseX = parentObj.hinge.pivot.position.x + (parentObj.modelGroup ? parentObj.modelGroup.position.x : 0);
+        const baseY = parentObj.hinge.pivot.position.y;
+        const baseZ = parentObj.hinge.pivot.position.z + (parentObj.modelGroup ? parentObj.modelGroup.position.z : 0);
+        projV.set(baseX, baseY, baseZ).project(orthoCam);
+        const ax = (projV.x * 0.5 + 0.5) * outW;
+        const ay = (-projV.y * 0.5 + 0.5) * outH;
+        const sx = ax;
+        const sy = ay + 18;
+
+        ctx.font = '800 15px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+        const textW = ctx.measureText(loc.shortName).width;
+        const pillW = Math.ceil(textW + 34);
+        const pillH = 25;
+
+        labelItems.push({
+          lm,
+          loc,
+          groupKey: lm.sharedModelOf || lm.id,
+          isChild: Boolean(lm.sharedModelOf),
+          ax,
+          ay,
+          x: sx,
+          y: sy,
+          w: pillW,
+          h: pillH,
+        });
+      }
+
+      // 同建築多景點緊密垂直排在一起
+      const groups = new Map();
+      labelItems.forEach((it) => {
+        if (!groups.has(it.groupKey)) groups.set(it.groupKey, []);
+        groups.get(it.groupKey).push(it);
+      });
+      groups.forEach((members) => {
+        if (members.length <= 1) return;
+        members.sort((a, b) => (a.isChild !== b.isChild ? (a.isChild ? 1 : -1) : a.lm.displayNum - b.lm.displayNum));
+        const gx = members[0].x;
+        const gy = members[0].y;
+        members.forEach((m, idx) => {
+          m.x = gx;
+          m.y = gy + idx * (m.h + 3);
+        });
+      });
+
+      // 多輪 X/Y 雙向防重疊推開（確保市區密集 62 處地標每一顆標籤皆清晰可讀不互壓！）
+      for (let pass = 0; pass < 24; pass++) {
+        for (let i = 0; i < labelItems.length; i++) {
+          for (let j = i + 1; j < labelItems.length; j++) {
+            const a = labelItems[i];
+            const b = labelItems[j];
+            if (a.groupKey === b.groupKey) continue;
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+            const minX = (a.w + b.w) * 0.5 + 5;
+            const minY = (a.h + b.h) * 0.5 + 4;
+            const ox = minX - Math.abs(dx);
+            const oy = minY - Math.abs(dy);
+            if (ox > 0 && oy > 0) {
+              if (oy <= ox * 1.15) {
+                const py = oy * 0.54;
+                if (dy >= 0) {
+                  a.y -= py;
+                  b.y += py;
+                } else {
+                  a.y += py;
+                  b.y -= py;
+                }
+              } else {
+                const px = ox * 0.52;
+                if (dx >= 0) {
+                  a.x -= px;
+                  b.x += px;
+                } else {
+                  a.x += px;
+                  b.x -= px;
+                }
+              }
+            }
+          }
+        }
+      }
+
+      // 繪製引線（若密集市區標籤有微調推開，補上細緻小圓點與虛線連回精準座標）
+      ctx.save();
+      ctx.strokeStyle = 'rgba(77, 56, 41, 0.42)';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([3, 3]);
+      for (let i = 0; i < labelItems.length; i++) {
+        const it = labelItems[i];
+        const cx = Math.max(24 + it.w * 0.5, Math.min(outW - 24 - it.w * 0.5, it.x));
+        const cy = Math.max(96 + it.h * 0.5, Math.min(outH - 24 - it.h * 0.5, it.y));
+        if (Math.hypot(cx - it.ax, cy - it.ay) > 28) {
+          ctx.beginPath();
+          ctx.moveTo(it.ax, it.ay);
+          ctx.lineTo(cx, cy);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+
+      // 繪製每顆軟陶標籤
+      ctx.textBaseline = 'middle';
+      for (let i = 0; i < labelItems.length; i++) {
+        const it = labelItems[i];
+        const rx = Math.max(24, Math.min(outW - it.w - 24, it.x - it.w * 0.5));
+        const ry = Math.max(96, Math.min(outH - it.h - 24, it.y - it.h * 0.5));
+        const bgCol =
+          it.lm.group === 'food' ? '#fff0df' : it.lm.group === 'store' ? '#e9faef' : '#fffaf0';
+        const borderCol =
+          it.lm.group === 'food' ? '#d9845b' : it.lm.group === 'store' ? '#4aa36c' : '#b89f82';
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(77, 56, 41, 0.22)';
+        ctx.shadowBlur = 6;
+        ctx.shadowOffsetY = 2;
+        ctx.fillStyle = bgCol;
+        ctx.beginPath();
+        ctx.roundRect(rx, ry, it.w, it.h, it.h * 0.5);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.strokeStyle = borderCol;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.roundRect(rx, ry, it.w, it.h, it.h * 0.5);
+        ctx.stroke();
+
+        // 彩色圓形編號徽章
+        const badgeR = 9;
+        const bcx = rx + 13;
+        const bcy = ry + it.h * 0.5;
+        ctx.fillStyle = it.lm.color || '#ff7a63';
+        ctx.beginPath();
+        ctx.arc(bcx, bcy, badgeR, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 10.5px "JetBrains Mono", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(String(it.lm.displayNum), bcx, bcy + 0.5);
+
+        ctx.fillStyle = '#4d3829';
+        ctx.font = '800 15px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(it.loc.shortName, rx + 26, bcy + 0.5);
+      }
+
+      // 左上角精緻地圖標題章
+      ctx.save();
+      ctx.shadowColor = 'rgba(77, 56, 41, 0.22)';
+      ctx.shadowBlur = 16;
+      ctx.shadowOffsetY = 5;
+      ctx.fillStyle = 'rgba(255, 250, 242, 0.95)';
+      ctx.beginPath();
+      ctx.roundRect(42, 36, 650, 108, 26);
+      ctx.fill();
+      ctx.restore();
+      ctx.strokeStyle = '#e2cfa8';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(42, 36, 650, 108, 26);
+      ctx.stroke();
+
+      ctx.fillStyle = '#4d3829';
+      ctx.textAlign = 'left';
+      ctx.font = '900 34px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+      ctx.fillText(ui.brandTitle, 68, 78);
+      ctx.fillStyle = '#7f6755';
+      ctx.font = '700 17px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+      ctx.fillText(ui.brandMeta, 68, 118);
+
+      // 右上角簡易指北針（與 45° 左轉平面方向一致：N 朝向右上 45°）
+      const compX = outW - 96;
+      const compY = 92;
+      ctx.save();
+      ctx.fillStyle = 'rgba(255, 250, 242, 0.94)';
+      ctx.beginPath();
+      ctx.arc(compX, compY, 44, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#d9c29c';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.translate(compX, compY);
+      ctx.rotate(-Math.PI * 0.25);
+      ctx.fillStyle = '#ff7a63';
+      ctx.beginPath();
+      ctx.moveTo(0, -28);
+      ctx.lineTo(10, 0);
+      ctx.lineTo(-10, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#8b7765';
+      ctx.beginPath();
+      ctx.moveTo(0, 26);
+      ctx.lineTo(8, 0);
+      ctx.lineTo(-8, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#ff7a63';
+      ctx.font = '900 14px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('N', 0, -32);
+      ctx.restore();
+
+      // 右下角製作人與版本浮水印
+      ctx.save();
+      ctx.fillStyle = 'rgba(255, 250, 242, 0.9)';
+      ctx.beginPath();
+      ctx.roundRect(outW - 560, outH - 64, 520, 38, 19);
+      ctx.fill();
+      ctx.fillStyle = '#6c5646';
+      ctx.font = '700 16px "JetBrains Mono", "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`${ui.creditPrefix}rog1314@gmail.com${ui.creditSuffix}`, outW - 300, outH - 44);
+      ctx.restore();
+
+      // 下載 PNG 圖片檔
+      const fileName = `二水觀光地圖_平面完整版_v1.6.png`;
+      outCanvas.toBlob((blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+      }, 'image/png');
+    } finally {
+      // 完整還原使用者原本視角、解析度與 2D／3D 模式
+      renderer.setPixelRatio(prevDpr);
+      renderer.setSize(prevW, prevH);
+      if (prevMode !== '2d') setMapMode(prevMode);
+      if (prevFilter !== 'all') setCategoryFilter(prevFilter);
+      if (masterLinState) masterLinState.root.visible = prevLinVis;
+      camera.position.copy(prevCamPos);
+      controls.target.copy(prevTarget);
+      controls.update();
+      markSceneDirty();
+      renderer.render(scene, camera);
+      updateFloatingLabels(true);
+
+      if (btnExport) {
+        btnExport.disabled = false;
+        btnExport.textContent = (tUI().btnExportFlat) || '📸 另存圖片';
+      }
+    }
+  }, 40);
+}
+
+const btnExportFlatMap = document.getElementById('btn-export-flat-map');
+if (btnExportFlatMap) {
+  btnExportFlatMap.addEventListener('click', () => {
+    setSettingsOpen(false);
+    exportFullFlatMapImage();
+  });
+}
 
 // 標題卡單列收合／展開切換（手機窄螢幕特別省空間！）
 function setBrandCollapsed(collapsed) {
@@ -15646,9 +16030,11 @@ function selectLandmark(id, flyTo = false, { fromAutoTour = false } = {}) {
   const lm = targetObj.data;
   const { x, z } = targetObj.worldPos;
   renderDetailCardForLandmark(targetObj);
-  detailCard.classList.add('is-visible');
-  if (typeof linKnowledgeCard !== 'undefined' && linKnowledgeCard) {
-    linKnowledgeCard.classList.remove('is-visible');
+  if (!fromAutoTour) {
+    detailCard.classList.add('is-visible');
+    if (typeof linKnowledgeCard !== 'undefined' && linKnowledgeCard) {
+      linKnowledgeCard.classList.remove('is-visible');
+    }
   }
 
   if (flyTo) {
@@ -15786,6 +16172,7 @@ function setLanguage(lang) {
   setText('settings-credit-suffix', ui.creditSuffix);
   setText('settings-title', ui.settingsTitle);
   setText('settings-time-label', ui.settingsTimeLabel);
+  setText('settings-export-label', ui.settingsExportLabel);
   setText('settings-tour-label', ui.settingsTourLabel);
   setText('settings-status-label', ui.settingsStatusLabel);
   setText('settings-quality-label', ui.settingsQualityLabel);
@@ -15824,10 +16211,13 @@ function setLanguage(lang) {
     btnFocusYuanquan.textContent = ui.btnYuanquan;
     btnFocusYuanquan.title = ui.btnYuanquanTitle;
   }
-  const btnTimeEl = document.getElementById('btn-time-mode');
-  if (btnTimeEl && ui.timeLabels) {
-    btnTimeEl.textContent = ui.timeLabels[currentTimeOfDay] || ui.timeLabels.day;
-    btnTimeEl.title = ui.btnTimeTitle || '';
+  document.querySelectorAll('.time-pill[data-time]').forEach((pill) => {
+    const tk = pill.dataset.time;
+    if (ui.timeLabels && ui.timeLabels[tk]) pill.textContent = ui.timeLabels[tk];
+  });
+  const btnExportEl = document.getElementById('btn-export-flat-map');
+  if (btnExportEl && !btnExportEl.disabled && ui.btnExportFlat) {
+    btnExportEl.textContent = ui.btnExportFlat;
   }
   if (btnSettings) {
     btnSettings.textContent = ui.btnSettings;
@@ -17807,6 +18197,7 @@ window.__ERSHUI_GEO__ = {
   setQualityMode,
   setMasterLinEnabled,
   openMasterLinKnowledge,
+  exportFullFlatMapImage,
   getPerfStats: () => ({
     qualityMode,
     pixelRatio: renderer.getPixelRatio(),
