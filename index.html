@@ -1749,7 +1749,7 @@
             二水漫遊指南｜精選 62 處在地景點、美食與便利商店・點擊地標直連 Google 地圖
           </p>
           <p class="brand-credit">
-            <span id="credit-prefix">製作人 涂榮宗 · </span><a class="credit-mail" href="mailto:rog1314@gmail.com">rog1314@gmail.com</a><span id="credit-suffix"> ｜ 更新：2026-12-28 (v1.7)</span>
+            <span id="credit-prefix">製作人 涂榮宗 · </span><a class="credit-mail" href="mailto:rog1314@gmail.com">rog1314@gmail.com</a><span id="credit-suffix"> ｜ 更新：2026-12-28 (v1.7.1)</span>
           </p>
         </div>
       </div>
@@ -1840,7 +1840,7 @@
             </a>
           </div>
           <div class="settings-footer">
-            <span id="settings-credit-prefix">製作人 涂榮宗 · </span><a href="mailto:rog1314@gmail.com">rog1314@gmail.com</a><span id="settings-credit-suffix"> ｜ 更新：2026-12-28 (v1.7)</span>
+            <span id="settings-credit-prefix">製作人 涂榮宗 · </span><a href="mailto:rog1314@gmail.com">rog1314@gmail.com</a><span id="settings-credit-suffix"> ｜ 更新：2026-12-28 (v1.7.1)</span>
           </div>
         </div>
       </div>
@@ -4160,8 +4160,8 @@ const sharedTreeGeos = {
   pine1: sculptClayGeometry(new THREE.ConeGeometry(0.42, 0.46, 9), 0.055, 6.0),
   pine2: sculptClayGeometry(new THREE.ConeGeometry(0.34, 0.42, 9), 0.055, 6.2),
   pine3: sculptClayGeometry(new THREE.ConeGeometry(0.24, 0.36, 9), 0.055, 6.4),
-  pineTopBead: new THREE.SphereGeometry(0.088, 7, 6),
-  blossomDot: new THREE.SphereGeometry(0.052, 6, 5),
+  pineTopBead: new THREE.SphereGeometry(0.088, 6, 5),
+  blossomDot: new THREE.OctahedronGeometry(0.052, 0),
 };
 
 function getComicTreeMat(color) {
@@ -4571,8 +4571,8 @@ function createPaperMountainRange(worldPoints) {
   const maxX = 132;
   const minZ = -96;
   const maxZ = 24;
-  const segX = 132;
-  const segZ = 98;
+  const segX = 96;
+  const segZ = 72;
 
   const geo = new THREE.PlaneGeometry(maxX - minX, maxZ - minZ, segX, segZ);
   geo.rotateX(-Math.PI / 2);
@@ -8856,7 +8856,7 @@ const UI_TEXT = {
     brandTitle: '彰化縣二水鄉觀光地圖',
     brandMeta: '二水漫遊指南｜精選 62 處在地景點、美食與便利商店・點擊地標直連 Google 地圖',
     creditPrefix: '製作人 涂榮宗 · ',
-    creditSuffix: ' ｜ 更新：2026-12-28 (v1.7)',
+    creditSuffix: ' ｜ 更新：2026-12-28 (v1.7.1)',
     btnFlat: '🗺️ 平面',
     btnFlatTitle: '切換為清爽平面地圖模式（關閉特效與動畫）',
     btn3d: '🧊 立體',
@@ -8944,7 +8944,7 @@ const UI_TEXT = {
     brandTitle: 'Ershui Township Travel Map',
     brandMeta: '62 curated local sights, eats & stores · Tap any landmark for Google Maps',
     creditPrefix: 'Created by Tu Jung-Tsung · ',
-    creditSuffix: ' | Updated: 2026-12-28 (v1.7)',
+    creditSuffix: ' | Updated: 2026-12-28 (v1.7.1)',
     btnFlat: '🗺️ 2D',
     btnFlatTitle: 'Switch to clean 2D flat map (no animations)',
     btn3d: '🧊 3D',
@@ -9032,7 +9032,7 @@ const UI_TEXT = {
     brandTitle: '彰化県二水郷 観光マップ',
     brandMeta: '厳選62スポット・グルメ・コンビニ｜ピンをクリックでGoogleマップ連携',
     creditPrefix: '制作：涂榮宗 · ',
-    creditSuffix: ' ｜ 更新：2026-12-28 (v1.7)',
+    creditSuffix: ' ｜ 更新：2026-12-28 (v1.7.1)',
     btnFlat: '🗺️ 平面',
     btnFlatTitle: 'シンプルな2D平面マップに切替（アニメーション停止）',
     btn3d: '🧊 立体',
@@ -9120,7 +9120,7 @@ const UI_TEXT = {
     brandTitle: '장화현 얼수이향 관광지도',
     brandMeta: '엄선 62곳 명소·맛집·편의점｜마커 클릭 시 Google 지도 바로 연결',
     creditPrefix: '제작: 투룽쭝(涂榮宗) · ',
-    creditSuffix: ' ｜ 업데이트: 2026-12-28 (v1.7)',
+    creditSuffix: ' ｜ 업데이트: 2026-12-28 (v1.7.1)',
     btnFlat: '🗺️ 평면',
     btnFlatTitle: '깔끔한 2D 평면 지도로 전환 (애니메이션 끄기)',
     btn3d: '🧊 입체',
@@ -10156,12 +10156,15 @@ function createFlowIndicators(curve, { count = 8, speed = 0.05, radius = 0.4, y 
   for (let i = 0; i < count; i++) {
     const kind = critterTypes[(i + Math.floor(rng() * 3)) % critterTypes.length];
     const mesh = createWaterCritterMesh(kind, scale);
+    const startT = (i / count + rng() * 0.08) % 1;
+    const initP = curve.getPointAt(startT);
+    mesh.position.set(initP.x, y, initP.z);
     targetGroup.add(mesh);
     flowParticles.push({
       mesh,
       curve,
       kind,
-      t: (i / count + rng() * 0.08) % 1,
+      t: startT,
       speed: speed * (0.16 + rng() * 0.12), // 悠閒緩慢的水流漂游速度
       y,
       phase: rng() * Math.PI * 2,
@@ -10234,11 +10237,11 @@ function createRailwayTrack(
 
   const railMat = createPaperMaterial(railColor);
   const leftRail = new THREE.Mesh(
-    new THREE.TubeGeometry(new THREE.CatmullRomCurve3(leftPts), railSamples, 0.048, 6, false),
+    new THREE.TubeGeometry(new THREE.CatmullRomCurve3(leftPts), railSamples, 0.048, 4, false),
     railMat
   );
   const rightRail = new THREE.Mesh(
-    new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rightPts), railSamples, 0.048, 6, false),
+    new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rightPts), railSamples, 0.048, 4, false),
     railMat
   );
   leftRail.castShadow = true;
@@ -16084,7 +16087,7 @@ function exportFullFlatMapImage() {
       ctx.fillText('https://rog1314.github.io/ershui-guide/', panelX + panelW * 0.5, outH - 46);
 
       // 下載 PNG 圖片檔
-      const fileName = `二水觀光地圖_平面完整版_v1.7.png`;
+      const fileName = `二水觀光地圖_平面完整版_v1.7.1.png`;
       outCanvas.toBlob((blob) => {
         if (!blob) return;
         const url = URL.createObjectURL(blob);
@@ -18093,8 +18096,10 @@ function setMasterLinEnabled(enabled) {
     return cached;
   }
 
-  function mergeClayGroupMeshes(rootGroup, skipSet = null, tagUserData = null) {
+  function mergeClayGroupMeshes(rootGroup, skipSet = null, tagUserData = null, opts = null) {
     if (!rootGroup) return;
+    const unifyRig = Boolean(opts && opts.unifyRig);
+    const forceNoShadow = Boolean(opts && opts.forceNoShadow);
     rootGroup.updateMatrixWorld(true);
     _rootInv.copy(rootGroup.matrixWorld).invert();
 
@@ -18116,11 +18121,19 @@ function setMasterLinEnabled(enabled) {
           mat.visible !== false &&
           !(mat.emissiveIntensity > 0 && mat.emissive && (mat.emissive.r > 0 || mat.emissive.g > 0 || mat.emissive.b > 0));
         if (isSupportedMat && geo.attributes && geo.attributes.position && (!geo.morphAttributes || !geo.morphAttributes.position)) {
-          const mType = mat.isMeshStandardMaterial ? 'S' : mat.isMeshLambertMaterial ? 'L' : 'B';
-          const rVal = mat.roughness ?? 0.6;
-          const roughTier = rVal < 0.3 ? 0 : rVal < 0.5 ? 1 : 2;
-          const bumpFlag = mat.bumpMap && rVal >= 0.3 ? 1 : 0;
-          const key = `${mType}|${obj.castShadow ? 1 : 0}|${obj.receiveShadow ? 1 : 0}|${mat.side}|${roughTier}|${bumpFlag}|${mat.polygonOffset ? 1 : 0}|${mat.polygonOffsetFactor || 0}|${mat.polygonOffsetUnits || 0}`;
+          let key;
+          if (unifyRig) {
+            // 單體角色／載具／地標極簡合併：所有實心軟陶零件合併成單一 Draw Call！
+            const poKey = mat.polygonOffset ? `1|${mat.polygonOffsetFactor || 0}|${mat.polygonOffsetUnits || 0}` : '0';
+            const cs = forceNoShadow ? 0 : (obj.castShadow ? 1 : 0);
+            key = `U|${cs}|${mat.side}|${poKey}`;
+          } else {
+            const mType = mat.isMeshStandardMaterial ? 'S' : mat.isMeshLambertMaterial ? 'L' : 'B';
+            const rVal = mat.roughness ?? 0.6;
+            const roughTier = rVal < 0.3 ? 0 : rVal < 0.5 ? 1 : 2;
+            const bumpFlag = mat.bumpMap && rVal >= 0.3 ? 1 : 0;
+            key = `${mType}|${obj.castShadow ? 1 : 0}|${obj.receiveShadow ? 1 : 0}|${mat.side}|${roughTier}|${bumpFlag}|${mat.polygonOffset ? 1 : 0}|${mat.polygonOffsetFactor || 0}|${mat.polygonOffsetUnits || 0}`;
+          }
           let list = buckets.get(key);
           if (!list) {
             list = [];
@@ -18135,7 +18148,10 @@ function setMasterLinEnabled(enabled) {
     }
 
     buckets.forEach((meshes, key) => {
-      if (meshes.length < 2) return;
+      if (meshes.length < 2) {
+        if (forceNoShadow && meshes[0]) meshes[0].castShadow = false;
+        return;
+      }
       let totalVerts = 0;
       for (let i = 0; i < meshes.length; i++) {
         const g = meshes[i].geometry;
@@ -18212,11 +18228,11 @@ function setMasterLinEnabled(enabled) {
       mergedGeo.setAttribute('color', new THREE.BufferAttribute(colArr, 3));
       mergedGeo.computeBoundingSphere();
 
-      const sampleMesh = meshes[0];
+      const sampleMesh = meshes.find((m) => m.material && m.material.isMeshStandardMaterial) || meshes[0];
       const mergedMat = getMergedVertexColorMaterial(sampleMesh.material, key);
       const mergedMesh = new THREE.Mesh(mergedGeo, mergedMat);
-      mergedMesh.castShadow = sampleMesh.castShadow;
-      mergedMesh.receiveShadow = sampleMesh.receiveShadow;
+      mergedMesh.castShadow = forceNoShadow ? false : meshes.some((m) => m.castShadow);
+      mergedMesh.receiveShadow = meshes.some((m) => m.receiveShadow);
       if (tagUserData) Object.assign(mergedMesh.userData, tagUserData);
       rootGroup.add(mergedMesh);
     });
@@ -18224,20 +18240,21 @@ function setMasterLinEnabled(enabled) {
 
   scene.updateMatrixWorld(true);
 
-  // 1. 合併全部靜態世界圖層（道路虛線、高架橋、鐵道枕木、水圳堤岸、八卦山、學校、農田、寶塔…數千網格壓縮至數十 Draw Calls！）
+  // 1. 合併全部靜態世界圖層（注意：濁水溪與八堡圳皆須排除 flowParticles 動態鴨鵝小魚，避免把未定位的河道鴨子誤合併到世界原點火車站前！）
+  const flowSkip = new Set(flowParticles.map((fp) => fp.mesh));
+  if (waterWheelRef) flowSkip.add(waterWheelRef);
   mergeClayGroupMeshes(layers.roads, new Set([minorLaneGroup]));
   mergeClayGroupMeshes(minorLaneGroup);
   mergeClayGroupMeshes(layers.traMain);
   mergeClayGroupMeshes(layers.jijiBranch);
   mergeClayGroupMeshes(layers.bikeway);
-  mergeClayGroupMeshes(layers.zhuoshui);
-  const flowSkip = new Set(flowParticles.map((fp) => fp.mesh));
-  if (waterWheelRef) flowSkip.add(waterWheelRef);
+  mergeClayGroupMeshes(layers.zhuoshui, flowSkip);
   mergeClayGroupMeshes(layers.babao, flowSkip);
   mergeClayGroupMeshes(layers.mountain);
-  mergeClayGroupMeshes(layers.foliage, new Set([miniHousesGroup]));
+  mergeClayGroupMeshes(layers.foliage, new Set([miniHousesGroup, decorPropsGroup]));
+  mergeClayGroupMeshes(decorPropsGroup);
 
-  // 2. 合併每座地標建築模型（62 座地標從 2,000+ 網格壓縮至 ~100 網格，同步讓滑鼠懸停射線檢測提速 20 倍！）
+  // 2. 合併每座地標建築模型（62 座地標採 unifyRig 合併，單座建築從 20–60 Draw Calls 壓縮至 1–2 Draw Calls！）
   const lmSkip = new Set();
   if (waterWheelRef) lmSkip.add(waterWheelRef);
   animatedLionDances.forEach((ld) => lmSkip.add(ld.mesh));
@@ -18245,7 +18262,7 @@ function setMasterLinEnabled(enabled) {
   for (let i = 0; i < landmarkObjects.length; i++) {
     const o = landmarkObjects[i];
     if (!o.modelGroup) continue;
-    mergeClayGroupMeshes(o.modelGroup, lmSkip, { landmarkId: o.data.id });
+    mergeClayGroupMeshes(o.modelGroup, lmSkip, { landmarkId: o.data.id }, { unifyRig: true });
     o.modelGroup.traverse((child) => {
       if (child.isMesh) {
         child.userData.landmarkId = o.data.id;
@@ -18254,42 +18271,47 @@ function setMasterLinEnabled(enabled) {
     });
   }
 
-  // 3. 合併所有動態剛體角色與載具內部零件（保留完整移動／旋轉／彈跳動畫，每台車與每位公仔從 15–25 Draw Calls 降至 1 Draw Call！）
+  // 3. 合併所有動態剛體角色與載具內部零件（小型公仔關閉微小陰影並合併為單一 Draw Call，再省下 ~600 Draw Calls！）
   const lifeSkip = new Set();
-  paperBirds.forEach((b) => lifeSkip.add(b.bird));
-  animatedVehicles.forEach((v) => { lifeSkip.add(v.mesh); mergeClayGroupMeshes(v.mesh); });
-  animatedPedestrians.forEach((p) => { lifeSkip.add(p.mesh); mergeClayGroupMeshes(p.mesh); });
-  animatedCyclists.forEach((c) => { lifeSkip.add(c.mesh); mergeClayGroupMeshes(c.mesh); });
-  animatedMonkeys.forEach((m) => { lifeSkip.add(m.mesh); mergeClayGroupMeshes(m.mesh); });
-  animatedFarmers.forEach((f) => { lifeSkip.add(f.mesh); mergeClayGroupMeshes(f.mesh); });
-  animatedKids.forEach((k) => { lifeSkip.add(k.mesh); mergeClayGroupMeshes(k.mesh); });
-  animatedCassiaVisitors.forEach((v) => { lifeSkip.add(v.mesh); mergeClayGroupMeshes(v.mesh); });
-  animatedWaterRunners.forEach((wr) => { lifeSkip.add(wr.mesh); mergeClayGroupMeshes(wr.person); });
-  animatedLionDances.forEach((ld) => mergeClayGroupMeshes(ld.mesh));
-  floatingClouds.forEach((cl) => { lifeSkip.add(cl.mesh); mergeClayGroupMeshes(cl.mesh); });
-  animatedTrains.forEach((tr) => tr.cars.forEach((car) => mergeClayGroupMeshes(car)));
+  const smallCharOpts = { unifyRig: true, forceNoShadow: true };
+  const rigOpts = { unifyRig: true };
+  paperBirds.forEach((b) => {
+    lifeSkip.add(b.bird);
+    mergeClayGroupMeshes(b.bird, new Set([b.wingL, b.wingR]), null, smallCharOpts);
+  });
+  animatedVehicles.forEach((v) => { lifeSkip.add(v.mesh); mergeClayGroupMeshes(v.mesh, null, null, rigOpts); });
+  animatedPedestrians.forEach((p) => { lifeSkip.add(p.mesh); mergeClayGroupMeshes(p.mesh, null, null, smallCharOpts); });
+  animatedCyclists.forEach((c) => { lifeSkip.add(c.mesh); mergeClayGroupMeshes(c.mesh, null, null, smallCharOpts); });
+  animatedMonkeys.forEach((m) => { lifeSkip.add(m.mesh); mergeClayGroupMeshes(m.mesh, null, null, smallCharOpts); });
+  animatedFarmers.forEach((f) => { lifeSkip.add(f.mesh); mergeClayGroupMeshes(f.mesh, null, null, smallCharOpts); });
+  animatedKids.forEach((k) => { lifeSkip.add(k.mesh); mergeClayGroupMeshes(k.mesh, null, null, smallCharOpts); });
+  animatedCassiaVisitors.forEach((v) => { lifeSkip.add(v.mesh); mergeClayGroupMeshes(v.mesh, null, null, smallCharOpts); });
+  animatedWaterRunners.forEach((wr) => { lifeSkip.add(wr.mesh); mergeClayGroupMeshes(wr.person, null, null, smallCharOpts); });
+  animatedLionDances.forEach((ld) => mergeClayGroupMeshes(ld.mesh, null, null, smallCharOpts));
+  floatingClouds.forEach((cl) => { lifeSkip.add(cl.mesh); mergeClayGroupMeshes(cl.mesh, null, null, smallCharOpts); });
+  animatedTrains.forEach((tr) => tr.cars.forEach((car) => mergeClayGroupMeshes(car, null, null, rigOpts)));
   flowParticles.forEach((fp) => {
     const tSkip = fp.mesh.userData && fp.mesh.userData.tail ? new Set([fp.mesh.userData.tail]) : null;
-    mergeClayGroupMeshes(fp.mesh, tSkip);
+    mergeClayGroupMeshes(fp.mesh, tSkip, null, smallCharOpts);
   });
   if (animatedTugOfWar) {
     lifeSkip.add(animatedTugOfWar.tugRig.parent || animatedTugOfWar.tugRig);
-    animatedTugOfWar.teamA.forEach((p) => mergeClayGroupMeshes(p));
-    animatedTugOfWar.teamB.forEach((p) => mergeClayGroupMeshes(p));
-    mergeClayGroupMeshes(animatedTugOfWar.ref);
+    animatedTugOfWar.teamA.forEach((p) => mergeClayGroupMeshes(p, null, null, smallCharOpts));
+    animatedTugOfWar.teamB.forEach((p) => mergeClayGroupMeshes(p, null, null, smallCharOpts));
+    mergeClayGroupMeshes(animatedTugOfWar.ref, null, null, smallCharOpts);
   }
   if (driftingPetals.length > 0 && driftingPetals[0].instMesh) lifeSkip.add(driftingPetals[0].instMesh);
   mergeClayGroupMeshes(layers.life, lifeSkip);
 
-  // 4. 合併林先生智慧小幫手的各關節剛體群組（保留頭、左右臂、雙腳與水靈全部細膩動畫，68 網格壓縮至 ~8 網格！）
+  // 4. 合併林先生智慧小幫手的各關節剛體群組（保留頭、左右臂、雙腳與水靈全部細膩動畫！）
   if (masterLinState) {
     const ml = masterLinState;
     const bodySkip = new Set([ml.headGroup, ml.leftArm, ml.rightArm, ml.leftFoot, ml.rightFoot]);
-    mergeClayGroupMeshes(ml.bodyRig, bodySkip);
-    mergeClayGroupMeshes(ml.headGroup);
-    mergeClayGroupMeshes(ml.leftArm);
-    mergeClayGroupMeshes(ml.rightArm);
-    if (ml.waterSprite) mergeClayGroupMeshes(ml.waterSprite);
+    mergeClayGroupMeshes(ml.bodyRig, bodySkip, null, rigOpts);
+    mergeClayGroupMeshes(ml.headGroup, null, null, rigOpts);
+    mergeClayGroupMeshes(ml.leftArm, null, null, rigOpts);
+    mergeClayGroupMeshes(ml.rightArm, null, null, rigOpts);
+    if (ml.waterSprite) mergeClayGroupMeshes(ml.waterSprite, null, null, smallCharOpts);
   }
 })();
 
@@ -18941,11 +18963,13 @@ if (location.search.includes('perf=1')) {
     const now = performance.now();
     if (now - lastTs >= 1000) {
       const fps = ((frames * 1000) / (now - lastTs)).toFixed(1);
+      let liveBumpCount = 0;
+      stdMats.forEach((m) => { if (m.bumpMap) liveBumpCount++; });
       hud.textContent =
         `FPS: ${fps} | animJS: ${(accAnim / frames).toFixed(2)}ms | render: ${(accRender / frames).toFixed(2)}ms | labels: ${(accLbl / frames).toFixed(2)}ms\n` +
         `calls: ${renderer.info.render.calls} | tris: ${renderer.info.render.triangles} | geos: ${renderer.info.memory.geometries} | tex: ${renderer.info.memory.textures}\n` +
         `meshes: ${totalMeshes} | castShadow: ${shadowMeshes} | shadowMap: ${keyLight.shadow.mapSize.x} | dpr: ${renderer.getPixelRatio()}\n` +
-        `stdMats: ${stdMats.size} | bumpMats: ${bumpMats.size} | cachedMats: ${getMaterialCacheSize()} | q: ${qualityMode}`;
+        `stdMats: ${stdMats.size} | bumpMats: ${liveBumpCount} | cachedMats: ${getMaterialCacheSize()} | q: ${qualityMode}`;
       frames = 0; accAnim = 0; accRender = 0; accLbl = 0; lastTs = now;
     }
   };
